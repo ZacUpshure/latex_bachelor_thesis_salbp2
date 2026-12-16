@@ -1,0 +1,2 @@
+# latex_bachelor_thesis_salbp2
+latex_bachelor_thesis_salbp2
