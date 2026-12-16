@@ -1,0 +1,305 @@
+\chapter{Implementierung}
+
+\section{Übersicht der technischen Realisierung}
+
+The Software is written in Python 3.13. and needs at least version 3.13
+to properly run the software. The implementation was 
+intended to be a python package that runs and is being called 
+in the terminal and does not come with a graphical user interface. 
+The "'experiment.toml"' configures the parameters by which the 
+experiment is run. This includes the data path, number of stations, 
+random seed, time budget and export location. In the final version the 
+code for the MIP solver is comented out, the reason being that the time
+that the software need woul increase so much that it would take too long 
+to conduct the experiments of the instances in a loop. Therefor the 
+commented code is part of the appendix. The first step of everything 
+was to have a datastructure that can be used to create objects that hold
+the actual content of the instances. And in order to create instances from
+the benchmark, a parser is neccessary as well. Since the benchmark uses its
+own data format "'.alb"', there wasnt a pre existing parser that to do it,
+this was part of the personal contribution together with the instance class.
+After this, the individual solvers and the experiment runner component followed.
+The idea was to go through the procedure step by step, when the data 
+is available for processing, the two methods that the research question 
+is inspecting here, are the RPW algortithm and another Algorithm to build
+a random but feasible solution, which are the initial solutions for the
+main Solver. Because in this scenario, the Simulated Annealing method is 
+utilizing an initial solution to perform its optimization on. After testing 
+the two solvers individually the experiment runner came to be, since it is
+running each component or solver after another and use the result of a 
+function as argument for the next. That started as a sort if sandbox of
+testing the components to later turning the sequence of function calls into 
+function itself that can be used in a loop. The SA solver uses the 
+implementation of geeksforgeeks.org as referenced in the sourcecode
+for the main loop, but uses different parameters and partially different 
+parameters and some of the content differs as well. 
+Finally there was the last layer which was the pipeline controller,
+although it is noted that this part is entirely ai generated and is
+not part of the personal contribution among a few other things that 
+were not finished in time. The component is inspired by the way 
+a data pipeline is build, because a pipeline is often just a sequence of 
+tasks that are executed, which is exactly what this is.
+Generally the development process happened 
+from bottom to top, starting with the individual components and than 
+building up to the ochestration layer. 
+\newpage
+\section{Parser \& Instanz Klasse}  
+most of the decisions where pretty straight foward when it comes to choosing 
+the types, but the task time and the precedence relations had an important
+difference although the entry looks quite similar within the benchmarks,
+the task time has one position for time and one for the station number
+each station has exactly one task time attached to it. for this, 
+a dictionary with two integer positions is sufficient. But this cannot be
+used for the precedence relations because the in the precedences list,
+one station does not only have one relation with another station, but one
+station can have many relations to other stations. for that reason, 
+there is another type that suits this structure better. In this case 
+a list of tuples gave a flexable ground to later perform algorithms and 
+operations.
+\begin{lstlisting}[language=Python, caption=Instanz Klasse]
+class Instance:
+    def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
+        self.name = name
+        self.n = n
+        self.task_time = task_time
+        self.precedence = precedence
+\end{lstlisting}
+
+
+\begin{lstlisting}[language=Python, caption=Instanz Format]
+<number of tasks>
+50
+...
+<task times>
+1 73
+2 125
+3 172
+...
+48 228
+49 163
+50 27
+
+<precedence relations>
+1,33
+2,8
+2,9
+4,11
+4,38
+5,10
+5,30
+...
+43,49
+46,50
+
+<end>
+\end{lstlisting}
+\newpage
+When reading the file into the parser, the file can be treadet as a 
+text file essentially. The headlines are marked with 
+the characters "'<"' and "'>"'. The parser iterates over the file line by
+line, but the data is in a different format each section. So the parser needs
+to keep track of the sections to know what information it is storing and how. 
+So the section variable is assigned to the value of the current line if the
+line stars and ends with the less than / greater than signs. And than there 
+is a case distinction, in which section we are which controlls how and where 
+the data is stored. The .strip() method removes the $\setminus n$ hence there 
+is only the contents of clean line left.
+\begin{lstlisting}[language=Python, caption=Parse Funktion]
+    instance_name = Path(filepath).stem
+
+    with open(filepath, encoding="utf-8") as f:
+        for line in f:
+            clean_line = line.strip()
+            if not clean_line:
+                continue
+
+            if clean_line.startswith("<") and clean_line.endswith(">"):
+                section = clean_line
+                continue
+
+            if section == "<number of tasks>":
+                n = int(clean_line)
+            elif section == "<task times>":
+                task, time = clean_line.split()
+                task_time[int(task)] = int(time)
+            elif section == "<precedence relations>":
+                pred, succ = clean_line.split(",")
+                precedence.append((int(pred), int(succ)))
+\end{lstlisting}
+To parse every file in the folder, the second function iteratively calls
+the parse function on every file within the directory. And also appends the
+instance that is returned each iteration to the list of instances,
+that is later being returned after the loop ends.
+
+\begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
+    instances: list[Instance] = []
+
+    for file_path in files:
+        instances.append(parse(file_path))
+        
+    return instances
+\end{lstlisting}
+
+Because SA needs both predecessors and successors and the RPW 
+implementation also uses the successors to build the list of 
+positional weights and the predecessors to finally solve salbp-2.
+Within the parser there are 
+also a few utility functions, among those, there are two functions that convert the tuple 
+list into a dictionary adjacency list for both successor and predecessor. 
+Both functions create a new list and then loop through the old list. when 
+the key `i` appears for the first time in the list, `defaultdict` 
+automatically sets `succ[i] = []` and then appends `j` at that position.
+In the function for the predecessor, `i` and `j` are swapped; when we 
+write `pred[j].append[i]`, we get exactly the predecessor.
+
+\begin{lstlisting}[language=Python, caption=convert successors Funktion]
+# convert tuple list into dictionary adjacancy list for successors
+def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[int, list[int]]:
+    succ: defaultdict[int, list[int]] = defaultdict(list)
+    
+    for i, j in precedence_list:
+        succ[i].append(j)
+
+    return succ
+\end{lstlisting}
+\newpage
+\section{Startlösungen} 
+\subsection{RPW Solver mit suche über c}
+According to (Helgeson \& Birnie 1961) the positional weight of one task is
+the sum of its own task time and the sum of all task times of its direct 
+and indirect successors. (reference in theory).
+So iterative dfs is usefull here because it uses a stack to collect tasks 
+that are in reach from the start, which includes direct and indirect successors. 
+
+\begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
+#https://www.datacamp.com/tutorial/depth-first-search-in-python
+def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> set[int]:
+    gefunden: set[int] = set()  # Track visited nodes
+    offen: list[int] = [start]  # Stack for DFS
+
+    while offen:                        # Continue until stack is empty
+        aktuell = offen.pop()           # Pop a node from the stack
+        for j in precedence_list[aktuell]:
+            if j not in gefunden:       
+                gefunden.add(j)         # Mark node as visited
+                offen.append(j)         # add node to stack
+
+    return gefunden
+\end{lstlisting}
+the rpw function takes a task, collects their successors and than 
+adds the tasktimes of all successors onto the tasktime of that task.
+\begin{lstlisting}[language=Python, caption=rpw Funktion]
+def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
+    nachfolger = iterative_dfs(adj, task)
+    gesamtzeit = tasktimes[task] 
+    for t in nachfolger:
+        gesamtzeit = gesamtzeit + tasktimes[t]
+    return gesamtzeit
+\end{lstlisting}
+rpw all uses the rpw function to repeat that process for all tasks.
+\begin{lstlisting}[language=Python, caption=rpw all Funktion]
+def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
+    ergebnis: dict[int, int] = {}
+    for task in tasktimes:                          
+        ergebnis[task] = rpw(task, tasktimes, adj)
+    return ergebnis
+\end{lstlisting}
+After that the result is a dictionary that contains the positional weights
+of all tasks of a respective instance. At this point the list is not yet
+sorted. In order to obtain the ranked position weight as the name states,
+the list needs to be sorted in a descending way. So it starts with the
+largest positional weight and decreases from there. By the time the 
+tasks are now sorted, the positional weight can be discarded. The only 
+reason the positional weight was calculated was so it could be used to 
+sort the list of tasks by that value.  
+\newpage
+From the ranked list which is stored in "'unassigned"' in this excerpt, the function
+uses greedy logic to open the first task that still fits in the remaining time
+that is left until the station load surpasses c. Also its predecessors need to be 
+already assigned. After that, it repeats. When the station load reaches (<= c), the station 
+closes and the next one opens up.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    while unassigned:
+        station: list[int] = []
+        load = 0
+
+        while True:
+            for t in unassigned:                  # immer wieder von vorn
+                fits = load + tasktimes[t] <= c
+                available = all(p in assigned for p in predecessors[t])
+                if fits and available:
+                    station.append(t)
+                    assigned.add(t)
+                    unassigned.remove(t)
+                    load += tasktimes[t]
+                    break                         # suche wieder oben beginnen
+            else:                                 # for-Schleife ohne break: nichts passt mehr
+                break
+
+        if not station:                           # schutz gegen endlosschleife
+            raise ValueError(f"Keine Aufgabe zuordenbar (t_max > c?): {unassigned}")
+
+        stations.append(station)
+\end{lstlisting}
+The last step is then to eventually solve SALBP-2 by establishing an
+interval between the lower and upper bound and then iterating 
+over the c values within that interval and calculate the list of assignment
+with each c value and stop once the first list is found, where the lenght
+is smaller or equal to m, and return that list of assignments together with
+the c value that was used to set the limit of station loads, within the interval 
+of the bounds. (reference in theory)
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
+    uc = 2*lc
+
+    for c in range(lc, uc+1):
+        result: list[list[int]] = task_assignment_c(priority_list, tasktimes, predecessors, c)
+
+        if len(result) <= m: 
+            return c, result
+\end{lstlisting}
+\newpage
+\subsection{Zufallsstart}
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Notationen von SALBP}
+%   \label{tab:notation_salbp}
+%   \begin{tabular}{@{}llp{6.5cm}@{}}
+%     \toprule
+%     Notation  & Bezeichnung (eng.)        \\
+%     \midrule
+%     m, c   & Number of tasks; index $j=1,\dots,n$  \\
+%     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
+%     $m$   & Number of stations; index $k=1,\dots,m$  \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+The random solver takes a different appoach, because the number of
+stations m is a fixed number and the cycletime c is resulting in the end.
+Beginning with the random order function, that produces a random but
+feasable order. 
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    while len(order) < len(tasks):
+        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
+        j = rng.choice(available)           
+        order.append(j)                     
+        done.add(j)
+\end{lstlisting}
+The loop is running as until every task is included in the order. 
+especially the list comprehension, provides the tasks that are allowed to be next,
+because they are not in done and all their predecessors are in done.  
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    solution: dict[int, int] = {}
+    for j in order:
+        lo = max((solution[p] for p in pred[j]), default=0)      # aus den Vorgängern
+        hi = m - 1                                               # aus den Nachfolgern
+        solution[j] = rng.randint(lo, hi)
+
+    return solution
+\end{lstlisting}
+
+
+\section{Simulated Annealing}
+\section{Versuchsablauf}
+\section{Herausforderungen}

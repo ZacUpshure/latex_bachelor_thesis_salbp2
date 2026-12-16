@@ -1,0 +1,93 @@
+%
+% Persönliche Macros
+%
+%
+
+% Macros für Formeln
+\newcommand{\jw}{j\omega}
+
+% TikZ: SALBP-2 Beispiel (Moves und Metropolis-Akzeptanz, Kapitel 2)
+% \definecolor{cIO}{HTML}{E8E8E8}
+% \definecolor{cA}{HTML}{CFE5F6}
+% \definecolor{cB}{HTML}{FBE3C4}
+% \definecolor{cProc}{HTML}{F3F7FB}
+% \definecolor{cDec}{HTML}{FFF4CC}
+% \definecolor{cRej}{HTML}{F6D5D5}
+% \definecolor{cAcc}{HTML}{D8EDD5}
+% Farbpalette für Code-Blöcke (angelehnt an GitHub / One Light)
+\definecolor{codebg}{HTML}{F6F8FA}
+\definecolor{codeaccent}{HTML}{0969DA}
+\definecolor{codekeyword}{HTML}{CF222E}
+\definecolor{codecomment}{HTML}{6E7781}
+\definecolor{codestring}{HTML}{0A3069}
+\definecolor{codenumber}{HTML}{8C959F}
+\definecolor{codebuiltin}{HTML}{8250DF}
+\definecolor{codefunc}{HTML}{116329}
+
+% Globales Design für alle Code-Blöcke festlegen
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize\color{black!85},
+    keywordstyle=\color{codekeyword}\bfseries,
+    keywordstyle=[2]\color{codebuiltin},
+    keywordstyle=[3]\color{codefunc}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\tiny\ttfamily\color{codenumber},
+    morekeywords=[2]{print,len,range,int,float,str,list,dict,set,tuple,open,min,max,sum,enumerate,zip,sorted,abs},
+    morekeywords=[3]{self},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    breaklines=true,
+    breakatwhitespace=false,
+    postbreak=\mbox{\textcolor{codekeyword}{$\hookrightarrow$}\space},
+    captionpos=b,
+    keepspaces=true,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    % Akzentbalken links statt Vollrahmen
+    frame=leftline,
+    framerule=3pt,
+    rulecolor=\color{codeaccent},
+    framesep=8pt,
+    xleftmargin=2.2em,
+    framexleftmargin=2.2em,
+    aboveskip=1.2em,
+    belowskip=0.8em,
+    % Umlaute in Kommentaren erlauben
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+}
+
+% Den definierten Stil aktivieren
+\lstset{style=pythonstyle}
+
+\tikzset{
+  proc/.style={rectangle, rounded corners=0pt, draw=black!70,
+    minimum height=1cm, text width=4.4cm, align=center, font=\small},
+  io/.style={rectangle, draw=black!70, minimum height=1cm,
+    text width=3.6cm, align=center, font=\small},
+  dec/.style={diamond, aspect=2.1, draw=black!70, inner sep=1pt,
+    align=center, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!70},
+  lab/.style={font=\footnotesize\itshape, inner sep=2pt}
+}
+
+% \salbpTask{x}{Basis (Zeiteinheiten)}{Dauer}{Name}{Stil}; 1 Zeiteinheit = 0.3 cm
+\newcommand{\salbpTask}[5]{%
+  \path[#5] (#1,{#2*0.3}) rectangle ++(1.2,{#3*0.3});
+  \draw[#5] (#1,{#2*0.3}) rectangle ++(1.2,{#3*0.3});
+  \node[font=\small] at ({#1+0.6},{#2*0.3+#3*0.15}) {#4\,(#3)};}
+
+% \salbpStation{x}{Nr}{Last}
+\newcommand{\salbpStation}[3]{%
+  \node[font=\footnotesize] at ({#1+0.6},-0.3) {Station #2};
+  \node[font=\footnotesize] at ({#1+0.6},{#3*0.3+0.25}) {#3};}
+
+% Begriffe
+
+\newcommand{\OPV}{Operations\-ver\-stär\-ker}
+

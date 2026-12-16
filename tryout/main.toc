@@ -1,0 +1,28 @@
+\babel@toc {ngermanb}{}\relax 
+\contentsline {chapter}{\numberline {1}Einleitung}{2}{}%
+\contentsline {chapter}{\numberline {2}Theoretischer Hintergrund}{3}{}%
+\contentsline {section}{\numberline {2.1}Grundbegriffe und SALBP}{3}{}%
+\contentsline {subsection}{\numberline {2.1.1}Notation}{3}{}%
+\contentsline {subsection}{\numberline {2.1.2}Klassifikation von SALBP}{3}{}%
+\contentsline {subsection}{\numberline {2.1.3}SALBP-2}{4}{}%
+\contentsline {paragraph}{Problemstellung.}{4}{}%
+\contentsline {section}{\numberline {2.2}Ranked Positional Weight - RPW }{5}{}%
+\contentsline {section}{\numberline {2.3}Simulated Annealing - SA}{6}{}%
+\contentsline {section}{\numberline {2.4}Exakte Verfahren \& MIP Modell}{8}{}%
+\contentsline {subsection}{\numberline {2.4.1}Grundlegendes Modell für SALBP}{8}{}%
+\contentsline {chapter}{\numberline {3}Konzeptionierung und Entwurf}{9}{}%
+\contentsline {section}{\numberline {3.1}Anforderungen}{9}{}%
+\contentsline {section}{\numberline {3.2}Entwurf und Systemarchitektur}{9}{}%
+\contentsline {section}{\numberline {3.3}Argumentation und Begründung für Design-Entscheidungen}{10}{}%
+\contentsline {section}{\numberline {3.4}Daten \& Verarbeitung}{10}{}%
+\contentsline {chapter}{\numberline {4}Implementierung}{11}{}%
+\contentsline {section}{\numberline {4.1}Übersicht der technischen Realisierung}{11}{}%
+\contentsline {section}{\numberline {4.2}Parser \& Instanz Klasse}{12}{}%
+\contentsline {section}{\numberline {4.3}Startlösungen}{14}{}%
+\contentsline {subsection}{\numberline {4.3.1}RPW Solver mit suche über c}{14}{}%
+\contentsline {subsection}{\numberline {4.3.2}Zufallsstart}{16}{}%
+\contentsline {section}{\numberline {4.4}Simulated Annealing}{16}{}%
+\contentsline {section}{\numberline {4.5}Versuchsablauf}{16}{}%
+\contentsline {section}{\numberline {4.6}Herausforderungen}{16}{}%
+\contentsline {chapter}{\numberline {A}Angehängtes: Die Dateien des Pakets}{17}{}%
+\contentsline {chapter}{Literatur- und Quellenverzeichnis}{18}{}%

@@ -1,0 +1,163 @@
+\chapter{Konzeptionierung und Entwurf}
+
+\section{Anforderungen}
+
+The software needs to be able to read the dataset 
+(Otto benchmark n=50) and also be able to persist the data or at
+least have an internal model for applying any operations to it. 
+It is also necessary on some parts 
+for the software to recognize and have rules for the precedence 
+relations of the tasks.
+To perform the optimization tasks with the different procedures 
+mentioned in the theory chapter, the software needs components that
+function as solvers, like a RPW-Solver or a SA-Solver that can be 
+utilized by a Runner component that performs the experiment. 
+The software also need components to evaluate whatever Data 
+was produced by the experiment, which both the 
+experiment data and evaluations need persistance as well.
+The Experiments should be as recreatable as possible, therefore
+the software should provide some configurations of what time budget 
+is available in the experiment as well as seeds.
+after conducting the experiments, the software should be 
+export the information of the experiments, including results,
+configurations, evaluation and a log of the runs documenting 
+the sequence of events within an experiment.
+\section{Entwurf und Systemarchitektur}
+Im Experiment wird die Software für jede Instanz dreimal ausgeführt,
+wobei die Instanz zweimal mit dem SA-Löser gelöst wird, jedoch
+jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
+der vom RPW erzeugten Startlösung, der andere Durchlauf
+verwendet eine zufällige Startlösung. Beim dritten Durchlauf wird die Instanz
+mit dem MIP-Löser gelöst.
+\begin{center}
+\begin{tikzpicture}[
+        scale=0.9, transform shape,
+        node distance=1.4cm and 1.6cm,
+        box/.style={draw, minimum height=1cm, minimum width=2.6cm,
+                    align=center, font=\sffamily\small},
+        model/.style={box, rounded corners=4mm},          % NEU: Datenmodell
+        ctrl/.style={box, minimum width=4.2cm},
+        runner/.style={box, minimum width=3cm},
+        leaf/.style={box, minimum width=2.2cm},
+        flow/.style={-{Stealth[length=2.5mm]}, thick},
+        link/.style={thick},
+        dashed line/.style={thick, dashed},
+        dotted line/.style={thick, dotted},
+        stepno/.style={circle, draw, fill=white, inner sep=1pt,
+                     font=\sffamily\scriptsize},            % NEU: Schrittnummern
+        note/.style={font=\sffamily\scriptsize, align=center}
+    ]
+
+    % Obere Ebene
+    \node (data)   {Data};
+    \node[box, right=of data]      (parser)   {Parser};
+    \node[model, right=2cm of parser] (instance) {Instance\\Datastructure};
+
+    % Controller-Ebene
+    \node[ctrl, below=of parser]    (ctrl) {Pipeline Controller};
+    \node[box, left=of ctrl]        (conf) {Configuration\\(budget, seed)};  % NEU
+    \node[box] (log) at (instance |- ctrl) {Log Job};                        % verschoben
+    \node[note, below=1mm of log] {logs all\\components};                    % NEU
+
+    % Runner-Ebene
+    \node[runner, below left=1.4cm and 0.2cm of ctrl]  (eval) {Evaluation\\Job};
+    \node[runner, below=1.4cm of ctrl]                 (export) {Export\\Job};  % NEU: direkt am Controller
+    \node[runner, below right=1.4cm and 0.2cm of ctrl] (exp)  {Experiment\\Runner};
+
+    % Evaluation-Job
+
+
+    % Solver
+    \node[leaf, below=1.4cm of exp]           (sa)  {SA\\Solver};
+    \node[leaf, left=0.4cm of sa]             (rpw) {RPW\\Solver};
+    \node[leaf, right=0.4cm of sa]            (mip) {MIP\\Solver};
+    \node[draw, dashed, rounded corners, inner sep=4pt, fit=(rpw)(sa)(mip),
+          label={[note]below:Solver interface}] {};                           % NEU
+
+    % Kanten
+    \draw[flow] (data)   -- (parser);
+    \draw[flow] (conf)   -- (ctrl);                                          % NEU
+    \draw[flow] (parser) -- (instance) node[note, midway, above] {creates};  % war gestrichelt
+    \draw[flow] (parser) -- (ctrl) node[stepno, midway] {1};
+    \draw[dashed line] (log) -- (ctrl);
+    \draw[flow] (ctrl.south) ++(1.2,0)  -- (exp.north)  node[stepno, midway] {2};
+    \draw[flow] (ctrl.south) ++(-1.2,0) -- (eval.north) node[stepno, midway] {3};
+    \draw[flow] (ctrl.south) -- (export.north)          node[stepno, midway] {4};
+
+                             % jetzt Pfeil
+    \foreach \n in {rpw, sa, mip} \draw[flow] (exp.south) -- (\n.north);      % jetzt Pfeile
+
+\end{tikzpicture}
+\end{center}
+(convo 5, AXEA-X7NV-IUTT-YU7D)
+\section{Argumentation und Begründung für Design-Entscheidungen}
+\begin{table}[htbp]
+    \centering
+    \begin{minipage}[t]{0.48\linewidth}
+        The components are partially derived from the requirements
+        that the research question of the thesis is demanding.
+        As established in the theory chapter, the main 
+        information that is examined in the proposed 
+        experiment, is the difference in quality of the 
+        initial solution. Therefore the the idea to 
+        require interchangble initial solutions came to mind.
+        The hybrid of RPW and SA, would be advantageous,
+        because it can be implemented well in python and 
+        it has clear examples in literature that can be cited. 
+        The MIP solver is less part of what the paper is 
+        examining, and more just a tool to see how well the heuristic 
+        solution compares to an exact one.   
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.46\linewidth}
+        % \centering
+        \caption{Ordnerstruktur}
+        \label{tab:ordnerstruktur}
+        \begin{tabularx}{\linewidth}{@{}lX@{}}
+            \toprule
+            Ordner          & Funktion                       \\
+            \midrule
+            data/           & Parser, Instanz, Vorranggraph  \\
+            solvers/        & RPW, random, SA, MIP           \\
+            experiment/     & Runner, Config                 \\
+            evaluation/     & Auswertung, Metriken           \\
+            export/         & Exporter, Log                  \\
+            pipeline/       & Ochestration                   \\
+            \bottomrule
+        \end{tabularx}
+    \end{minipage}
+\end{table}
+In order to have any algorithm work on the imported data, 
+the software needs a datastructre to process and apply the 
+algorithms to. Having the parser create objects from the 
+data is more flexable to work with. e.g. Since the 
+dataset is originally made for SALBP-1, adding 
+the given number of workstations that SALBP-2
+needs, it is easy to add this information to the 
+object. The experiment and the pipeline concepts boil down to
+when the components of what is needed to execute an operation 
+in terms of, if for example two different initial solutions are wanted
+in the experiment, the solvers to produce them exist, and now 
+a control component that also assembles the experiment,
+that hold the schedules and make the calls accordingly should
+be designed to run automatically. Which is where the Idea of the 
+pipeline mechanic came in handy, because the pipeline can run on a 
+defined schedule, automate and run jobs etc. which is really useful 
+to conduct the experiments. The evaluation serves as a component 
+to piece together the results of the experiments together with
+further further information like lower bounds and a certain formation 
+of the data before it is passed to the export component. 
+The export component is necessary to eventually having the results 
+exported together with logs of the run. The log collection 
+was an option that is helpful to have an exact timeline of what
+component did what action within the experiment. To obtain 
+more transparency for recreation.
+
+\section{Daten \& Verarbeitung}  
+
+\begin{lstlisting}[language=Python, caption=Einlesen einer Adjazenzliste]
+
+\end{lstlisting}
+
+
+

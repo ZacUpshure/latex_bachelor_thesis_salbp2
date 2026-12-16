@@ -1,0 +1,88 @@
+%%
+%% Berliner Hochschule für Technik --  Abschlussarbeit
+%%
+%% Kapitel 1
+%%
+%%
+
+\chapter{Einleitung}
+
+% This paper will focus on combining two different procedures 
+% including a construction heuristic (RPW) to create a
+% pre-optimized solution and a meta-heuristic procedure (SA) that is supposed to 
+% transform this given solution to proceed optimization. As well as using a 
+% MIP Solver to provide an exact solution seperately, as a reference. 
+% In this arrangement, a lower bound can be used to see how far the solution is
+% away from the shortest possible cycletime in a respective configuration.
+% Essentially the research question of the thesis, is examining to what extent does an 
+% RPW initial solution improve the outcome of SA compared to a random initial 
+% solution, given the same time budget, and at what instance size does this 
+% effect begin to diminish?. Now this effect of the initial solution for salbp-2
+% according to scholl \& becker is not definite. scholl \& becker (2006, Abschn. 5.3.2–5.3.3) 
+% report for Tabu search, that the quality of the initial solution in salbp-2
+% barely makes a difference. but it does seems to be important for salbp-1.
+% To the author’s knowledge, this has not been examined systematically 
+% for Simulated Annealing. 
+% So this paper examines this effect for salbp-2, comparing an initial 
+% solution produced by an construction heuristic to a feasable random one.  
+
+% Übersetzt mit DeepL.com (kostenlose Version)   
+Im Mittelpunkt dieser Arbeit steht die Kombination zweier verschiedener Verfahren,
+darunter eine konstruktive Heuristik (RPW) zur Erzeugung einer
+voroptimierten Lösung und ein metaheuristisches Verfahren (SA), das
+diese vorgegebene Lösung umwandeln soll, um die Optimierung fortzusetzen. Zudem wird ein
+MIP-Solver verwendet, um separat eine exakte Lösung als Referenz zu liefern.
+In diesem Ansatz kann eine Untergrenze herangezogen werden, um zu ermitteln, wie weit die Lösung
+von der kürzestmöglichen Zykluszeit in einer jeweiligen Konfiguration entfernt ist.
+Im Wesentlichen besteht die Forschungsfrage der Arbeit darin, zu untersuchen, inwieweit eine
+RPW-Anfangslösung das Ergebnis von SA im Vergleich zu einer zufälligen Anfangslösung
+bei gleichem Zeitbudget verbessert und ab welcher Instanzgröße dieser
+Effekt nachzulassen beginnt. Nun ist dieser Effekt der Anfangslösung für SALBP-2
+nach Scholl \& Becker nicht eindeutig. Scholl \& Becker (2006, Abschn. 5.3.2–5.3.3)
+berichten für die Tabu-Suche, dass die Qualität der Anfangslösung bei SALBP-2
+kaum einen Unterschied macht. Für SALBP-1 scheint sie jedoch wichtig zu sein.
+Nach Kenntnis des Autors wurde dies für das Simulierte Annealing noch nicht systematisch
+untersucht.
+Daher untersucht dieser Beitrag diesen Effekt für salbp-2 und vergleicht dabei eine
+durch eine Konstruktionsheuristik erzeugte Anfangslösung mit einer zufälligen, realisierbaren Lösung.
+(convo 4, BLO3-7LVL-NCM4-0MVZ, 01Q8-AO7L-ZD39-6SFJ, MNLE-NRWG-T7WM-KKCN)
+\\
+\\
+% SALBP are integer linear programming problems.
+% SALBP-2 is a NP-hard problem, so for large instances, 
+% exact methods cannot be applied within a reasonable amount of time.
+% State-of-the-art comprises different heuristic procedures as well as exact procedures
+% for this subclass of ALB problems. In SALBP, a paced assembly line is made of
+% a chain of stations in which each station has a subset of tasks.
+% So in SALBP-2 tasks are to be distributed under precedence constraints,
+% among a fixed number of stations in order to minimize the cycle time.
+% Übersetzt mit DeepL.com (kostenlose Version)    
+SALBP sind ganzzahlige lineare Programmierprobleme.
+SALBP-2 ist ein NP-schweres Problem, sodass bei großen Instanzen
+exakte Verfahren nicht innerhalb einer angemessenen Zeit angewendet werden können.
+Der aktuelle Stand der Technik umfasst verschiedene heuristische Verfahren sowie exakte Verfahren
+für diese Unterklasse von ALB-Problemen. Bei SALBP besteht eine getaktete Fertigungsstraße aus
+einer Kette von Stationen, wobei jede Station eine Teilmenge von Aufgaben hat.
+Bei SALBP-2 müssen also Aufgaben unter Berücksichtigung von Vorlaufbedingungen
+auf eine feste Anzahl von Stationen verteilt werden, um die Zykluszeit zu minimieren.
+(convo 4, 992U-0M7E-L211-D3TW, LN15-AE4S-VFES-BMLL, 8U4K-6ZTA-YBRG-0YGQ)
+\\
+\\
+Die Gliederung lehnt sich an den Leitpfaden für Abschlussarbeiten 
+(Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit, Stand 
+10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß). Wesentlichen Bestandteile sind 
+das Kapitel Einleitung, diese beinhaltet die Vorstellung der Aufgabenstellung, Einführung
+in das Themengebiet, Motivation, Stand der Technik, Identifikation von Forschungslücken,
+Darstellung des eigenen Beitrags, Vorstellung und Erläuterung der Gliederung. 
+Das Kapitel Theoretischer Hintergrund erläutert die theoretischen Konzepte, stellt
+verwendete Technologien vor so wie ihre Standards und durchläuft eine Aufbereitung 
+der mathematischen bzw. technischen Grundlagen. Das Kapitel Konzeption und Entwurf
+befasst sich mit der Anforderungsanalyse, die Vorstellung des Entwurfs bzw. 
+der Systemarchitektur. In dem Kapitel Implementierung wird die technische 
+realisierung beschrieben und dargestellt. Wichtige Algorithmen und Komponente 
+werden dabei hervorgehoben. Schlussendlich folgt das Kapitel der Ergebnisse wobei 
+der Testaufbau und die Methodik beschrieben wird. Das umfasst auch Darstellung und 
+Bewertung der Ergebnisse, sowie eventuelle Misserfolge und eine Diskussion der 
+Ergebnisse mit entsprechenden vergleich von bestehenden Lösungen.
+In der Zusammenfassung gibt es noch eine kritische Reflexion und ein Fazit mit Ausblick.
+
