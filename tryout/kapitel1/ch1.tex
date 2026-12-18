@@ -30,21 +30,23 @@
 Im Mittelpunkt dieser Arbeit steht die Kombination zweier verschiedener Verfahren,
 darunter eine konstruktive Heuristik (RPW) zur Erzeugung einer
 voroptimierten Lösung und ein metaheuristisches Verfahren (SA), das
-diese vorgegebene Lösung umwandeln soll, um die Optimierung fortzusetzen. Zudem wird ein
-MIP-Solver verwendet, um separat eine exakte Lösung als Referenz zu liefern.
+diese vorgegebene Lösung umwandeln soll, um die Optimierung fortzusetzen. Zudem war ein
+MIP-Solver vorgesehen, um separat eine exakte Lösung als Referenz zu liefern;
+da dessen Implementierung vollständig KI-generiert ist, wird er nicht verwendet
+(siehe Anhang und Ausblick).
 In diesem Ansatz kann eine Untergrenze herangezogen werden, um zu ermitteln, wie weit die Lösung
-von der kürzestmöglichen Zykluszeit in einer jeweiligen Konfiguration entfernt ist.
+von der kürzestmöglichen Taktzeit in einer jeweiligen Konfiguration entfernt ist.
 Im Wesentlichen besteht die Forschungsfrage der Arbeit darin, zu untersuchen, inwieweit eine
 RPW-Anfangslösung das Ergebnis von SA im Vergleich zu einer zufälligen Anfangslösung
-bei gleichem Zeitbudget verbessert und ab welcher Instanzgröße dieser
+bei gleicher Anzahl an SA-Iterationen verbessert und ab welcher Instanzgröße dieser
 Effekt nachzulassen beginnt. Nun ist dieser Effekt der Anfangslösung für SALBP-2
 nach Scholl \& Becker nicht eindeutig. Scholl und Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}
 berichten für die Tabu-Suche, dass die Qualität der Anfangslösung bei SALBP-2
 kaum einen Unterschied macht. Für SALBP-1 scheint sie jedoch wichtig zu sein.
-Nach Kenntnis des Autors wurde dies für das Simulierte Annealing noch nicht systematisch
+Nach Kenntnis des Autors wurde dies für Simulated Annealing noch nicht systematisch
 untersucht.
-Daher untersucht dieser Beitrag diesen Effekt für salbp-2 und vergleicht dabei eine
-durch eine Konstruktionsheuristik erzeugte Anfangslösung mit einer zufälligen, realisierbaren Lösung.
+Daher untersucht dieser Beitrag diesen Effekt für SALBP-2 und vergleicht dabei eine
+durch eine Konstruktionsheuristik erzeugte Anfangslösung mit einer zufälligen, zulässigen Lösung.
 (convo 4, BLO3-7LVL-NCM4-0MVZ, 01Q8-AO7L-ZD39-6SFJ, MNLE-NRWG-T7WM-KKCN)
 \\
 \\
@@ -57,20 +59,20 @@ durch eine Konstruktionsheuristik erzeugte Anfangslösung mit einer zufälligen,
 % So in SALBP-2 tasks are to be distributed under precedence constraints,
 % among a fixed number of stations in order to minimize the cycle time.
 % Übersetzt mit DeepL.com (kostenlose Version)    
-SALBP sind ganzzahlige lineare Programmierprobleme.
+SALBP lassen sich als ganzzahlige lineare Programme formulieren.
 SALBP-2 ist ein NP-schweres Problem, sodass bei großen Instanzen
 exakte Verfahren nicht innerhalb einer angemessenen Zeit angewendet werden können.
 Der aktuelle Stand der Technik umfasst verschiedene heuristische Verfahren sowie exakte Verfahren
 für diese Unterklasse von ALB-Problemen. Bei SALBP besteht eine getaktete Fertigungsstraße aus
 einer Kette von Stationen, wobei jede Station eine Teilmenge von Aufgaben hat.
-Bei SALBP-2 müssen also Aufgaben unter Berücksichtigung von Vorlaufbedingungen
-auf eine feste Anzahl von Stationen verteilt werden, um die Zykluszeit zu minimieren.
+Bei SALBP-2 müssen also Aufgaben unter Berücksichtigung von Vorrangbeziehungen
+auf eine feste Anzahl von Stationen verteilt werden, um die Taktzeit zu minimieren.
 (convo 4, 992U-0M7E-L211-D3TW, LN15-AE4S-VFES-BMLL, 8U4K-6ZTA-YBRG-0YGQ)
 \\
 \\
-Die Gliederung lehnt sich an den Leitpfaden für Abschlussarbeiten 
+Die Gliederung lehnt sich an den Leitfaden für Abschlussarbeiten 
 (Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit, Stand 
-10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß). Wesentlichen Bestandteile sind 
+10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß)~\cite{voss2025}. Wesentlichen Bestandteile sind 
 das Kapitel Einleitung, diese beinhaltet die Vorstellung der Aufgabenstellung, Einführung
 in das Themengebiet, Motivation, Stand der Technik, Identifikation von Forschungslücken,
 Darstellung des eigenen Beitrags, Vorstellung und Erläuterung der Gliederung. 
