@@ -7,3 +7,63 @@
 
 
 \chapter{Angehängtes: Die Dateien des Pakets}
+
+Dieser Anhang enthält die verwendeten Bibliotheken der Software
+(Abschnitt~\ref{sec:anhang_bibliotheken}) sowie den Quelltext des MIP-Solvers,
+der in den Experimenten nicht verwendet wird (Abschnitt~\ref{sec:anhang_mip}).
+
+\section{Verwendete Bibliotheken}
+\label{sec:anhang_bibliotheken}
+Tabelle~\ref{tab:bibliotheken} listet die externen Bibliotheken und Werkzeuge
+mit den in \texttt{uv.lock} festgelegten Versionen auf.
+Tabelle~\ref{tab:stdlib} listet die verwendeten Module der Python-Standardbibliothek.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Externe Bibliotheken und Werkzeuge}
+  \label{tab:bibliotheken}
+  \begin{tabular}{@{}llp{7cm}@{}}
+    \toprule
+    Name & Version & Verwendung \\
+    \midrule
+    Python      & $\geq$ 3.13 & Programmiersprache (\texttt{requires-python}) \\
+    uv / uv\_build & $\geq$ 0.13.7 & Paketverwaltung, Build-Backend und Aufruf \texttt{uv run salbp-2} \\
+    tqdm        & 4.70.1  & Fortschrittsanzeige im Experiment Runner \\
+    OR-Tools    & 9.15.6755 & MIP-Solver (\texttt{pywraplp}); nur im nicht verwendeten MIP-Solver \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verwendete Module der Python-Standardbibliothek}
+  \label{tab:stdlib}
+  \begin{tabular}{@{}lp{9cm}@{}}
+    \toprule
+    Modul & Verwendung \\
+    \midrule
+    \texttt{random}      & Zufallszahlen mit Seed (Zufallsstart, SA) \\
+    \texttt{math}        & Exponentialfunktion der Akzeptanzregel in SA \\
+    \texttt{collections} & \texttt{defaultdict} für Adjazenzlisten und Stationslasten \\
+    \texttt{statistics}  & Mittelwerte in der Auswertung \\
+    \texttt{pathlib}, \texttt{re} & Dateipfade und Sortierung der Instanzdateien \\
+    \texttt{tomllib}, \texttt{argparse} & Konfigurationsdatei und Kommandozeile \\
+    \texttt{json}, \texttt{csv}, \texttt{shutil} & Export der Ergebnisse und der Konfiguration \\
+    \texttt{logging}, \texttt{datetime} & Protokollierung und Zeitstempel \\
+    \texttt{time} & Zeitmessung (nur im MIP-Solver) \\
+    \texttt{typing}, \texttt{dataclasses} & Typangaben und Konfigurationsklasse \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\section{MIP-Solver (KI-generiert, nicht verwendet)}
+\label{sec:anhang_mip}
+Der folgende Quelltext (Listing~\ref{lst:mip_solver}) wurde vollständig von
+Claude (Anthropic) generiert und wird in den Experimenten nicht verwendet; der
+Aufruf im Experiment Runner ist auskommentiert. Die Herkunft ist im Kopf der Datei
+und in \texttt{docs/KI\_Nutzung.md} dokumentiert.
+
+\lstinputlisting[language=Python, breaklines=true, basicstyle=\ttfamily\scriptsize,
+  caption={MIP-Solver \texttt{mip\_solver.py} (KI-generiert, nicht verwendet)},
+  label=lst:mip_solver]{code/mip_solver.py}
