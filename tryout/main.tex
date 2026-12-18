@@ -39,7 +39,7 @@
 % Deutsche Bezeichnungen fuer Code-Ausschnitte und deren Verzeichnis
 \renewcommand{\lstlistingname}{Listing}
 \renewcommand{\lstlistlistingname}{Verzeichnis der Quelltexte}
-%%\usepackage{hyperref}
+%% hyperref (klickbare Verweise) wird ganz am Ende der Präambel geladen
 
 %%
 %% Es folgen einige Zusätze, die in Kapitel 1 beschriben sind. 
@@ -90,6 +90,8 @@ Durchlaufzeiten einer Automobilfertigungslinie}
   \end{tabular}
 }
 
+% Klickbare Verweise im PDF (Inhaltsverzeichnis, \ref, \cite); muss zuletzt geladen werden
+\usepackage[hidelinks]{hyperref}
 %%\renewcommand{\baselinestretch}{1.05} 
 \begin{document}
 \pagestyle{fancy}
