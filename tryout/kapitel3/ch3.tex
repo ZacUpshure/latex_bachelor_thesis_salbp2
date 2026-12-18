@@ -16,19 +16,21 @@ The software also need components to evaluate whatever Data
 was produced by the experiment, which both the 
 experiment data and evaluations need persistance as well.
 The Experiments should be as recreatable as possible, therefore
-the software should provide some configurations of what time budget 
-is available in the experiment as well as seeds.
+the software should provide some configurations of how many stations 
+are used in the experiment as well as seeds.
 after conducting the experiments, the software should be 
 export the information of the experiments, including results,
 configurations, evaluation and a log of the runs documenting 
 the sequence of events within an experiment.
 \section{Entwurf und Systemarchitektur}
-Im Experiment wird die Software für jede Instanz dreimal ausgeführt,
-wobei die Instanz zweimal mit dem SA-Löser gelöst wird, jedoch
+Im Experiment wird die Software für jede Instanz zweimal ausgeführt,
+wobei die Instanz beide Male mit dem SA-Löser gelöst wird, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
 der vom RPW erzeugten Startlösung, der andere Durchlauf
-verwendet eine zufällige Startlösung. Beim dritten Durchlauf wird die Instanz
-mit dem MIP-Löser gelöst. Abbildung~\ref{fig:systemarchitektur} zeigt den Aufbau.
+verwendet eine zufällige Startlösung. Ursprünglich war ein dritter Durchlauf
+mit einem MIP-Löser als exakte Referenz vorgesehen. Da diese Implementierung
+vollständig KI-generiert ist, wird sie in den Experimenten nicht verwendet
+(siehe Anhang und Ausblick). Abbildung~\ref{fig:systemarchitektur} zeigt den Aufbau.
 \begin{figure}[htbp]
   \centering
 \begin{tikzpicture}[
@@ -56,7 +58,7 @@ mit dem MIP-Löser gelöst. Abbildung~\ref{fig:systemarchitektur} zeigt den Aufb
 
     % Controller-Ebene
     \node[ctrl, below=of parser]    (ctrl) {Pipeline Controller};
-    \node[box, left=of ctrl]        (conf) {Configuration\\(budget, seed)};  % NEU
+    \node[box, left=of ctrl]        (conf) {Configuration\\(m, seed)};  % NEU
     \node[box] (log) at (instance |- ctrl) {Log Job};                        % verschoben
     \node[note, below=1mm of log] {logs all\\components};                    % NEU
 
@@ -71,8 +73,9 @@ mit dem MIP-Löser gelöst. Abbildung~\ref{fig:systemarchitektur} zeigt den Aufb
     % Solver
     \node[leaf, below=1.4cm of exp]           (sa)  {SA\\Solver};
     \node[leaf, left=0.4cm of sa]             (rpw) {RPW\\Solver};
-    \node[leaf, right=0.4cm of sa]            (mip) {MIP\\Solver};
-    \node[draw, dashed, rounded corners, inner sep=4pt, fit=(rpw)(sa)(mip),
+    \node[leaf, left=0.4cm of rpw]            (rnd) {Zufalls-\\Solver};
+    \node[leaf, right=0.4cm of sa, dashed, draw=gray, text=gray] (mip) {MIP\\Solver\\(nicht verwendet)};
+    \node[draw, dashed, rounded corners, inner sep=4pt, fit=(rnd)(rpw)(sa)(mip),
           label={[note]below:Solver interface}] {};                           % NEU
 
     % Kanten
@@ -86,7 +89,8 @@ mit dem MIP-Löser gelöst. Abbildung~\ref{fig:systemarchitektur} zeigt den Aufb
     \draw[flow] (ctrl.south) -- (export.north)          node[stepno, midway] {4};
 
                              % jetzt Pfeil
-    \foreach \n in {rpw, sa, mip} \draw[flow] (exp.south) -- (\n.north);      % jetzt Pfeile
+    \foreach \n in {rnd, rpw, sa} \draw[flow] (exp.south) -- (\n.north);
+    \draw[flow, dashed, gray] (exp.south) -- (mip.north);      % jetzt Pfeile
 
 \end{tikzpicture}
   \caption{Entwurf der Systemarchitektur und Ablauf der Komponenten}
@@ -109,8 +113,9 @@ Tabelle~\ref{tab:ordnerstruktur} zeigt die Ordnerstruktur des Pakets.
         because it can be implemented well in python and 
         it has clear examples in literature that can be cited. 
         The MIP solver is less part of what the paper is 
-        examining, and more just a tool to see how well the heuristic 
-        solution compares to an exact one.   
+        examining, and was planned as a tool to see how well the heuristic 
+        solution compares to an exact one. It is not used in the
+        experiments (see appendix and outlook).   
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
@@ -122,7 +127,7 @@ Tabelle~\ref{tab:ordnerstruktur} zeigt die Ordnerstruktur des Pakets.
             Ordner          & Funktion                       \\
             \midrule
             data/           & Parser, Instanz, Vorranggraph  \\
-            solvers/        & RPW, random, SA, MIP           \\
+            solvers/        & RPW, random, SA, MIP (nicht verwendet) \\
             experiment/     & Runner, Config                 \\
             evaluation/     & Auswertung, Metriken           \\
             export/         & Exporter, Log                  \\
