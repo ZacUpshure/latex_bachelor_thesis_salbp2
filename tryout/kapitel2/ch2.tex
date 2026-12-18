@@ -76,9 +76,10 @@ Vorrangsbeziehungen einhält
 und die Taktzeit minimiert (Scholl \& Becker 2006, Abschn. 2). Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
-Die formale Modellierung als MIP folgt in Abschnitt (Exakte Verfahren \& MIP Modell).
+Die formale Modellierung als MIP folgt in Abschnitt~\ref{sec:mip}.
 \\\\
-\begin{center}
+\begin{figure}[htbp]
+  \centering
   \begin{tikzpicture}[
       task/.style   = {circle, draw, thick, minimum size=0.9cm, inner sep=0pt, fill=white},
       prec/.style   = {-{Stealth[length=2.5mm]}, thick},
@@ -120,13 +121,15 @@ Die formale Modellierung als MIP folgt in Abschnitt (Exakte Verfahren \& MIP Mod
     \node[align=center] at (4,-3.8)
       {Taktzeit $c = 10\,$s \quad mit $c \geq \max_k t(S_k)$};
   \end{tikzpicture}
-\end{center}
+  \caption{Beispiel einer SALBP-2-Zuordnung von sechs Aufgaben auf drei Stationen}
+  \label{fig:salbp2_beispiel}
+\end{figure}
 Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 10 = \underline{30s} $ und einer
 Arbeitslast:
 \begin{table}[htbp]
   \centering
-  \caption{Bearbetungszeit pro Aufgabe}
-  \label{tab:klassifizierung_salbp}
+  \caption{Bearbeitungszeit pro Aufgabe}
+  \label{tab:bearbeitungszeiten}
   \begin{tabular}{@{}llllll@{}}
     \toprule
     A & B & C & D & E & F \\
@@ -335,7 +338,7 @@ Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.
 \begin{table}[htbp]
   \centering
   \caption{Notation für Nachbarschaftsdefinition}
-  \label{tab:klassifizierung_salbp}
+  \label{tab:notation_nachbarschaft}
   \begin{tabular}{@{}lll@{}}
     \toprule
     Notation & Beschreibung  \\
@@ -346,7 +349,8 @@ Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.
   \end{tabular}
 \end{table}
 % tikz bild
-\begin{center}
+\begin{figure}[htbp]
+  \centering
   \begin{tikzpicture}[scale=0.7, transform shape]
 
   % ---------- Vorbereitung ----------
@@ -392,7 +396,9 @@ Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.
   \end{scope}
 
   \end{tikzpicture}
-\end{center}
+  \caption{Ablauf der Hauptschleife von Simulated Annealing}
+  \label{fig:sa_ablauf}
+\end{figure}
 
 \section{Exakte Verfahren \& MIP Modell}
 \label{sec:mip}

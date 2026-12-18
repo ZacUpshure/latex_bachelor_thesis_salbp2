@@ -29,7 +29,8 @@ jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
 der vom RPW erzeugten Startlösung, der andere Durchlauf
 verwendet eine zufällige Startlösung. Beim dritten Durchlauf wird die Instanz
 mit dem MIP-Löser gelöst.
-\begin{center}
+\begin{figure}[htbp]
+  \centering
 \begin{tikzpicture}[
         scale=0.9, transform shape,
         node distance=1.4cm and 1.6cm,
@@ -88,7 +89,9 @@ mit dem MIP-Löser gelöst.
     \foreach \n in {rpw, sa, mip} \draw[flow] (exp.south) -- (\n.north);      % jetzt Pfeile
 
 \end{tikzpicture}
-\end{center}
+  \caption{Entwurf der Systemarchitektur und Ablauf der Komponenten}
+  \label{fig:systemarchitektur}
+\end{figure}
 (convo 5, AXEA-X7NV-IUTT-YU7D)
 \section{Argumentation und Begründung für Design-Entscheidungen}
 \begin{table}[htbp]
