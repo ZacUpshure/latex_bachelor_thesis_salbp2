@@ -6,17 +6,16 @@ The Software is written in Python 3.13. and needs at least version 3.13
 to properly run the software. The implementation was 
 intended to be a python package that runs and is being called 
 in the terminal and does not come with a graphical user interface. 
-The "'experiment.toml"' configures the parameters by which the 
+The "`experiment.toml"' configures the parameters by which the 
 experiment is run. This includes the data path, number of stations, 
-random seed, time budget and export location. In the final version the 
-code for the MIP solver is comented out, the reason being that the time
-that the software need woul increase so much that it would take too long 
-to conduct the experiments of the instances in a loop. Therefor the 
-commented code is part of the appendix. The first step of everything 
+random seed and export location. In the final version the 
+code for the MIP solver is comented out, the reason being that this implementation
+is entirely ai generated and is not used in the experiments. Therefor the 
+commented code is part of the appendix and the MIP is part of the outlook. The first step of everything 
 was to have a datastructure that can be used to create objects that hold
 the actual content of the instances. And in order to create instances from
 the benchmark, a parser is neccessary as well. Since the benchmark uses its
-own data format "'.alb"', there wasnt a pre existing parser that to do it,
+own data format "`.alb"', there wasnt a pre existing parser that to do it,
 this was part of the personal contribution together with the instance class.
 After this, the individual solvers and the experiment runner component followed.
 The idea was to go through the procedure step by step, when the data 
@@ -31,8 +30,7 @@ function as argument for the next. That started as a sort if sandbox of
 testing the components to later turning the sequence of function calls into 
 function itself that can be used in a loop. The SA solver uses the 
 implementation of geeksforgeeks.org as referenced in the sourcecode
-for the main loop, but uses different parameters and partially different 
-parameters and some of the content differs as well. 
+for the main loop, but uses different parameters and some of the content differs as well. 
 Finally there was the last layer which was the pipeline controller,
 although it is noted that this part is entirely ai generated and is
 not part of the personal contribution among a few other things that 
@@ -47,12 +45,12 @@ building up to the ochestration layer.
 most of the decisions where pretty straight foward when it comes to choosing 
 the types, but the task time and the precedence relations had an important
 difference although the entry looks quite similar within the benchmarks,
-the task time has one position for time and one for the station number
-each station has exactly one task time attached to it. for this, 
+the task time has one position for time and one for the task number
+each task has exactly one task time attached to it. for this, 
 a dictionary with two integer positions is sufficient. But this cannot be
 used for the precedence relations because the in the precedences list,
-one station does not only have one relation with another station, but one
-station can have many relations to other stations. for that reason, 
+one task does not only have one relation with another task, but one
+task can have many relations to other tasks. for that reason, 
 there is another type that suits this structure better. In this case 
 a list of tuples gave a flexable ground to later perform algorithms and 
 operations.
@@ -96,7 +94,7 @@ class Instance:
 \newpage
 When reading the file into the parser, the file can be treadet as a 
 text file essentially. The headlines are marked with 
-the characters "'<"' and "'>"'. The parser iterates over the file line by
+the characters "`<"' and "`>"'. The parser iterates over the file line by
 line, but the data is in a different format each section. So the parser needs
 to keep track of the sections to know what information it is storing and how. 
 So the section variable is assigned to the value of the current line if the
@@ -146,11 +144,11 @@ positional weights and the predecessors to finally solve salbp-2.
 Within the parser there are 
 also a few utility functions, among those, there are two functions that convert the tuple 
 list into a dictionary adjacency list for both successor and predecessor. 
-Both functions create a new list and then loop through the old list. when 
+Both functions create a new dictionary (defaultdict) and then loop through the tuple list. when 
 the key `i` appears for the first time in the list, `defaultdict` 
 automatically sets `succ[i] = []` and then appends `j` at that position.
 In the function for the predecessor, `i` and `j` are swapped; when we 
-write `pred[j].append[i]`, we get exactly the predecessor.
+write `pred[j].append(i)`, we get exactly the predecessor.
 
 \begin{lstlisting}[language=Python, caption=convert successors Funktion]
 # convert tuple list into dictionary adjacancy list for successors
@@ -205,18 +203,18 @@ def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict
     return ergebnis
 \end{lstlisting}
 After that the result is a dictionary that contains the positional weights
-of all tasks of a respective instance. At this point the list is not yet
+of all tasks of a respective instance. At this point the dictionary is not yet
 sorted. In order to obtain the ranked position weight as the name states,
 the list needs to be sorted in a descending way. So it starts with the
-largest positional weight and decreases from there. By the time the 
+largest positional weight and decreases from there. If two tasks have the same weight, the smaller task number comes first. By the time the 
 tasks are now sorted, the positional weight can be discarded. The only 
 reason the positional weight was calculated was so it could be used to 
 sort the list of tasks by that value.  
 \newpage
-From the ranked list which is stored in "'unassigned"' in this excerpt, the function
-uses greedy logic to open the first task that still fits in the remaining time
+From the ranked list which is stored in "`unassigned"' in this excerpt, the function
+uses greedy logic to assign the first task that still fits in the remaining time
 that is left until the station load surpasses c. Also its predecessors need to be 
-already assigned. After that, it repeats. When the station load reaches (<= c), the station 
+already assigned. After that, it repeats. When no remaining task fits into the station anymore, the station 
 closes and the next one opens up.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     while unassigned:
@@ -248,7 +246,7 @@ with each c value and stop once the first list is found, where the lenght
 is smaller or equal to m, and return that list of assignments together with
 the c value that was used to set the limit of station loads, within the interval 
 of the bounds. (reference in theory)
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+\begin{lstlisting}[language=Python, caption=Auschnitt solve salbp2 Funktion]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
 
@@ -269,17 +267,17 @@ of the bounds. (reference in theory)
 %     \toprule
 %     Notation  & Bezeichnung (eng.)        \\
 %     \midrule
-%     m, c   & Number of tasks; index $j=1,\dots,n$  \\
+%     $n$   & Number of tasks; index $j=1,\dots,n$  \\
 %     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
 %     $m$   & Number of stations; index $k=1,\dots,m$  \\
 %     \bottomrule
 %   \end{tabular}
 % \end{table}
-The random solver takes a different appoach, because the number of
-stations m is a fixed number and the cycletime c is resulting in the end.
+The random solver takes a different appoach, because the
+tasks are directly assigned to the fixed number of stations m and the cycletime c is resulting in the end.
 Beginning with the random order function, that produces a random but
 feasable order. 
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+\begin{lstlisting}[language=Python, caption=Auschnitt random order Funktion]
     while len(order) < len(tasks):
         available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
         j = rng.choice(available)           
@@ -289,7 +287,7 @@ feasable order.
 The loop is running as until every task is included in the order. 
 especially the list comprehension, provides the tasks that are allowed to be next,
 because they are not in done and all their predecessors are in done.  
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+\begin{lstlisting}[language=Python, caption=Auschnitt assign random stations Funktion]
     solution: dict[int, int] = {}
     for j in order:
         lo = max((solution[p] for p in pred[j]), default=0)      # 
