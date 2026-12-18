@@ -316,7 +316,7 @@ verbleibende Zeit passt, bevor die Stationsbelegung $c$ überschreiten würde.
 Außerdem müssen ihre Vorgänger bereits zugewiesen sein. Danach wiederholt sich der
 Vorgang. Wenn keine verbleibende Task mehr in die Station passt, wird die Station
 geschlossen und die nächste geöffnet.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+\begin{lstlisting}[language=Python, caption=Ausschnitt task assignment c Funktion]
     while unassigned:
         station: list[int] = []
         load = 0
@@ -354,7 +354,7 @@ sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
 diese Liste der Zuordnungen wird zusammen mit dem Wert von $c$ zurückgegeben, der
 innerhalb des Intervalls der Schranken als Grenze für die Stationsbelegung
 verwendet wurde. (Verweis auf Theorie)
-\begin{lstlisting}[language=Python, caption=Auschnitt solve salbp2 Funktion]
+\begin{lstlisting}[language=Python, caption=Ausschnitt solve salbp2 Funktion]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
 
@@ -367,43 +367,61 @@ verwendet wurde. (Verweis auf Theorie)
 \newpage
 \subsection{Zufallsstart}
 
-% \begin{table}[htbp]
-%   \centering
-%   \caption{Notationen von SALBP}
-%   \label{tab:notation_salbp}
-%   \begin{tabular}{@{}llp{6.5cm}@{}}
-%     \toprule
-%     Notation  & Bezeichnung (eng.)        \\
-%     \midrule
-%     $n$   & Number of tasks; index $j=1,\dots,n$  \\
-%     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
-%     $m$   & Number of stations; index $k=1,\dots,m$  \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-% EN: The random solver takes a different appoach, because the
-% EN: tasks are directly assigned to the fixed number of stations m and the cycletime c is resulting in the end.
-% EN: Beginning with the random order function, that produces a random but
-% EN: feasable order. 
-Der Zufallssolver verfolgt einen anderen Ansatz, da die Tasks direkt auf die
-feste Anzahl von Stationen $m$ verteilt werden und sich die Taktzeit $c$ erst am
-Ende ergibt. Den Anfang macht die Funktion \texttt{random\_order}, die eine
-zufällige, aber zulässige Reihenfolge erzeugt.
-\begin{lstlisting}[language=Python, caption=Auschnitt random order Funktion]
+
+% EN: The random solver builds a initial solution that is feasable but compeletly ignores
+% EN: the positional wight of a task. The experiment uses that as the worse 
+% EN: basis for comparison with the RPW initial solution. Claude provided a 
+% EN: general scaffolding of the function (what function did he gave scaffold to ?)
+Der Zufallssolver erzeugt eine Startlösung, die zulässig ist, das
+Positionsgewicht einer Task jedoch vollständig ignoriert. Das Experiment nutzt sie
+als schlechtere Vergleichsbasis für die RPW-Startlösung. Claude hat ein
+allgemeines Gerüst für die Funktionen \texttt{random\_order} und
+\texttt{random\_solver} vorgegeben, dessen Lücken selbst gefüllt wurden.
+\\\\
+% EN: random\_order builds a random topological order. In each iteration, only
+% EN: those tasks are available, that are not yet chosen but all of its predecessors were.
+% EN: Out of these tasks one is beeing picked. In order to calculate lo, a 
+% EN: topological order is needed, so when a task is up, all the predecessors
+% EN: are already assigend to a station.
+\texttt{random\_order} erzeugt eine zufällige topologische Reihenfolge. In jeder
+Iteration sind nur die Tasks verfügbar, die noch nicht gewählt wurden, deren
+Vorgänger aber alle schon gewählt wurden. Aus diesen Tasks wird zufällig eine
+ausgewählt. Um \texttt{lo} zu berechnen, wird eine topologische Reihenfolge
+benötigt, damit, wenn eine Task an der Reihe ist, alle Vorgänger bereits einer
+Station zugewiesen sind.
+\begin{lstlisting}[language=Python, caption={Ausschnitt random order Funktion}]
     while len(order) < len(tasks):
         available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
         j = rng.choice(available)           
         order.append(j)                     
         done.add(j)
 \end{lstlisting}
-% EN: The loop is running as until every task is included in the order. 
-% EN: especially the list comprehension, provides the tasks that are allowed to be next,
-% EN: because they are not in done and all their predecessors are in done.  
-Die Schleife läuft so lange, bis jede Task in der Reihenfolge enthalten ist.
-Insbesondere die List Comprehension liefert die Tasks, die als Nächstes an der
-Reihe sein dürfen, weil sie noch nicht in \texttt{done} enthalten sind und alle
-ihre Vorgänger bereits in \texttt{done} sind.
-\begin{lstlisting}[language=Python, caption=Auschnitt assign random stations Funktion]
+
+% EN: assign\_random\_stations makes the tasks one after another
+% EN: assigned with a random station. The function assigns 
+% EN: between lo and hi. lo is the lowest station that a task is assigneble to 
+% EN: and confusingly it is the highest station of its predecessors. 
+% EN: For example, the predecessors of station 1 are station 2 and station 3, 
+% EN: lo is equal to station 3 because its the highest predecessor but the
+% EN: function takes that highest predecessor and offers it as the lowest station that 
+% EN: can be used to assign a task to. 
+% EN: Each task is being assigned to a station starting from lo, since lo
+% EN: is the highest station of its predecessors, therefor the station is never 
+% EN: before a predecessor. hi is the highest station available for assigning to 
+% EN: a task, which is always the last station m - 1 .
+\texttt{assign\_random\_stations} weist den Tasks nacheinander eine zufällige
+Station zu. Die Funktion weist dabei eine Station zwischen \texttt{lo} und
+\texttt{hi} zu. \texttt{lo} ist die niedrigste Station, der eine Task zugewiesen
+werden kann, und ist, etwas verwirrend, die höchste Station ihrer Vorgänger.
+Liegen die Vorgänger einer Task zum Beispiel auf Station 1, 2 und 3, dann ist
+\texttt{lo} gleich Station 3, weil das die höchste Station eines Vorgängers ist;
+die Funktion nimmt diese höchste Vorgängerstation und bietet sie als niedrigste
+Station an, der die Task zugewiesen werden kann.
+Jede Task wird einer Station ab \texttt{lo} zugewiesen; da \texttt{lo} die höchste
+Station ihrer Vorgänger ist, liegt die Station daher nie vor einem Vorgänger.
+\texttt{hi} ist die höchste Station, die für die Zuweisung einer Task verfügbar
+ist, und das ist immer die letzte Station $m-1$.
+\begin{lstlisting}[language=Python, caption={Ausschnitt assign random stations Funktion}]
     solution: dict[int, int] = {}
     for j in order:
         lo = max((solution[p] for p in pred[j]), default=0)      # 
@@ -412,8 +430,492 @@ ihre Vorgänger bereits in \texttt{done} sind.
 
     return solution
 \end{lstlisting}
-
-
+% EN: The order needs to be established first, because as mentioned above, 
+% EN: lo is based on the highest predecessor, which is only possible to do 
+% EN: if the predecessors are known in the first place. And the reason 
+% EN: for why hi can always be the last station, is because the successors
+% EN: are not yet assigned, they are comming up later. And if one task is up,
+% EN: they themselves get a station, starting from this station. This way 
+% EN: the precedence relations are never violeted, thus the result is feasable.
+% EN: Furthermore there is a distinction to draw later in SA, because 
+% EN: in Random Solver, it is sufficient for hi to always be m - 1, 
+% EN: since the the successors are not yet assigned. But in SA they are
+% EN: already assigned so it is not allowed for a task to move behind a 
+% EN: successor.  
+Die Reihenfolge muss zuerst festgelegt werden, weil, wie oben erwähnt,
+\texttt{lo} auf dem höchsten Vorgänger basiert, was nur möglich ist, wenn die
+Vorgänger überhaupt schon bekannt sind. Der Grund dafür, dass \texttt{hi} immer
+die letzte Station sein kann, ist, dass die Nachfolger noch nicht zugewiesen
+sind; sie kommen erst später. Und wenn eine von ihnen an der Reihe ist, bekommt
+sie selbst eine Station ab dieser Station. Auf diese Weise werden die
+Vorrangbeziehungen nie verletzt, das Ergebnis ist also zulässig.
+Außerdem ist später bei SA ein Unterschied zu beachten: Beim Zufallssolver reicht
+es, dass \texttt{hi} immer $m-1$ ist, da die Nachfolger noch nicht zugewiesen sind.
+Bei SA sind sie jedoch bereits zugewiesen, daher darf eine Task nicht hinter
+einen Nachfolger verschoben werden.
+\\\\
+% EN: Essentially this approach produces an order first and then assigns the stations.
+% EN: if the task would be assigned directly to any random station. In conseqeunce
+% EN: the precedences would almost never match and it would lead to complications
+% EN: during SA.
+Im Kern erzeugt dieser Ansatz zuerst eine Reihenfolge und weist dann die
+Stationen zu. Würde die Task direkt einer beliebigen zufälligen Station
+zugewiesen, würden die Vorrangbeziehungen in der Folge fast nie passen, und das
+würde während SA zu Komplikationen führen.
+\\\\
+% EN: From that, random\_solver builds the list of stations, calculates c with the
+% EN: objective to the largest station load. 
+Daraus baut \texttt{random\_solver} die Liste der Stationen und berechnet $c$ mit
+der Zielfunktion als größte Stationsbelegung.
+\\\\
+% EN: And both RPW and Random use the same output format, in order to be used 
+% EN: interchangebly in SA. Empty stations are not a problem because 
+% EN: an empty station has a load of 0 and does not influence the 
+% EN: the largest station load. SA can also later shift and swap tasks into them.
+% EN: There are also a flaw that could be improved as part of the appendix. 
+% EN: Within the random initial solution c is usually pretty high, this comes
+% EN: from the this paticular way of random picking stations, some stations recieve
+% EN: many tasks others recieve less or none. But the most loaded station is determining 
+% EN: the cycletime value, thats why some of these randomly loaded stations cause 
+% EN: really high c values.
+Sowohl RPW als auch der Zufallssolver verwenden dasselbe Ausgabeformat, damit sie
+in SA austauschbar verwendet werden können. Leere Stationen sind kein Problem, da
+eine leere Station eine Belegung von 0 hat und die größte Stationsbelegung nicht
+beeinflusst. SA kann später auch Tasks in sie verschieben.
+Es gibt außerdem eine Schwachstelle, die als Teil des Ausblicks verbessert werden
+könnte. In der zufälligen Startlösung ist $c$ meist ziemlich hoch. Das liegt an
+dieser speziellen Art, Stationen zufällig zu wählen: Manche Stationen erhalten
+viele Tasks, andere weniger oder gar keine. Die am stärksten belegte Station
+bestimmt aber den Wert der Taktzeit, deshalb verursachen einige dieser zufällig
+belegten Stationen sehr hohe Werte für $c$.
+\newpage
 \section{Simulated Annealing}
+
+% EN: SA is moving a task to another station over and over again, 
+% EN: if the result improved or remained the same, the change gets applied. 
+% EN: Sometimes the change is also applied if the change is worse as well. 
+SA verschiebt immer wieder eine Task auf eine andere Station. Wenn sich das
+Ergebnis verbessert hat oder gleich geblieben ist, wird die Änderung übernommen.
+Manchmal wird die Änderung auch übernommen, wenn sie schlechter ist.
+\\\\
+% EN: The objective function calculates the station load of every station,
+% EN: with the largest load being c.
+Die Zielfunktion berechnet die Belegung jeder Station, wobei die größte Belegung
+$c$ ist.
+\begin{lstlisting}[language=Python, caption={Ausschnitt objective Funktion}]
+for task, station in solution.items():
+        station_loads[station] += tasktimes[task] 
+
+    max_time = max(station_loads.values())
+\end{lstlisting}
+
+
+% EN: shift\_neighbor builds a neighbor by randomly picking a task and 
+% EN: calculates to which stations the task is allowed to be assigned at.
+% EN: pretty similar to the random solver using lo and hi with the difference 
+% EN: that hi is not the last station m-1 anymore, but the lowest station 
+% EN: of its successors. As mentioned because the tasks are already fully assigned 
+% EN: via the initial solution, the task cannot move behind a successor. 
+\texttt{shift\_neighbor} erzeugt einen Nachbarn, indem zufällig eine Task gewählt
+und berechnet wird, welchen Stationen die Task zugewiesen werden darf. Das ist
+ganz ähnlich wie beim Zufallssolver mit \texttt{lo} und \texttt{hi}, mit dem
+Unterschied, dass \texttt{hi} nicht mehr die letzte Station $m-1$ ist, sondern die
+niedrigste Station ihrer Nachfolger. Wie erwähnt, kann die Task nicht hinter einen
+Nachfolger verschoben werden, da die Tasks über die Startlösung bereits
+vollständig zugewiesen sind.
+\\\\
+% EN: For instance, if there is a task that has predecessors on station 1 and 2,
+% EN: and successors on 5 and 6, then the task is allowed to be assigned in 
+% EN: 2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
+% EN: Eventually the function choses a random station out of the allowed stations,
+% EN: except for the current station.
+Hat eine Task zum Beispiel Vorgänger auf Station 1 und 2 und Nachfolger auf 5
+und 6, dann darf die Task den Stationen 2, 3, 4 und 5 zugewiesen werden.
+Station 2 und 5 sind erlaubt, weil dieselbe Station erlaubt ist. Schließlich
+wählt die Funktion eine zufällige Station aus den erlaubten Stationen, mit
+Ausnahme der aktuellen Station.
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Nachbar erzeugen)}]
+            candidate = shift_neighbor(current, pred, succ, m, rng)
+            if candidate is None:
+                continue
+            candidate_score = objective(candidate)
+\end{lstlisting}
+\begin{lstlisting}[language=Python, caption={Ausschnitt shift neighbor Funktion}]
+for _ in range(max_tries):
+        j = rng.choice(tasks)                             # zufälligen Task wählen
+        lo, hi = bounds(j, solution, pred, succ, m)       # Bereich mit bounds berechnen
+        moeglich = [s for s in range(lo, hi + 1) if s != solution[j]]  # Stationen ohne die aktuelle
+        if moeglich:
+            neu = solution.copy()                # Kopie der Lösung
+            neu[j] = rng.choice(moeglich)        # zufällige Station aus moeglich
+            return neu
+    
+    return None
+\end{lstlisting}
+% EN: After the neighbor is built and the solution is rated, the next step is 
+% EN: to accept the change or not. This depends on wether c became less
+% EN: or stood the same, in which case SA always accepts. If c became 
+% EN: larger, SA accepts sometimes, however this depends on the 
+% EN: Temperature T, how many times will be accepted. This 
+% EN: implementation of SA is capable of accepting worse outcomes
+% EN: in moderation, which is needed in order to not be caught in local 
+% EN: optima.
+Nachdem der Nachbar erzeugt und die Lösung bewertet wurde, ist der nächste
+Schritt, die Änderung anzunehmen oder nicht. Das hängt davon ab, ob $c$ kleiner
+geworden oder gleich geblieben ist; in diesem Fall nimmt SA immer an. Ist $c$
+größer geworden, nimmt SA manchmal an; wie oft angenommen wird, hängt jedoch von
+der Temperatur $T$ ab. Diese Implementierung von SA kann in Maßen schlechtere
+Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleiben.
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Annahme)}]
+            delta = candidate_score - current_score
+
+            if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+                current = candidate
+                current_score = candidate_score
+\end{lstlisting}
+\newpage
+% EN: The new best solution that occured so far is being saved to remember.
+% EN: And whatever value was the best score in the end, will be returned.
+Die bisher beste Lösung wird gespeichert, um sie sich zu merken. Und welcher Wert
+am Ende der beste war, wird zurückgegeben.
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (beste Lösung)}]
+                if current_score < best_score:
+                    best = current.copy()
+                    best_score = current_score
+\end{lstlisting}
+% EN: After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
+% EN: Starting with T=100 and ending when T falls beyond 0,001.
+Nach jeweils 100 Iterationen kühlt SA ab: $T$ wird kleiner ($T$ mal 0{,}95). Es
+beginnt mit $T=100$ und endet, wenn $T$ unter 0{,}001 fällt.
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Abkühlung)}]
+temperature *= cooling_rate
+\end{lstlisting}
+% EN: For this particular scenario, the choice of a dictionary was adding 
+% EN: efficiency because, seing where a specific task is, happens instantly. 
+% EN: shifting a task is a single allocation. Chosing a datastructure that
+% EN: that would require iterating over the whole sequence, to find or 
+% EN: change something, would be more expensive then neccessary.
+% EN: Calculating lo and hi first, makes sure that every new station is allowed.
+% EN: Also the best solution so far is being stored seperately apart from the 
+% EN: process because the current solution is allowed to become worse but the 
+% EN: overall solution should not.
+Für dieses konkrete Szenario brachte die Wahl eines Dictionarys Effizienz, weil
+sofort ersichtlich ist, wo sich eine bestimmte Task befindet. Eine Task zu
+verschieben ist eine einzelne Zuweisung. Eine Datenstruktur zu wählen, bei der man
+über die gesamte Folge iterieren müsste, um etwas zu finden oder zu ändern, wäre
+aufwendiger als nötig.
+Dass \texttt{lo} und \texttt{hi} zuerst berechnet werden, stellt sicher, dass jede
+neue Station erlaubt ist. Außerdem wird die bisher beste Lösung getrennt vom
+Ablauf gespeichert, da die aktuelle Lösung schlechter werden darf, die
+Gesamtlösung aber nicht.
+\\\\
+% EN: An example of a run would be T falling from 100 down to 0,001
+% EN: within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
+% EN: There are a few things too keep in mind, because the implementation 
+% EN: has a similar detail to the random solver. If SA wouldnt first calculate 
+% EN: the available stations between lo and hi, there would be many trials 
+% EN: that go lost, if SA would pick random stations that are unknown for if 
+% EN: there are even valid for a feasable solution or not. 
+% EN: The current implementation only uses shifts to change the distribution. 
+% EN: but SA can also be implemented with shifts and swaps as mentioned (reference in theory).
+% EN: In practice this could add more possabilities to balance loads among stations (could be appendix).
+% EN: Within the experiment, T is set to 100. But if we would be setting T to
+% EN: a samller value like 10 for example, that would mean that SA would 
+% EN: less frequently accept worse steps and it would freeze faster. 
+% EN: Changing the cooling rate also has a significant effect. e.g.
+% EN: if the cooling rate would change from 0.95 to 0.99, thats only
+% EN: a difference of 0.04, that would result in approxemately 
+% EN: 5 times as many steps as before. 
+% EN: Currently SA has the objective to focus on the largest station load,
+% EN: because that is c. If SA would be simultanously taking the other station 
+% EN: loads into account, that would lead to SA finding many steps that
+% EN: deliver equal results, and SA would wander off aimlessly. 
+Ein Beispiel für einen Lauf wäre, dass $T$ in 225 Stufen von 100 auf 0{,}001
+fällt. Multipliziert mit 100 Versuchen ergibt das 22.500 Schritte.
+Einige Dinge sind zu beachten, da die Implementierung ein ähnliches Detail wie
+der Zufallssolver hat. Würde SA nicht zuerst die verfügbaren Stationen zwischen
+\texttt{lo} und \texttt{hi} berechnen, gingen viele Versuche verloren, wenn SA
+zufällige Stationen wählen würde, bei denen unbekannt ist, ob sie überhaupt für
+eine zulässige Lösung gültig sind.
+Die aktuelle Implementierung verwendet nur Verschiebungen (Shifts), um die
+Verteilung zu ändern. SA kann aber, wie erwähnt, auch mit Verschiebungen und
+Vertauschungen (Swaps) implementiert werden. (Verweis auf Theorie)
+In der Praxis könnte das mehr Möglichkeiten bieten, die Belegungen zwischen den
+Stationen auszugleichen (könnte in den Ausblick).
+Im Experiment ist $T$ auf 100 gesetzt. Würde man $T$ aber auf einen kleineren
+Wert wie zum Beispiel 10 setzen, würde SA seltener schlechtere Schritte annehmen
+und schneller einfrieren.
+Auch eine Änderung der Abkühlrate hat eine deutliche Wirkung. Würde die
+Abkühlrate zum Beispiel von 0{,}95 auf 0{,}99 geändert, also nur ein Unterschied
+von 0{,}04, ergäbe das ungefähr fünfmal so viele Schritte wie zuvor.
+Aktuell hat SA das Ziel, sich auf die größte Stationsbelegung zu konzentrieren,
+da diese $c$ ist. Dadurch findet SA viele Schritte, die gleich gute Ergebnisse
+liefern, und SA kann ziellos umherwandern. Würde SA gleichzeitig die übrigen
+Stationsbelegungen berücksichtigen, ließe sich das vermeiden.
+\newpage
 \section{Versuchsablauf}
+\subsection{experiment\_runner}
+% EN: The software uses the experiment\_runner component
+% EN: to actaully conduct the experiment, by having a sequence of calling
+% EN: the solvers and collecting their results. The component is made so 
+% EN: that the pipeline\_controller component can iterate over the benchmark
+% EN: and perform the experiment in a loop. Important to note as a distinction,
+% EN: that the component does not yet make any calculations with the result, 
+% EN: that is happening in the evaluation\_job component. The Experiment runner
+% EN: only runs the experiment and collects the result.
+Die Software verwendet die Komponente \texttt{experiment\_runner}, um das
+Experiment tatsächlich durchzuführen, indem sie die Solver nacheinander aufruft
+und ihre Ergebnisse sammelt. Die Komponente iteriert selbst über den Benchmark
+und führt das Experiment in einer Schleife durch; aufgerufen wird sie von der
+Komponente \texttt{pipeline\_controller}. Wichtig als Abgrenzung ist, dass die
+Komponente noch keine Berechnungen mit dem Ergebnis durchführt; das geschieht in
+der Komponente \texttt{evaluation\_job}. Der Experiment Runner führt nur das
+Experiment aus und sammelt das Ergebnis.
+\\\\
+% EN: experiment\_runner starts with building the two initial solutions
+% EN: using the rpw\_solver and the random\_solver. With the resutls that 
+% EN: they return, experiment\_runner executes SA two times in a row,
+% EN: with the two different initial solutions. Then both times the 
+% EN: result of SA is being validated for feasability, and afterwards 
+% EN: the result, if feasable is being appended with its own entry 
+% EN: containing the instance name, variant of SA, etc.
+\texttt{experiment\_runner} beginnt damit, die beiden Startlösungen mit
+\texttt{rpw\_solver} und \texttt{random\_solver} zu erzeugen. Mit den
+zurückgegebenen Ergebnissen führt \texttt{experiment\_runner} SA zweimal
+nacheinander aus, mit den beiden unterschiedlichen Startlösungen. Dann wird das
+Ergebnis von SA beide Male auf Zulässigkeit geprüft; ist es zulässig, wird es
+anschließend als eigener Eintrag angehängt, der den Instanznamen, die Variante
+von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler ab.
+\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Ergebniseintrag)}]
+        results.append({
+           "instance": ...,
+           "variant": "SA-RPW",
+           "initial_solution_c": ...,
+           "initial_solution_a": ...,
+           "c": ...,
+           "assignment": ...,
+        })
+\end{lstlisting}
+% EN: Finally the whole run returns with 2 entry, which are the exact 
+% EN: configurations and the list of results.
+Am Ende gibt der gesamte Lauf zwei Einträge zurück: die genaue Konfiguration und
+die Liste der Ergebnisse.
+\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Rückgabe)}]
+    return {
+        "config": {
+            "m": m,
+            "seed": seed,
+        },
+        "results": results,
+    }
+\end{lstlisting}
+\subsection{evaluation\_job}
+% EN: The research question is being awnsered by the data of the evaluation.
+% EN: It simply looks at how many times is the result better with a pre-optimized
+% EN: initial solution using the rpw method, compared to the random initial solution.
+% EN: And as established before, better means shorter cycletime.
+Die Forschungsfrage wird durch die Daten der Auswertung beantwortet. Sie
+betrachtet einfach, wie oft das Ergebnis mit einer vorab optimierten Startlösung
+nach dem RPW-Verfahren besser ist als mit der zufälligen Startlösung. Und wie
+bereits festgelegt, bedeutet besser eine kürzere Taktzeit.
+\\\\
+% EN: In every instance, the results of c are being compared, 
+% EN: from using SA with RPW and Random initial solution, side by side.
+Für jede Instanz werden die Ergebnisse für $c$ aus SA mit RPW-Startlösung und mit
+zufälliger Startlösung nebeneinandergestellt und verglichen.
+\begin{lstlisting}[language=Python, caption={Ausschnitt per instance Funktion}]
+    for name in names:
+        rows.append({
+            "instance": name,
+            "c_rpw":    mean(werte[(name, "SA-RPW")]),   # Mittelwert von werte[(name, "SA-RPW")]
+            "c_random": mean(werte[(name, "SA-Zufall")]),   # Mittelwert von werte[(name, "SA-Zufall")]
+        })
+    return rows
+\end{lstlisting}
+\newpage
+% EN: As mentioned above the evaluation calculates by how many percent the RPW 
+% EN: based solutions was better, equal or worse.
+% EN: For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
+% EN: RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
+Wie oben erwähnt, berechnet die Auswertung, um wie viel Prozent die auf RPW
+basierenden Lösungen besser waren, und zählt, wie oft sie besser, gleich oder
+schlechter waren.
+Zum Beispiel sei $c_{\text{zufall}} = 1100$ und $c_{\text{rpw}} = 1045$. In
+diesem Fall ist RPW um $(1100 - 1045) / 1100 = \underline{5\,\%}$ besser.
+\begin{lstlisting}[language=Python, caption={Ausschnitt summary Funktion}]
+    for row in rows:
+        c_rpw = row["c_rpw"]
+        c_random = row["c_random"]
+        # 1. diff ausrechnen und an diffs anhängen
+        diff = (c_random - c_rpw) / c_random * 100
+        diffs.append(diff)
+        # 2. passenden Zähler erhöhen
+        if c_rpw < c_random:          # RPW hat die kleinere Taktzeit
+            better += 1
+        elif c_rpw == c_random:        # beide gleich
+            equal += 1
+        else:
+            worse += 1
+
+    mean_diff_percent = mean(diffs)
+\end{lstlisting}
+% EN: The lower bound may not be the absolute optimum because 
+% EN: it doesnt take the precedences into account. For example
+% EN: it could be that there is a line that has no combination that would
+% EN: be able to reach the lower bound, hence the actual absolute optimum 
+% EN: would not always be equal to the lower bound which is just the lowest 
+% EN: value that could be reached. That is also the reason that the lower bound 
+% EN: is not included in the experiment.
+Die untere Schranke ist möglicherweise nicht das absolute Optimum, da sie die
+Vorrangbeziehungen nicht berücksichtigt. Es könnte zum Beispiel sein, dass es
+eine Linie gibt, bei der keine Kombination die untere Schranke erreichen kann.
+Daher wäre das tatsächliche absolute Optimum nicht immer gleich der unteren
+Schranke, die nur der niedrigste Wert ist, der erreicht werden könnte. Das ist
+auch der Grund, warum die untere Schranke nicht im Experiment enthalten ist.
+
+\newpage
 \section{Herausforderungen}
+% EN: Things often failed when understanding a concept, 
+% EN: didnt seamlessly translate into implementation.  
+% EN: Many components were built on top of a ai scaffolding,
+% EN: that claude or gemini produced. As well as some pre-existing 
+% EN: implementations made by GeeksforGeeks or Datacamp, that were then 
+% EN: modified.
+Oft scheiterte es daran, dass sich das Verständnis eines Konzepts nicht nahtlos
+in die Implementierung übertragen ließ.
+Viele Komponenten wurden auf einem KI-Gerüst aufgebaut, das Claude oder Gemini
+erzeugt hatte, sowie auf einigen bereits existierenden Implementierungen von
+GeeksforGeeks oder DataCamp, die anschließend angepasst wurden.
+\\\\
+% EN: Within the AI sources, queries repeadetly appeared like
+% EN: making a correct statement about a theoretical outcome but 
+% EN: not writing how that outcome is practically calculated or achieved.
+% EN: Once claude provided a open scaffold or hints, about what the structure 
+% EN: of solving a paticular problem looks like, the underlaying calculations
+% EN: were solved rather quickly.   
+In den KI-Quellen tauchten wiederholt Anfragen auf, in denen eine korrekte
+Aussage über ein theoretisches Ergebnis gemacht, aber nicht beschrieben wurde, wie
+dieses Ergebnis praktisch berechnet oder erreicht wird.
+Sobald Claude ein offenes Gerüst oder Hinweise dazu gab, wie die Struktur zur
+Lösung eines bestimmten Problems aussieht, waren die zugrunde liegenden
+Berechnungen recht schnell gelöst.
+\\\\
+% EN: Some examples are about the parser component, Claude provided a scaffold for
+% EN: opening the file and two tasks that were related. The idea of the variable 
+% EN: that stores the current section as well as the entire rest of the parser
+% EN: was discovered with just the aid of hints. Reading multiple files in order,
+% EN: Gemini provided sort\_key to solve the problem that instance 10 was read
+% EN: before instance 2, because for the mashine, 10 contains 1 and 1 is lower
+% EN: than 2 so its being read first. The loop and function was not generated.
+% EN: In order to turn the positional weight into a priority list,
+% EN: it had to be sorted. eventually it was decided to use pythons internal 
+% EN: sorting method but there was a problem in understanding and explaining 
+% EN: how that algorithm actually worked. It was possible to give the 
+% EN: method the correct arguments to sort in a descending order starting 
+% EN: with the largest position first using the "'negative trick"' (-x[1], x[0])
+% EN: stemming from GeeksforGeeks and StackOverflow. But what these arguments actually 
+% EN: meant was not immeately understood. Searching with c caused some problem,    
+Einige Beispiele betreffen die Parser-Komponente: Claude gab ein Gerüst für das
+Öffnen der Datei und zwei damit zusammenhängende Aufgaben vor. Die Idee der
+Variablen, die den aktuellen Abschnitt speichert, sowie der gesamte restliche
+Parser wurden allein mithilfe von Hinweisen erarbeitet. Für das Einlesen mehrerer
+Dateien in der richtigen Reihenfolge lieferte Gemini \texttt{sort\_key}, um das
+Problem zu lösen, dass Instanz 10 vor Instanz 2 eingelesen wurde, weil für die
+Maschine 10 mit 1 beginnt und 1 kleiner als 2 ist, weshalb sie zuerst eingelesen
+wird. Die Schleife und die Funktion wurden nicht generiert.
+Um das Positionsgewicht in eine Prioritätsliste umzuwandeln, musste es sortiert
+werden. Schließlich fiel die Entscheidung auf die interne Sortiermethode von
+Python, es gab jedoch ein Problem damit, zu verstehen und zu erklären, wie dieser
+Algorithmus tatsächlich funktioniert. Es gelang, der Methode mit dem
+"`Negativ-Trick"' \texttt{(-x[1], x[0])} aus GeeksforGeeks und StackOverflow die
+richtigen Argumente zu übergeben, um absteigend zu sortieren, beginnend mit dem
+größten Positionsgewicht. Was diese Argumente tatsächlich bedeuten, wurde jedoch
+nicht sofort verstanden. Auch die Suche über $c$ bereitete einige Probleme:
+\begin{lstlisting}[language=Python, caption=Pseudo-code]
+for c in range (obere_schranke, untere_schranke):
+   ergebnis = task_assignment(...)
+   if len(ergebnis) >= m
+      return c
+\end{lstlisting}
+% EN: in this pseudocode approach the bounds where switched,
+% EN: that way the list appeared to be empty because range is 
+% EN: only counting up. what actually meant to be there was
+% EN: "'range(LC, UC)"' from lower to upper bound. on top of that
+% EN: UC was actaully never met in this attempt, because range counts 
+% EN: like this [LC, UC) but range stops right before it reaches UC, 
+% EN: which is mathemtically correct but what actually needed to be there
+% EN: was "'range(LC, UC+1)"' which is finally equivilant to [LC, UC],
+% EN: which is what was neccessary for this appraoch. Furthermore 
+% EN: the condition, comparing the length of the list of stations "'ergebnis"' 
+% EN: to the number of stations, had a false larger or equal sign, 
+% EN: len(ergebnis) >= m, would mean that a list could have 9 staions 
+% EN: even though only 7 are available. and the loop would be 
+% EN: finished after the first iteration. What actually needed to be there was
+% EN: len(ergebnis) <= m, because for a list to be 
+% EN: feasable, the list must use less or an equal amount of stations.
+In diesem Pseudocode-Ansatz waren die Schranken vertauscht, wodurch die Liste
+leer erschien, weil \texttt{range} nur aufwärts zählt. Eigentlich gemeint war
+\texttt{range(LC, UC)}, von der unteren zur oberen Schranke. Hinzu kam, dass UC in
+diesem Versuch tatsächlich nie erreicht wurde, weil \texttt{range} so zählt:
+$[LC, UC)$, d.\,h. \texttt{range} stoppt genau bevor UC erreicht wird. Das ist
+mathematisch korrekt, aber eigentlich nötig war \texttt{range(LC, UC+1)}, was
+schließlich $[LC, UC]$ entspricht und für diesen Ansatz notwendig war. Außerdem
+hatte die Bedingung, die die Länge der Stationsliste \texttt{ergebnis} mit der
+Anzahl der Stationen vergleicht, ein falsches Größer-gleich-Zeichen:
+\texttt{len(ergebnis) >= m} würde bedeuten, dass eine Liste 9 Stationen haben
+könnte, obwohl nur 7 verfügbar sind, und die Schleife wäre nach der ersten
+Iteration beendet. Eigentlich nötig war \texttt{len(ergebnis) <= m}, denn damit
+eine Liste zulässig ist, darf sie höchstens so viele Stationen verwenden, wie
+verfügbar sind.
+\\\\
+% EN: throughout the implementatoin process, a multitude of such misunderstandings
+% EN: and hidden followup mistakes happened, but there are some general patterns
+% EN: that can be established when looking at the documented process of 
+% EN: comming up with solutions and trying to wrap around theoretical concepts 
+% EN: and how the translate into implementation.
+Während des gesamten Implementierungsprozesses traten zahlreiche solcher
+Missverständnisse und versteckter Folgefehler auf. Es lassen sich jedoch einige
+allgemeine Muster feststellen, wenn man den dokumentierten Prozess betrachtet,
+in dem Lösungen gefunden und theoretische Konzepte durchdrungen wurden und wie
+sie sich in die Implementierung übertragen lassen.
+\\\\
+% EN: 1. most implementations did not come from scratch, they usually had to be
+% EN: guided. So there was a notable reaccuring problem with translating concepts.
+% EN: 2. if something came to mind, the idea was usually correct, but as seen
+% EN: in some of the examples there were instances were code produced wron outcomes 
+% EN: because of some false implemented sign, order or calculation. 
+% EN: 3. translating mathematical formulars into python.
+\begin{enumerate}
+  \item Die meisten Implementierungen entstanden nicht vom leeren Blatt, sie
+  mussten meist angeleitet werden. Es gab also ein deutlich wiederkehrendes
+  Problem beim Übertragen von Konzepten.
+  \item Wenn eine Idee kam, war sie meist richtig, aber wie in einigen der
+  Beispiele zu sehen, gab es Fälle, in denen der Code wegen eines falsch
+  umgesetzten Vorzeichens, einer falschen Reihenfolge oder Berechnung falsche
+  Ergebnisse lieferte.
+  \item Das Übertragen mathematischer Formeln in Python.
+\end{enumerate}
+\\\\
+% EN: In conclusion, there were a moderate amount of difficulties and 
+% EN: challaging parts for the implementation, but also strong 
+% EN: learning curves that expanded across the implementation process,
+% EN: compared to just looking at the theoretical part of matter. 
+Zusammenfassend gab es eine moderate Anzahl an Schwierigkeiten und
+herausfordernden Stellen bei der Implementierung, aber auch deutliche Lernkurven,
+die sich über den gesamten Implementierungsprozess erstreckten, verglichen damit,
+nur den theoretischen Teil der Sache zu betrachten.
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{KI-Anteil pro Funktion}
+%   \label{tab:notation_salbp}
+%   \begin{tabular}{@{}lllp{6.5cm}@{}}
+%     \toprule
+%     Funktion  & Zeichen & Herkunft       \\
+%     \midrule
+%     simulated\_annealing (Hauptschleife) & Vorlage & GeeksforGeeks (Link im Code). Die Bausteine hast du ersetzt \\
+%     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
+%     $m$   & Number of stations; index $k=1,\dots,m$  \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
