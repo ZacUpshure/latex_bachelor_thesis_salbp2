@@ -1,8 +1,8 @@
-PWD /Users/aaronengelmann/Downloads/bhtThesis/tryout
+PWD /Users/aaronengelmann/Downloads/bhtThesis/latex_bachelor_thesis_salbp2/tryout
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/aaronengelmann/Downloads/bhtThesis/tryout/main.tex
+INPUT /Users/aaronengelmann/Downloads/bhtThesis/latex_bachelor_thesis_salbp2/tryout/main.tex
 OUTPUT main.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/book.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/book.cls
@@ -474,6 +474,8 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bera/fvmr8t.tfm
 INPUT ./kapitel4/ch4.tex
 INPUT ./kapitel4/ch4.tex
 INPUT kapitel4/ch4.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/bera/fvmr8t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bera/fvmr8r.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bera/fvmb8t.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/bera/fvmr8t.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/bera/fvmr8r.tfm
