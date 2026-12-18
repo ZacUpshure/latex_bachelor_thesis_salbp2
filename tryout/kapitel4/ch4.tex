@@ -1,6 +1,20 @@
 \chapter{Implementierung}
 
 \section{Übersicht der technischen Realisierung}
+\label{sec:impl_uebersicht}
+
+Im Folgenden gelten die Notationen aus Abschnitt~\ref{subsec:notation}
+(Tabelle~\ref{tab:notation_salbp}). Insbesondere bezeichnet $n$ die Anzahl der
+Aufgaben, $t_j$ die Bearbeitungszeit der Aufgabe $j$, $m$ die Anzahl der
+Stationen und $c$ die Taktzeit. Die Stationszeit $t(S_k)$, im Folgenden auch
+Stationsbelegung genannt, ist die Summe der Bearbeitungszeiten aller Aufgaben,
+die der Station $k$ zugeordnet sind; die Taktzeit einer Lösung ist die größte
+Stationsbelegung $c = \max_k t(S_k)$. Bei SALBP-2
+(Abschnitt~\ref{subsec:salbp2}) ist $m$ vorgegeben und $c$ wird minimiert. Eine
+Lösung heißt zulässig, wenn jede Aufgabe genau einer Station zugeordnet ist und
+keine Aufgabe auf einer früheren Station liegt als einer ihrer Vorgänger. Im Code
+werden die Stationen ab 0 gezählt, die letzte Station hat also den Index $m-1$.
+\\\\
 
 % EN: The Software is written in Python 3.13. and needs at least version 3.13
 % EN: to properly run the software. The implementation was 
@@ -46,7 +60,7 @@ das im Terminal ausgeführt und aufgerufen wird und keine grafische
 Benutzeroberfläche mitbringt. Die Datei \texttt{experiment.toml} konfiguriert die
 Parameter, mit denen das Experiment ausgeführt wird. Dazu gehören der Datenpfad,
 die Anzahl der Stationen, der Zufalls-Seed und der Speicherort für den Export.
-In der finalen Version ist der Code für den MIP-Solver (Mixed Integer Programming)
+In der finalen Version ist der Code für den MIP-Solver (Mixed Integer Programming, Abschnitt~\ref{sec:mip})
 auskommentiert, da diese Implementierung vollständig KI-generiert ist und in den
 Experimenten nicht verwendet wird. Daher ist der auskommentierte Code Teil des
 Anhangs und das MIP Teil des Ausblicks. Der erste Schritt von allem war eine
@@ -58,10 +72,10 @@ war zusammen mit der Instanzklasse Teil der Eigenleistung.
 Danach folgten die einzelnen Solver und die Komponente Experiment Runner.
 Die Idee war, das Vorgehen Schritt für Schritt zu durchlaufen: Sobald die Daten
 zur Verarbeitung bereitstehen, sind die beiden Verfahren, die die Forschungsfrage
-hier untersucht, der RPW-Algorithmus (Ranked Positional Weight) und ein weiterer
+hier untersucht, der RPW-Algorithmus (Ranked Positional Weight, Abschnitt~\ref{sec:rpw}) und ein weiterer
 Algorithmus zur Erzeugung einer zufälligen, aber zulässigen Lösung. Beide liefern
 die Startlösungen für den Hauptsolver, denn in diesem Szenario benötigt das
-Simulated Annealing (SA) eine Startlösung, auf der es seine Optimierung durchführt.
+Simulated Annealing (SA, Abschnitt~\ref{sec:sa}) eine Startlösung, auf der es seine Optimierung durchführt.
 Nachdem die beiden Solver einzeln getestet worden waren, entstand der Experiment
 Runner, da er jede Komponente bzw. jeden Solver nacheinander ausführt und das
 Ergebnis einer Funktion als Argument für die nächste verwendet. Das begann als
@@ -95,12 +109,12 @@ den einzelnen Komponenten und anschließend aufbauend bis zur Orchestrierungssch
 Die meisten Entscheidungen bei der Wahl der Datentypen waren recht eindeutig,
 aber die Bearbeitungszeiten und die Vorrangbeziehungen wiesen einen wichtigen
 Unterschied auf, obwohl die Einträge in den Benchmarks recht ähnlich aussehen.
-Die Bearbeitungszeit hat eine Position für die Zeit und eine für die Tasknummer;
-jede Task hat genau eine Bearbeitungszeit. Hierfür reicht ein Dictionary mit zwei
+Die Bearbeitungszeit hat eine Position für die Zeit und eine für die Aufgabennummer;
+jede Aufgabe hat genau eine Bearbeitungszeit. Hierfür reicht ein Dictionary mit zwei
 Integer-Positionen aus. Für die Vorrangbeziehungen kann dies jedoch nicht
-verwendet werden, da in der Liste der Vorrangbeziehungen eine Task nicht nur eine
-Beziehung zu einer anderen Task hat, sondern eine Task viele Beziehungen zu
-anderen Tasks haben kann. Aus diesem Grund gibt es einen anderen Typ, der besser
+verwendet werden, da in der Liste der Vorrangbeziehungen eine Aufgabe nicht nur eine
+Beziehung zu einer anderen Aufgabe hat, sondern eine Aufgabe viele Beziehungen zu
+anderen Aufgaben haben kann. Aus diesem Grund gibt es einen anderen Typ, der besser
 zu dieser Struktur passt. In diesem Fall bot eine Liste von Tupeln eine flexible
 Grundlage, um später Algorithmen und Operationen durchzuführen.
 \begin{lstlisting}[language=Python, caption=Instanz Klasse]
@@ -215,7 +229,7 @@ der Schleife zurückgegeben wird.
 % EN: write `pred[j].append(i)`, we get exactly the predecessor.
 SA benötigt sowohl Vorgänger als auch Nachfolger, und die RPW-Implementierung
 verwendet ebenfalls die Nachfolger, um die Liste der Positionsgewichte
-aufzubauen, und die Vorgänger, um schließlich SALBP-2 zu lösen.
+(Abschnitt~\ref{subsec:rpw_solver}) aufzubauen, und die Vorgänger, um schließlich SALBP-2 zu lösen.
 Neben dem Parser gibt es außerdem einige Hilfsfunktionen, darunter zwei
 Funktionen, die die Tupelliste in eine Adjazenzliste als Dictionary umwandeln,
 jeweils für Nachfolger und Vorgänger. Beide Funktionen erzeugen ein neues
@@ -238,17 +252,18 @@ def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[in
 \end{lstlisting}
 \newpage
 \section{Startlösungen} 
-\subsection{RPW Solver mit suche über c}
+\subsection{RPW Solver mit Suche über $c$}
+\label{subsec:rpw_solver}
 % EN: According to (Helgeson \& Birnie 1961) the positional weight of one task is
 % EN: the sum of its own task time and the sum of all task times of its direct 
 % EN: and indirect successors. (reference in theory).
 % EN: So iterative dfs is usefull here because it uses a stack to collect tasks 
 % EN: that are in reach from the start, which includes direct and indirect successors. 
-Nach Helgeson und Birnie (1961) ist das Positionsgewicht einer Task die Summe
+Nach Helgeson und Birnie (1961) ist das Positionsgewicht einer Aufgabe die Summe
 aus ihrer eigenen Bearbeitungszeit und den Bearbeitungszeiten aller ihrer
-direkten und indirekten Nachfolger. (Verweis auf Theorie)
+direkten und indirekten Nachfolger (siehe Abschnitt~\ref{sec:rpw}).
 Daher ist die iterative Tiefensuche (engl. Depth-First Search, DFS) hier
-nützlich, da sie einen Stack verwendet, um die Tasks zu sammeln, die vom Start
+nützlich, da sie einen Stack verwendet, um die Aufgaben zu sammeln, die vom Start
 aus erreichbar sind, was direkte und indirekte Nachfolger einschließt.
 
 \begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
@@ -268,8 +283,8 @@ def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> s
 \end{lstlisting}
 % EN: the rpw function takes a task, collects their successors and than 
 % EN: adds the tasktimes of all successors onto the tasktime of that task.
-Die Funktion \texttt{rpw} nimmt eine Task, sammelt ihre Nachfolger und addiert
-dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Task.
+Die Funktion \texttt{rpw} nimmt eine Aufgabe, sammelt ihre Nachfolger und addiert
+dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Aufgabe.
 \begin{lstlisting}[language=Python, caption=rpw Funktion]
 def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
     nachfolger = iterative_dfs(adj, task)
@@ -280,7 +295,7 @@ def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) 
 \end{lstlisting}
 % EN: rpw all uses the rpw function to repeat that process for all tasks.
 \texttt{rpw\_all} verwendet die Funktion \texttt{rpw}, um diesen Vorgang für
-alle Tasks zu wiederholen.
+alle Aufgaben zu wiederholen.
 \begin{lstlisting}[language=Python, caption=rpw all Funktion]
 def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
     ergebnis: dict[int, int] = {}
@@ -296,14 +311,14 @@ def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict
 % EN: tasks are now sorted, the positional weight can be discarded. The only 
 % EN: reason the positional weight was calculated was so it could be used to 
 % EN: sort the list of tasks by that value.  
-Danach ist das Ergebnis ein Dictionary, das die Positionsgewichte aller Tasks
+Danach ist das Ergebnis ein Dictionary, das die Positionsgewichte aller Aufgaben
 der jeweiligen Instanz enthält. Zu diesem Zeitpunkt ist das Dictionary noch nicht
 sortiert. Um, wie der Name sagt, das Ranked Positional Weight zu erhalten, muss
 die Liste absteigend sortiert werden. Sie beginnt also mit dem größten
-Positionsgewicht und nimmt von dort ab. Haben zwei Tasks dasselbe Gewicht, kommt
-die kleinere Tasknummer zuerst. Sobald die Tasks sortiert sind, kann das
+Positionsgewicht und nimmt von dort ab. Haben zwei Aufgaben dasselbe Gewicht, kommt
+die kleinere Aufgabennummer zuerst. Sobald die Aufgaben sortiert sind, kann das
 Positionsgewicht verworfen werden. Der einzige Grund für die Berechnung des
-Positionsgewichts war, die Liste der Tasks nach diesem Wert sortieren zu können.
+Positionsgewichts war, die Liste der Aufgaben nach diesem Wert sortieren zu können.
 \newpage
 % EN: From the ranked list which is stored in "`unassigned"' in this excerpt, the function
 % EN: uses greedy logic to assign the first task that still fits in the remaining time
@@ -311,10 +326,11 @@ Positionsgewichts war, die Liste der Tasks nach diesem Wert sortieren zu können
 % EN: already assigned. After that, it repeats. When no remaining task fits into the station anymore, the station 
 % EN: closes and the next one opens up.
 Aus der Rangliste, die in diesem Ausschnitt in \texttt{unassigned} gespeichert
-ist, weist die Funktion mit einer Greedy-Logik die erste Task zu, die noch in die
+ist, weist die Funktion mit einer Greedy-Logik (es wird immer sofort die erste passende Aufgabe
+genommen, ohne spätere Auswirkungen zu prüfen) die erste Aufgabe zu, die noch in die
 verbleibende Zeit passt, bevor die Stationsbelegung $c$ überschreiten würde.
 Außerdem müssen ihre Vorgänger bereits zugewiesen sein. Danach wiederholt sich der
-Vorgang. Wenn keine verbleibende Task mehr in die Station passt, wird die Station
+Vorgang. Wenn keine verbleibende Aufgabe mehr in die Station passt, wird die Station
 geschlossen und die nächste geöffnet.
 \begin{lstlisting}[language=Python, caption=Ausschnitt task assignment c Funktion]
     while unassigned:
@@ -348,12 +364,17 @@ geschlossen und die nächste geöffnet.
 % EN: of the bounds. (reference in theory)
 Der letzte Schritt besteht dann darin, SALBP-2 schließlich zu lösen, indem ein
 Intervall zwischen der unteren und der oberen Schranke aufgestellt wird.
+Die untere Schranke ist
+$LC = \max\left(\max_j t_j,\ \left\lceil \frac{\sum_j t_j}{m} \right\rceil\right)$,
+denn keine Station kann eine kleinere Belegung haben als die längste Aufgabe, und
+die gesamte Bearbeitungszeit muss auf $m$ Stationen verteilt werden. Als obere
+Schranke des Suchintervalls wird $UC = 2 \cdot LC$ verwendet.
 Anschließend wird über die Werte von $c$ innerhalb dieses Intervalls iteriert und
 für jeden Wert von $c$ die Liste der Zuordnungen berechnet. Abgebrochen wird,
 sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
 diese Liste der Zuordnungen wird zusammen mit dem Wert von $c$ zurückgegeben, der
 innerhalb des Intervalls der Schranken als Grenze für die Stationsbelegung
-verwendet wurde. (Verweis auf Theorie)
+verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}).
 \begin{lstlisting}[language=Python, caption=Ausschnitt solve salbp2 Funktion]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
@@ -373,7 +394,7 @@ verwendet wurde. (Verweis auf Theorie)
 % EN: basis for comparison with the RPW initial solution. Claude provided a 
 % EN: general scaffolding of the function (what function did he gave scaffold to ?)
 Der Zufallssolver erzeugt eine Startlösung, die zulässig ist, das
-Positionsgewicht einer Task jedoch vollständig ignoriert. Das Experiment nutzt sie
+Positionsgewicht einer Aufgabe jedoch vollständig ignoriert. Das Experiment nutzt sie
 als schlechtere Vergleichsbasis für die RPW-Startlösung. Claude hat ein
 allgemeines Gerüst für die Funktionen \texttt{random\_order} und
 \texttt{random\_solver} vorgegeben, dessen Lücken selbst gefüllt wurden.
@@ -383,11 +404,12 @@ allgemeines Gerüst für die Funktionen \texttt{random\_order} und
 % EN: Out of these tasks one is beeing picked. In order to calculate lo, a 
 % EN: topological order is needed, so when a task is up, all the predecessors
 % EN: are already assigend to a station.
-\texttt{random\_order} erzeugt eine zufällige topologische Reihenfolge. In jeder
-Iteration sind nur die Tasks verfügbar, die noch nicht gewählt wurden, deren
-Vorgänger aber alle schon gewählt wurden. Aus diesen Tasks wird zufällig eine
+\texttt{random\_order} erzeugt eine zufällige topologische Reihenfolge, also eine Reihenfolge, in der
+jede Aufgabe erst nach all ihren Vorgängern kommt. In jeder
+Iteration sind nur die Aufgaben verfügbar, die noch nicht gewählt wurden, deren
+Vorgänger aber alle schon gewählt wurden. Aus diesen Aufgaben wird zufällig eine
 ausgewählt. Um \texttt{lo} zu berechnen, wird eine topologische Reihenfolge
-benötigt, damit, wenn eine Task an der Reihe ist, alle Vorgänger bereits einer
+benötigt, damit, wenn eine Aufgabe an der Reihe ist, alle Vorgänger bereits einer
 Station zugewiesen sind.
 \begin{lstlisting}[language=Python, caption={Ausschnitt random order Funktion}]
     while len(order) < len(tasks):
@@ -409,17 +431,17 @@ Station zugewiesen sind.
 % EN: is the highest station of its predecessors, therefor the station is never 
 % EN: before a predecessor. hi is the highest station available for assigning to 
 % EN: a task, which is always the last station m - 1 .
-\texttt{assign\_random\_stations} weist den Tasks nacheinander eine zufällige
+\texttt{assign\_random\_stations} weist den Aufgaben nacheinander eine zufällige
 Station zu. Die Funktion weist dabei eine Station zwischen \texttt{lo} und
-\texttt{hi} zu. \texttt{lo} ist die niedrigste Station, der eine Task zugewiesen
+\texttt{hi} zu. \texttt{lo} ist die niedrigste Station, der eine Aufgabe zugewiesen
 werden kann, und ist, etwas verwirrend, die höchste Station ihrer Vorgänger.
-Liegen die Vorgänger einer Task zum Beispiel auf Station 1, 2 und 3, dann ist
+Liegen die Vorgänger einer Aufgabe zum Beispiel auf Station 1, 2 und 3, dann ist
 \texttt{lo} gleich Station 3, weil das die höchste Station eines Vorgängers ist;
 die Funktion nimmt diese höchste Vorgängerstation und bietet sie als niedrigste
-Station an, der die Task zugewiesen werden kann.
-Jede Task wird einer Station ab \texttt{lo} zugewiesen; da \texttt{lo} die höchste
+Station an, der die Aufgabe zugewiesen werden kann.
+Jede Aufgabe wird einer Station ab \texttt{lo} zugewiesen; da \texttt{lo} die höchste
 Station ihrer Vorgänger ist, liegt die Station daher nie vor einem Vorgänger.
-\texttt{hi} ist die höchste Station, die für die Zuweisung einer Task verfügbar
+\texttt{hi} ist die höchste Station, die für die Zuweisung einer Aufgabe verfügbar
 ist, und das ist immer die letzte Station $m-1$.
 \begin{lstlisting}[language=Python, caption={Ausschnitt assign random stations Funktion}]
     solution: dict[int, int] = {}
@@ -451,7 +473,7 @@ sie selbst eine Station ab dieser Station. Auf diese Weise werden die
 Vorrangbeziehungen nie verletzt, das Ergebnis ist also zulässig.
 Außerdem ist später bei SA ein Unterschied zu beachten: Beim Zufallssolver reicht
 es, dass \texttt{hi} immer $m-1$ ist, da die Nachfolger noch nicht zugewiesen sind.
-Bei SA sind sie jedoch bereits zugewiesen, daher darf eine Task nicht hinter
+Bei SA sind sie jedoch bereits zugewiesen, daher darf eine Aufgabe nicht hinter
 einen Nachfolger verschoben werden.
 \\\\
 % EN: Essentially this approach produces an order first and then assigns the stations.
@@ -459,7 +481,7 @@ einen Nachfolger verschoben werden.
 % EN: the precedences would almost never match and it would lead to complications
 % EN: during SA.
 Im Kern erzeugt dieser Ansatz zuerst eine Reihenfolge und weist dann die
-Stationen zu. Würde die Task direkt einer beliebigen zufälligen Station
+Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugewiesen, würden die Vorrangbeziehungen in der Folge fast nie passen, und das
 würde während SA zu Komplikationen führen.
 \\\\
@@ -481,11 +503,11 @@ der Zielfunktion als größte Stationsbelegung.
 Sowohl RPW als auch der Zufallssolver verwenden dasselbe Ausgabeformat, damit sie
 in SA austauschbar verwendet werden können. Leere Stationen sind kein Problem, da
 eine leere Station eine Belegung von 0 hat und die größte Stationsbelegung nicht
-beeinflusst. SA kann später auch Tasks in sie verschieben.
+beeinflusst. SA kann später auch Aufgaben in sie verschieben.
 Es gibt außerdem eine Schwachstelle, die als Teil des Ausblicks verbessert werden
 könnte. In der zufälligen Startlösung ist $c$ meist ziemlich hoch. Das liegt an
 dieser speziellen Art, Stationen zufällig zu wählen: Manche Stationen erhalten
-viele Tasks, andere weniger oder gar keine. Die am stärksten belegte Station
+viele Aufgaben, andere weniger oder gar keine. Die am stärksten belegte Station
 bestimmt aber den Wert der Taktzeit, deshalb verursachen einige dieser zufällig
 belegten Stationen sehr hohe Werte für $c$.
 \newpage
@@ -494,9 +516,13 @@ belegten Stationen sehr hohe Werte für $c$.
 % EN: SA is moving a task to another station over and over again, 
 % EN: if the result improved or remained the same, the change gets applied. 
 % EN: Sometimes the change is also applied if the change is worse as well. 
-SA verschiebt immer wieder eine Task auf eine andere Station. Wenn sich das
+SA verschiebt immer wieder eine Aufgabe auf eine andere Station. Wenn sich das
 Ergebnis verbessert hat oder gleich geblieben ist, wird die Änderung übernommen.
 Manchmal wird die Änderung auch übernommen, wenn sie schlechter ist.
+Eine so veränderte Lösung wird als Nachbar bezeichnet. Wie oft schlechtere
+Nachbarn angenommen werden, steuert die Temperatur $T$: Eine Verschlechterung um
+$\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen (siehe
+Abschnitt~\ref{sec:sa}).
 \\\\
 % EN: The objective function calculates the station load of every station,
 % EN: with the largest load being c.
@@ -516,12 +542,12 @@ for task, station in solution.items():
 % EN: that hi is not the last station m-1 anymore, but the lowest station 
 % EN: of its successors. As mentioned because the tasks are already fully assigned 
 % EN: via the initial solution, the task cannot move behind a successor. 
-\texttt{shift\_neighbor} erzeugt einen Nachbarn, indem zufällig eine Task gewählt
-und berechnet wird, welchen Stationen die Task zugewiesen werden darf. Das ist
+\texttt{shift\_neighbor} erzeugt einen Nachbarn, indem zufällig eine Aufgabe gewählt
+und berechnet wird, welchen Stationen die Aufgabe zugewiesen werden darf. Das ist
 ganz ähnlich wie beim Zufallssolver mit \texttt{lo} und \texttt{hi}, mit dem
 Unterschied, dass \texttt{hi} nicht mehr die letzte Station $m-1$ ist, sondern die
-niedrigste Station ihrer Nachfolger. Wie erwähnt, kann die Task nicht hinter einen
-Nachfolger verschoben werden, da die Tasks über die Startlösung bereits
+niedrigste Station ihrer Nachfolger. Wie erwähnt, kann die Aufgabe nicht hinter einen
+Nachfolger verschoben werden, da die Aufgaben über die Startlösung bereits
 vollständig zugewiesen sind.
 \\\\
 % EN: For instance, if there is a task that has predecessors on station 1 and 2,
@@ -529,8 +555,8 @@ vollständig zugewiesen sind.
 % EN: 2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
 % EN: Eventually the function choses a random station out of the allowed stations,
 % EN: except for the current station.
-Hat eine Task zum Beispiel Vorgänger auf Station 1 und 2 und Nachfolger auf 5
-und 6, dann darf die Task den Stationen 2, 3, 4 und 5 zugewiesen werden.
+Hat eine Aufgabe zum Beispiel Vorgänger auf Station 1 und 2 und Nachfolger auf 5
+und 6, dann darf die Aufgabe den Stationen 2, 3, 4 und 5 zugewiesen werden.
 Station 2 und 5 sind erlaubt, weil dieselbe Station erlaubt ist. Schließlich
 wählt die Funktion eine zufällige Station aus den erlaubten Stationen, mit
 Ausnahme der aktuellen Station.
@@ -585,7 +611,7 @@ am Ende der beste war, wird zurückgegeben.
 \end{lstlisting}
 % EN: After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
 % EN: Starting with T=100 and ending when T falls beyond 0,001.
-Nach jeweils 100 Iterationen kühlt SA ab: $T$ wird kleiner ($T$ mal 0{,}95). Es
+Nach jeweils 100 Iterationen kühlt SA ab: $T$ wird kleiner ($T$ mal der Abkühlrate 0{,}95). Es
 beginnt mit $T=100$ und endet, wenn $T$ unter 0{,}001 fällt.
 \begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Abkühlung)}]
 temperature *= cooling_rate
@@ -600,7 +626,7 @@ temperature *= cooling_rate
 % EN: process because the current solution is allowed to become worse but the 
 % EN: overall solution should not.
 Für dieses konkrete Szenario brachte die Wahl eines Dictionarys Effizienz, weil
-sofort ersichtlich ist, wo sich eine bestimmte Task befindet. Eine Task zu
+sofort ersichtlich ist, wo sich eine bestimmte Aufgabe befindet. Eine Aufgabe zu
 verschieben ist eine einzelne Zuweisung. Eine Datenstruktur zu wählen, bei der man
 über die gesamte Folge iterieren müsste, um etwas zu finden oder zu ändern, wäre
 aufwendiger als nötig.
@@ -639,7 +665,7 @@ zufällige Stationen wählen würde, bei denen unbekannt ist, ob sie überhaupt 
 eine zulässige Lösung gültig sind.
 Die aktuelle Implementierung verwendet nur Verschiebungen (Shifts), um die
 Verteilung zu ändern. SA kann aber, wie erwähnt, auch mit Verschiebungen und
-Vertauschungen (Swaps) implementiert werden. (Verweis auf Theorie)
+Vertauschungen (Swaps) implementiert werden (siehe Abschnitt~\ref{sec:sa}).
 In der Praxis könnte das mehr Möglichkeiten bieten, die Belegungen zwischen den
 Stationen auszugleichen (könnte in den Ausblick).
 Im Experiment ist $T$ auf 100 gesetzt. Würde man $T$ aber auf einen kleineren
