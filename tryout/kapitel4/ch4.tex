@@ -116,8 +116,9 @@ verwendet werden, da in der Liste der Vorrangbeziehungen eine Aufgabe nicht nur 
 Beziehung zu einer anderen Aufgabe hat, sondern eine Aufgabe viele Beziehungen zu
 anderen Aufgaben haben kann. Aus diesem Grund gibt es einen anderen Typ, der besser
 zu dieser Struktur passt. In diesem Fall bot eine Liste von Tupeln eine flexible
-Grundlage, um später Algorithmen und Operationen durchzuführen.
-\begin{lstlisting}[language=Python, caption=Instanz Klasse]
+Grundlage, um später Algorithmen und Operationen durchzuführen. Listing~\ref{lst:instanz_klasse} zeigt die
+Instanzklasse, Listing~\ref{lst:instanz_format} den Aufbau einer Instanzdatei.
+\begin{lstlisting}[language=Python, caption=Instanz Klasse, label=lst:instanz_klasse]
 class Instance:
     def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
         self.name = name
@@ -127,7 +128,7 @@ class Instance:
 \end{lstlisting}
 
 
-\begin{lstlisting}[language=Python, caption=Instanz Format]
+\begin{lstlisting}[language=Python, caption=Instanz Format, label=lst:instanz_format]
 <number of tasks>
 50
 ...
@@ -175,8 +176,8 @@ zugewiesen, wenn die Zeile mit dem Kleiner- bzw. Größer-als-Zeichen beginnt un
 endet. Danach folgt eine Fallunterscheidung, in welchem Abschnitt man sich
 befindet, die steuert, wie und wo die Daten gespeichert werden. Die Methode
 \texttt{.strip()} entfernt das \texttt{\textbackslash n}, sodass nur der Inhalt
-der bereinigten Zeile übrig bleibt.
-\begin{lstlisting}[language=Python, caption=Parse Funktion]
+der bereinigten Zeile übrig bleibt (siehe Listing~\ref{lst:parse}).
+\begin{lstlisting}[language=Python, caption=Parse Funktion, label=lst:parse]
     instance_name = Path(filepath).stem
 
     with open(filepath, encoding="utf-8") as f:
@@ -205,9 +206,9 @@ der bereinigten Zeile übrig bleibt.
 Um jede Datei im Ordner einzulesen, ruft die zweite Funktion die Parse-Funktion
 iterativ für jede Datei im Verzeichnis auf. Außerdem hängt sie die in jeder
 Iteration zurückgegebene Instanz an die Liste der Instanzen an, die nach dem Ende
-der Schleife zurückgegeben wird.
+der Schleife zurückgegeben wird (siehe Listing~\ref{lst:parse_folder}).
 
-\begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
+\begin{lstlisting}[language=Python, caption=Parse Folder Funktion, label=lst:parse_folder]
     instances: list[Instance] = []
 
     for file_path in files:
@@ -238,9 +239,9 @@ Schlüssel \texttt{i} zum ersten Mal in der Liste auftaucht, setzt
 \texttt{defaultdict} automatisch \texttt{succ[i] = []} und hängt dann \texttt{j}
 an dieser Stelle an. In der Funktion für die Vorgänger sind \texttt{i} und
 \texttt{j} vertauscht; wenn man \texttt{pred[j].append(i)} schreibt, erhält man
-genau die Vorgänger.
+genau die Vorgänger (siehe Listing~\ref{lst:convert_successors}).
 
-\begin{lstlisting}[language=Python, caption=convert successors Funktion]
+\begin{lstlisting}[language=Python, caption=convert successors Funktion, label=lst:convert_successors]
 # convert tuple list into dictionary adjacancy list for successors
 def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[int, list[int]]:
     succ: defaultdict[int, list[int]] = defaultdict(list)
@@ -265,9 +266,9 @@ direkten und indirekten Nachfolger (siehe Abschnitt~\ref{sec:rpw}).
 Daher ist die iterative Tiefensuche (engl. Depth-First Search, DFS) hier
 nützlich, da sie einen Stack verwendet, um die Aufgaben zu sammeln, die vom Start
 aus erreichbar sind, was direkte und indirekte Nachfolger einschließt.
-Die Implementierung orientiert sich an \cite{datacamp_dfs}.
+Die Implementierung orientiert sich an \cite{datacamp_dfs}. Listing~\ref{lst:iterative_dfs} zeigt die Funktion.
 
-\begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
+\begin{lstlisting}[language=Python, caption=iterative dfs Funktion, label=lst:iterative_dfs]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
 def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> set[int]:
     gefunden: set[int] = set()  # Track visited nodes
@@ -285,8 +286,8 @@ def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> s
 % EN: the rpw function takes a task, collects their successors and than 
 % EN: adds the tasktimes of all successors onto the tasktime of that task.
 Die Funktion \texttt{rpw} nimmt eine Aufgabe, sammelt ihre Nachfolger und addiert
-dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Aufgabe.
-\begin{lstlisting}[language=Python, caption=rpw Funktion]
+dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Aufgabe (siehe Listing~\ref{lst:rpw}).
+\begin{lstlisting}[language=Python, caption=rpw Funktion, label=lst:rpw]
 def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
     nachfolger = iterative_dfs(adj, task)
     gesamtzeit = tasktimes[task] 
@@ -296,8 +297,8 @@ def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) 
 \end{lstlisting}
 % EN: rpw all uses the rpw function to repeat that process for all tasks.
 \texttt{rpw\_all} verwendet die Funktion \texttt{rpw}, um diesen Vorgang für
-alle Aufgaben zu wiederholen.
-\begin{lstlisting}[language=Python, caption=rpw all Funktion]
+alle Aufgaben zu wiederholen (siehe Listing~\ref{lst:rpw_all}).
+\begin{lstlisting}[language=Python, caption=rpw all Funktion, label=lst:rpw_all]
 def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
     ergebnis: dict[int, int] = {}
     for task in tasktimes:                          
@@ -332,8 +333,8 @@ genommen, ohne spätere Auswirkungen zu prüfen) die erste Aufgabe zu, die noch 
 verbleibende Zeit passt, bevor die Stationsbelegung $c$ überschreiten würde.
 Außerdem müssen ihre Vorgänger bereits zugewiesen sein. Danach wiederholt sich der
 Vorgang. Wenn keine verbleibende Aufgabe mehr in die Station passt, wird die Station
-geschlossen und die nächste geöffnet.
-\begin{lstlisting}[language=Python, caption=Ausschnitt task assignment c Funktion]
+geschlossen und die nächste geöffnet (siehe Listing~\ref{lst:task_assignment_c}).
+\begin{lstlisting}[language=Python, caption=Ausschnitt task assignment c Funktion, label=lst:task_assignment_c]
     while unassigned:
         station: list[int] = []
         load = 0
@@ -375,8 +376,8 @@ für jeden Wert von $c$ die Liste der Zuordnungen berechnet. Abgebrochen wird,
 sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
 diese Liste der Zuordnungen wird zusammen mit dem Wert von $c$ zurückgegeben, der
 innerhalb des Intervalls der Schranken als Grenze für die Stationsbelegung
-verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}).
-\begin{lstlisting}[language=Python, caption=Ausschnitt solve salbp2 Funktion]
+verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}). Listing~\ref{lst:solve_salbp2} zeigt den zugehörigen Ausschnitt.
+\begin{lstlisting}[language=Python, caption=Ausschnitt solve salbp2 Funktion, label=lst:solve_salbp2]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
 
@@ -411,8 +412,8 @@ Iteration sind nur die Aufgaben verfügbar, die noch nicht gewählt wurden, dere
 Vorgänger aber alle schon gewählt wurden. Aus diesen Aufgaben wird zufällig eine
 ausgewählt. Um \texttt{lo} zu berechnen, wird eine topologische Reihenfolge
 benötigt, damit, wenn eine Aufgabe an der Reihe ist, alle Vorgänger bereits einer
-Station zugewiesen sind.
-\begin{lstlisting}[language=Python, caption={Ausschnitt random order Funktion}]
+Station zugewiesen sind (siehe Listing~\ref{lst:random_order}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt random order Funktion}, label=lst:random_order]
     while len(order) < len(tasks):
         available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
         j = rng.choice(available)           
@@ -443,8 +444,8 @@ Station an, der die Aufgabe zugewiesen werden kann.
 Jede Aufgabe wird einer Station ab \texttt{lo} zugewiesen; da \texttt{lo} die höchste
 Station ihrer Vorgänger ist, liegt die Station daher nie vor einem Vorgänger.
 \texttt{hi} ist die höchste Station, die für die Zuweisung einer Aufgabe verfügbar
-ist, und das ist immer die letzte Station $m-1$.
-\begin{lstlisting}[language=Python, caption={Ausschnitt assign random stations Funktion}]
+ist, und das ist immer die letzte Station $m-1$ (siehe Listing~\ref{lst:assign_random_stations}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt assign random stations Funktion}, label=lst:assign_random_stations]
     solution: dict[int, int] = {}
     for j in order:
         lo = max((solution[p] for p in pred[j]), default=0)      # 
@@ -528,8 +529,8 @@ $\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen \cite{kirkpa
 % EN: The objective function calculates the station load of every station,
 % EN: with the largest load being c.
 Die Zielfunktion berechnet die Belegung jeder Station, wobei die größte Belegung
-$c$ ist.
-\begin{lstlisting}[language=Python, caption={Ausschnitt objective Funktion}]
+$c$ ist (siehe Listing~\ref{lst:objective}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt objective Funktion}, label=lst:objective]
 for task, station in solution.items():
         station_loads[station] += tasktimes[task] 
 
@@ -560,14 +561,15 @@ Hat eine Aufgabe zum Beispiel Vorgänger auf Station 1 und 2 und Nachfolger auf 
 und 6, dann darf die Aufgabe den Stationen 2, 3, 4 und 5 zugewiesen werden.
 Station 2 und 5 sind erlaubt, weil dieselbe Station erlaubt ist. Schließlich
 wählt die Funktion eine zufällige Station aus den erlaubten Stationen, mit
-Ausnahme der aktuellen Station.
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Nachbar erzeugen)}]
+Ausnahme der aktuellen Station (siehe Listing~\ref{lst:sa_nachbar}
+und Listing~\ref{lst:shift_neighbor}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Nachbar erzeugen)}, label=lst:sa_nachbar]
             candidate = shift_neighbor(current, pred, succ, m, rng)
             if candidate is None:
                 continue
             candidate_score = objective(candidate)
 \end{lstlisting}
-\begin{lstlisting}[language=Python, caption={Ausschnitt shift neighbor Funktion}]
+\begin{lstlisting}[language=Python, caption={Ausschnitt shift neighbor Funktion}, label=lst:shift_neighbor]
 for _ in range(max_tries):
         j = rng.choice(tasks)                             # zufälligen Task wählen
         lo, hi = bounds(j, solution, pred, succ, m)       # Bereich mit bounds berechnen
@@ -592,8 +594,8 @@ Schritt, die Änderung anzunehmen oder nicht. Das hängt davon ab, ob $c$ kleine
 geworden oder gleich geblieben ist; in diesem Fall nimmt SA immer an. Ist $c$
 größer geworden, nimmt SA manchmal an; wie oft angenommen wird, hängt jedoch von
 der Temperatur $T$ ab. Diese Implementierung von SA kann in Maßen schlechtere
-Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleiben.
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Annahme)}]
+Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleiben (siehe Listing~\ref{lst:sa_annahme}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Annahme)}, label=lst:sa_annahme]
             delta = candidate_score - current_score
 
             if delta <= 0 or rng.random() < math.exp(-delta / temperature):
@@ -604,8 +606,8 @@ Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleib
 % EN: The new best solution that occured so far is being saved to remember.
 % EN: And whatever value was the best score in the end, will be returned.
 Die bisher beste Lösung wird gespeichert, um sie sich zu merken. Und welcher Wert
-am Ende der beste war, wird zurückgegeben.
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (beste Lösung)}]
+am Ende der beste war, wird zurückgegeben (siehe Listing~\ref{lst:sa_beste}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (beste Lösung)}, label=lst:sa_beste]
                 if current_score < best_score:
                     best = current.copy()
                     best_score = current_score
@@ -613,8 +615,8 @@ am Ende der beste war, wird zurückgegeben.
 % EN: After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
 % EN: Starting with T=100 and ending when T falls beyond 0,001.
 Nach jeweils 100 Iterationen kühlt SA ab: $T$ wird kleiner ($T$ mal der Abkühlrate 0{,}95). Es
-beginnt mit $T=100$ und endet, wenn $T$ unter 0{,}001 fällt.
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Abkühlung)}]
+beginnt mit $T=100$ und endet, wenn $T$ unter 0{,}001 fällt (siehe Listing~\ref{lst:sa_abkuehlung}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Abkühlung)}, label=lst:sa_abkuehlung]
 temperature *= cooling_rate
 \end{lstlisting}
 % EN: For this particular scenario, the choice of a dictionary was adding 
@@ -712,8 +714,8 @@ zurückgegebenen Ergebnissen führt \texttt{experiment\_runner} SA zweimal
 nacheinander aus, mit den beiden unterschiedlichen Startlösungen. Dann wird das
 Ergebnis von SA beide Male auf Zulässigkeit geprüft; ist es zulässig, wird es
 anschließend als eigener Eintrag angehängt, der den Instanznamen, die Variante
-von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler ab.
-\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Ergebniseintrag)}]
+von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler ab (siehe Listing~\ref{lst:run_experiment_eintrag}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Ergebniseintrag)}, label=lst:run_experiment_eintrag]
         results.append({
            "instance": ...,
            "variant": "SA-RPW",
@@ -726,8 +728,8 @@ von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler a
 % EN: Finally the whole run returns with 2 entry, which are the exact 
 % EN: configurations and the list of results.
 Am Ende gibt der gesamte Lauf zwei Einträge zurück: die genaue Konfiguration und
-die Liste der Ergebnisse.
-\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Rückgabe)}]
+die Liste der Ergebnisse (siehe Listing~\ref{lst:run_experiment_rueckgabe}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Rückgabe)}, label=lst:run_experiment_rueckgabe]
     return {
         "config": {
             "m": m,
@@ -749,8 +751,8 @@ bereits festgelegt, bedeutet besser eine kürzere Taktzeit.
 % EN: In every instance, the results of c are being compared, 
 % EN: from using SA with RPW and Random initial solution, side by side.
 Für jede Instanz werden die Ergebnisse für $c$ aus SA mit RPW-Startlösung und mit
-zufälliger Startlösung nebeneinandergestellt und verglichen.
-\begin{lstlisting}[language=Python, caption={Ausschnitt per instance Funktion}]
+zufälliger Startlösung nebeneinandergestellt und verglichen (siehe Listing~\ref{lst:per_instance}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt per instance Funktion}, label=lst:per_instance]
     for name in names:
         rows.append({
             "instance": name,
@@ -768,8 +770,8 @@ Wie oben erwähnt, berechnet die Auswertung, um wie viel Prozent die auf RPW
 basierenden Lösungen besser waren, und zählt, wie oft sie besser, gleich oder
 schlechter waren.
 Zum Beispiel sei $c_{\text{zufall}} = 1100$ und $c_{\text{rpw}} = 1045$. In
-diesem Fall ist RPW um $(1100 - 1045) / 1100 = \underline{5\,\%}$ besser.
-\begin{lstlisting}[language=Python, caption={Ausschnitt summary Funktion}]
+diesem Fall ist RPW um $(1100 - 1045) / 1100 = \underline{5\,\%}$ besser (siehe Listing~\ref{lst:summary}).
+\begin{lstlisting}[language=Python, caption={Ausschnitt summary Funktion}, label=lst:summary]
     for row in rows:
         c_rpw = row["c_rpw"]
         c_random = row["c_random"]
@@ -857,8 +859,8 @@ Algorithmus tatsächlich funktioniert. Es gelang, der Methode mit dem
 "`Negativ-Trick"' \texttt{(-x[1], x[0])} aus GeeksforGeeks~\cite{gfg_sort} und StackOverflow die
 richtigen Argumente zu übergeben, um absteigend zu sortieren, beginnend mit dem
 größten Positionsgewicht. Was diese Argumente tatsächlich bedeuten, wurde jedoch
-nicht sofort verstanden. Auch die Suche über $c$ bereitete einige Probleme:
-\begin{lstlisting}[language=Python, caption=Pseudo-code]
+nicht sofort verstanden. Auch die Suche über $c$ bereitete einige Probleme (siehe Listing~\ref{lst:pseudocode_c}):
+\begin{lstlisting}[language=Python, caption=Pseudo-code, label=lst:pseudocode_c]
 for c in range (obere_schranke, untere_schranke):
    ergebnis = task_assignment(...)
    if len(ergebnis) >= m

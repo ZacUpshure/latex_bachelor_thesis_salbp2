@@ -12,6 +12,7 @@
 
 \subsection{Notation}
 \label{subsec:notation}
+Tabelle~\ref{tab:notation_salbp} fasst die in dieser Arbeit verwendeten Notationen zusammen.
 
 \begin{table}[htbp]
   \centering
@@ -41,6 +42,7 @@
 
 \subsection{Klassifikation von SALBP}
 \label{subsec:klassifikation}
+Tabelle~\ref{tab:klassifizierung_salbp} zeigt die Klassifikation der SALBP-Varianten.
 
 \begin{table}[htbp]
   \centering
@@ -76,7 +78,7 @@ Vorrangsbeziehungen einhält
 und die Taktzeit minimiert \cite[Abschn.~2]{scholl2006}. Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
-Die formale Modellierung als MIP folgt in Abschnitt~\ref{sec:mip}.
+Die formale Modellierung als MIP folgt in Abschnitt~\ref{sec:mip}. Abbildung~\ref{fig:salbp2_beispiel} zeigt ein Beispiel.
 \\\\
 \begin{figure}[htbp]
   \centering
@@ -125,7 +127,7 @@ Die formale Modellierung als MIP folgt in Abschnitt~\ref{sec:mip}.
   \label{fig:salbp2_beispiel}
 \end{figure}
 Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 10 = \underline{30s} $ und einer
-Arbeitslast:
+Arbeitslast (siehe Tabelle~\ref{tab:bearbeitungszeiten}):
 \begin{table}[htbp]
   \centering
   \caption{Bearbeitungszeit pro Aufgabe}
@@ -222,7 +224,7 @@ verglichen wird.
 (convo 1, NNQ5-8I8K-S72Q-W9X8, 0WPG-T0M0-X44Z-4TWK, OBDY-JPTJ-XOMX-B9CS) \\
 (convo 2, 2XGY-3E0H-J6VG-OOK7, UK2O-DMRM-YV3A-VVC3, 8YGL-1FK8-LVD7-YH7V) \\ 
 
-\cite[Abschn.~5.1.1]{scholl2006} haben eine Tabelle (Tabelle 2.3) mit den wichtigsten 
+\cite[Abschn.~5.1.1]{scholl2006} haben eine Tabelle (Tabelle~\ref{tab:prioritaetswerte}) mit den wichtigsten 
 Prioritätswerten aufgstellt was demonstriert das es noch andere Prioritätsregeln 
 über dem RPW Verfahren gibt:
 
@@ -264,7 +266,7 @@ Prioritätswerten aufgstellt was demonstriert das es noch andere Prioritätsrege
     \end{minipage}
 \end{table}
 
-Im Bezug auf Tabelle 2.4. Um es in einem direkten Beispiel zu verdeutlichen, wenn wir eine linie 
+Im Bezug auf Tabelle~\ref{tab:vorgaenger-nachfolger}. Um es in einem direkten Beispiel zu verdeutlichen, wenn wir eine linie 
 mit mehreren Vorgängen haben und wir betrachten Vorgänge $\dots, 3, 4, 5, \dots$. 
 Dann ist  4 der direkte Vorgänger von 5 und der direkte Nachfolger von 3. 
 Zwischen 3 und 5 gibt es keinen direkten Pfeil aber 5 ist trotzdem ein indirekte 
@@ -332,7 +334,9 @@ Shift(j, $k_1$, $k_2$) beschreibt die Versetzung der Aufgabe j von Station $k_1$
 nach Station $k_2$ wobei $k_1 \neq k_2$ gilt. Swap($j_1$,$k_1$,$j_2$,$k_2$) 
 tauscht zwei Aufgaben, die keine Vorangsbeziehung teilen zwischen zwei verschieden 
 Stationen $k_1$ und $k_2$. Diese Züge sind zulässig, wenn die zugehörigen 
-Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.  
+Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.
+Tabelle~\ref{tab:notation_nachbarschaft} fasst die Notation zusammen,
+Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.  
 \begin{table}[htbp]
   \centering
   \caption{Notation für Nachbarschaftsdefinition}
