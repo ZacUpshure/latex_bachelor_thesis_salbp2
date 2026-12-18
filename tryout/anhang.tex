@@ -9,8 +9,7 @@
 \chapter{Angehängtes: Die Dateien des Pakets}
 
 Dieser Anhang enthält die verwendeten Bibliotheken der Software
-(Abschnitt~\ref{sec:anhang_bibliotheken}) sowie den Quelltext des MIP-Solvers,
-der in den Experimenten nicht verwendet wird (Abschnitt~\ref{sec:anhang_mip}).
+(Abschnitt~\ref{sec:anhang_bibliotheken}).
 
 \section{Verwendete Bibliotheken}
 \label{sec:anhang_bibliotheken}
@@ -55,15 +54,3 @@ Tabelle~\ref{tab:stdlib} listet die verwendeten Module der Python-Standardbiblio
     \bottomrule
   \end{tabular}
 \end{table}
-
-\clearpage
-\section{MIP-Solver (KI-generiert, nicht verwendet)}
-\label{sec:anhang_mip}
-Der folgende Quelltext (Listing~\ref{lst:mip_solver}) wurde vollständig von
-Claude (Anthropic) generiert und wird in den Experimenten nicht verwendet; der
-Aufruf im Experiment Runner ist auskommentiert. Die Herkunft ist im Kopf der Datei
-und in \texttt{docs/KI\_Nutzung.md} dokumentiert.
-
-\lstinputlisting[language=Python, breaklines=true, basicstyle=\ttfamily\scriptsize,
-  caption={MIP-Solver \texttt{mip\_solver.py} (KI-generiert, nicht verwendet)},
-  label=lst:mip_solver]{code/mip_solver.py}
