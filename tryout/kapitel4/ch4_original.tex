@@ -1,0 +1,612 @@
+\chapter{Implementierung}
+
+\section{Übersicht der technischen Realisierung}
+
+The Software is written in Python 3.13. and needs at least version 3.13
+to properly run the software. The implementation was 
+intended to be a python package that runs and is being called 
+in the terminal and does not come with a graphical user interface. 
+The "'experiment.toml"' configures the parameters by which the 
+experiment is run. This includes the data path, number of stations, 
+random seed, time budget and export location. In the final version the 
+code for the MIP solver is comented out, the reason being that the time
+that the software need woul increase so much that it would take too long 
+to conduct the experiments of the instances in a loop. Therefor the 
+commented code is part of the appendix. The first step of everything 
+was to have a datastructure that can be used to create objects that hold
+the actual content of the instances. And in order to create instances from
+the benchmark, a parser is neccessary as well. Since the benchmark uses its
+own data format "'.alb"', there wasnt a pre existing parser that to do it,
+this was part of the personal contribution together with the instance class.
+After this, the individual solvers and the experiment runner component followed.
+The idea was to go through the procedure step by step, when the data 
+is available for processing, the two methods that the research question 
+is inspecting here, are the RPW algortithm and another Algorithm to build
+a random but feasible solution, which are the initial solutions for the
+main Solver. Because in this scenario, the Simulated Annealing method is 
+utilizing an initial solution to perform its optimization on. After testing 
+the two solvers individually the experiment runner came to be, since it is
+running each component or solver after another and use the result of a 
+function as argument for the next. That started as a sort if sandbox of
+testing the components to later turning the sequence of function calls into 
+function itself that can be used in a loop. The SA solver uses the 
+implementation of geeksforgeeks.org as referenced in the sourcecode
+for the main loop, but uses different parameters and partially different 
+parameters and some of the content differs as well. 
+Finally there was the last layer which was the pipeline controller,
+although it is noted that this part is entirely ai generated and is
+not part of the personal contribution among a few other things that 
+were not finished in time. The component is inspired by the way 
+a data pipeline is build, because a pipeline is often just a sequence of 
+tasks that are executed, which is exactly what this is.
+Generally the development process happened 
+from bottom to top, starting with the individual components and than 
+building up to the ochestration layer. 
+\newpage
+\section{Parser \& Instanz Klasse}  
+most of the decisions where pretty straight foward when it comes to choosing 
+the types, but the task time and the precedence relations had an important
+difference although the entry looks quite similar within the benchmarks,
+the task time has one position for time and one for the station number
+each station has exactly one task time attached to it. for this, 
+a dictionary with two integer positions is sufficient. But this cannot be
+used for the precedence relations because the in the precedences list,
+one station does not only have one relation with another station, but one
+station can have many relations to other stations. for that reason, 
+there is another type that suits this structure better. In this case 
+a list of tuples gave a flexable ground to later perform algorithms and 
+operations.
+\begin{lstlisting}[language=Python, caption=Instanz Klasse]
+class Instance:
+    def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
+        self.name = name
+        self.n = n
+        self.task_time = task_time
+        self.precedence = precedence
+\end{lstlisting}
+
+
+\begin{lstlisting}[language=Python, caption=Instanz Format]
+<number of tasks>
+50
+...
+<task times>
+1 73
+2 125
+3 172
+...
+48 228
+49 163
+50 27
+
+<precedence relations>
+1,33
+2,8
+2,9
+4,11
+4,38
+5,10
+5,30
+...
+43,49
+46,50
+
+<end>
+\end{lstlisting}
+\newpage
+When reading the file into the parser, the file can be treadet as a 
+text file essentially. The headlines are marked with 
+the characters "'<"' and "'>"'. The parser iterates over the file line by
+line, but the data is in a different format each section. So the parser needs
+to keep track of the sections to know what information it is storing and how. 
+So the section variable is assigned to the value of the current line if the
+line stars and ends with the less than / greater than signs. And than there 
+is a case distinction, in which section we are which controlls how and where 
+the data is stored. The .strip() method removes the $\setminus n$ hence there 
+is only the contents of clean line left.
+\begin{lstlisting}[language=Python, caption=Parse Funktion]
+    instance_name = Path(filepath).stem
+
+    with open(filepath, encoding="utf-8") as f:
+        for line in f:
+            clean_line = line.strip()
+            if not clean_line:
+                continue
+
+            if clean_line.startswith("<") and clean_line.endswith(">"):
+                section = clean_line
+                continue
+
+            if section == "<number of tasks>":
+                n = int(clean_line)
+            elif section == "<task times>":
+                task, time = clean_line.split()
+                task_time[int(task)] = int(time)
+            elif section == "<precedence relations>":
+                pred, succ = clean_line.split(",")
+                precedence.append((int(pred), int(succ)))
+\end{lstlisting}
+To parse every file in the folder, the second function iteratively calls
+the parse function on every file within the directory. And also appends the
+instance that is returned each iteration to the list of instances,
+that is later being returned after the loop ends.
+
+\begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
+    instances: list[Instance] = []
+
+    for file_path in files:
+        instances.append(parse(file_path))
+        
+    return instances
+\end{lstlisting}
+
+Because SA needs both predecessors and successors and the RPW 
+implementation also uses the successors to build the list of 
+positional weights and the predecessors to finally solve salbp-2.
+Within the parser there are 
+also a few utility functions, among those, there are two functions that convert the tuple 
+list into a dictionary adjacency list for both successor and predecessor. 
+Both functions create a new list and then loop through the old list. when 
+the key `i` appears for the first time in the list, `defaultdict` 
+automatically sets `succ[i] = []` and then appends `j` at that position.
+In the function for the predecessor, `i` and `j` are swapped; when we 
+write `pred[j].append[i]`, we get exactly the predecessor.
+
+\begin{lstlisting}[language=Python, caption=convert successors Funktion]
+# convert tuple list into dictionary adjacancy list for successors
+def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[int, list[int]]:
+    succ: defaultdict[int, list[int]] = defaultdict(list)
+    
+    for i, j in precedence_list:
+        succ[i].append(j)
+
+    return succ
+\end{lstlisting}
+\newpage
+\section{Startlösungen} 
+\subsection{RPW Solver mit suche über c}
+According to (Helgeson \& Birnie 1961) the positional weight of one task is
+the sum of its own task time and the sum of all task times of its direct 
+and indirect successors. (reference in theory).
+So iterative dfs is usefull here because it uses a stack to collect tasks 
+that are in reach from the start, which includes direct and indirect successors. 
+
+\begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
+#https://www.datacamp.com/tutorial/depth-first-search-in-python
+def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> set[int]:
+    gefunden: set[int] = set()  # Track visited nodes
+    offen: list[int] = [start]  # Stack for DFS
+
+    while offen:                        # Continue until stack is empty
+        aktuell = offen.pop()           # Pop a node from the stack
+        for j in precedence_list[aktuell]:
+            if j not in gefunden:       
+                gefunden.add(j)         # Mark node as visited
+                offen.append(j)         # add node to stack
+
+    return gefunden
+\end{lstlisting}
+the rpw function takes a task, collects their successors and than 
+adds the tasktimes of all successors onto the tasktime of that task.
+\begin{lstlisting}[language=Python, caption=rpw Funktion]
+def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
+    nachfolger = iterative_dfs(adj, task)
+    gesamtzeit = tasktimes[task] 
+    for t in nachfolger:
+        gesamtzeit = gesamtzeit + tasktimes[t]
+    return gesamtzeit
+\end{lstlisting}
+rpw all uses the rpw function to repeat that process for all tasks.
+\begin{lstlisting}[language=Python, caption=rpw all Funktion]
+def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
+    ergebnis: dict[int, int] = {}
+    for task in tasktimes:                          
+        ergebnis[task] = rpw(task, tasktimes, adj)
+    return ergebnis
+\end{lstlisting}
+After that the result is a dictionary that contains the positional weights
+of all tasks of a respective instance. At this point the list is not yet
+sorted. In order to obtain the ranked position weight as the name states,
+the list needs to be sorted in a descending way. So it starts with the
+largest positional weight and decreases from there. By the time the 
+tasks are now sorted, the positional weight can be discarded. The only 
+reason the positional weight was calculated was so it could be used to 
+sort the list of tasks by that value.  
+\newpage
+From the ranked list which is stored in "'unassigned"' in this excerpt, the function
+uses greedy logic to open the first task that still fits in the remaining time
+that is left until the station load surpasses c. Also its predecessors need to be 
+already assigned. After that, it repeats. When the station load reaches (<= c), the station 
+closes and the next one opens up.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    while unassigned:
+        station: list[int] = []
+        load = 0
+
+        while True:
+            for t in unassigned:                  # immer wieder von vorn
+                fits = load + tasktimes[t] <= c
+                available = all(p in assigned for p in predecessors[t])
+                if fits and available:
+                    station.append(t)
+                    assigned.add(t)
+                    unassigned.remove(t)
+                    load += tasktimes[t]
+                    break                         # suche wieder oben beginnen
+            else:                                 # for-Schleife ohne break: nichts passt mehr
+                break
+
+        if not station:                           # schutz gegen endlosschleife
+            raise ValueError(f"Keine Aufgabe zuordenbar (t_max > c?): {unassigned}")
+
+        stations.append(station)
+\end{lstlisting}
+The last step is then to eventually solve SALBP-2 by establishing an
+interval between the lower and upper bound and then iterating 
+over the c values within that interval and calculate the list of assignment
+with each c value and stop once the first list is found, where the lenght
+is smaller or equal to m, and return that list of assignments together with
+the c value that was used to set the limit of station loads, within the interval 
+of the bounds. (reference in theory)
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
+    uc = 2*lc
+
+    for c in range(lc, uc+1):
+        result: list[list[int]] = task_assignment_c(priority_list, tasktimes, predecessors, c)
+
+        if len(result) <= m: 
+            return c, result
+\end{lstlisting}
+\newpage
+\subsection{Zufallsstart}
+
+The random solver builds a initial solution that is feasable but compeletly ignores
+the positional wight of a task. The experiment uses that as the worse 
+basis for comparison with the RPW initial solution. Claude provided a 
+general scaffolding of the function (what function did he gave scaffold to ?)
+\\\\
+random\_order builds a random topological order. In each iteration, only
+those tasks are available, that are not yet chosen but all of its predecessors were.
+Out of these tasks one is beeing picked. In order to calculate lo, a 
+topological order is needed, so when a task is up, all the predecessors
+are already assigend to a station.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    while len(order) < len(tasks):
+        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
+        j = rng.choice(available)           
+        order.append(j)                     
+        done.add(j)
+\end{lstlisting}
+
+assign\_random\_stations makes the tasks one after another
+assigned with a random station. The function assigns 
+between lo and hi. lo is the lowest station that a task is assigneble to 
+and confusingly it is the highest station of its predecessors. 
+For example, the predecessors of station 1 are station 2 and station 3, 
+lo is equal to station 3 because its the highest predecessor but the
+function takes that highest predecessor and offers it as the lowest station that 
+can be used to assign a task to. 
+Each task is being assigned to a station starting from lo, since lo
+is the highest station of its predecessors, therefor the station is never 
+before a predecessor. hi is the highest station available for assigning to 
+a task, which is always the last station m - 1 .
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    solution: dict[int, int] = {}
+    for j in order:
+        lo = max((solution[p] for p in pred[j]), default=0)      # 
+        hi = m - 1                                               # 
+        solution[j] = rng.randint(lo, hi)
+
+    return solution
+\end{lstlisting}
+The order needs to be established first, because as mentioned above, 
+lo is based on the highest predecessor, which is only possible to do 
+if the predecessors are known in the first place. And the reason 
+for why hi can always be the last station, is because the successors
+are not yet assigned, they are comming up later. And if one task is up,
+they themselves get a station, starting from this station. This way 
+the precedence relations are never violeted, thus the result is feasable.
+Furthermore there is a distinction to draw later in SA, because 
+in Random Solver, it is sufficient for hi to always be m - 1, 
+since the the successors are not yet assigned. But in SA they are
+already assigned so it is not allowed for a task to move behind a 
+successor.  
+\\\\
+Essentially this approach produces an order first and then assigns the stations.
+if the task would be assigned directly to any random station. In conseqeunce
+the precedences would almost never match and it would lead to complications
+during SA.
+\\\\
+From that, random\_solver builds the list of stations, calculates c with the
+objective to the largest station load. 
+\\\\
+And both RPW and Random use the same output format, in order to be used 
+interchangebly in SA. Empty stations are not a problem because 
+an empty station has a load of 0 and does not influence the 
+the largest station load. SA can also later shift and swap tasks into them.
+There are also a flaw that could be improved as part of the appendix. 
+Within the random initial solution c is usually pretty high, this comes
+from the this paticular way of random picking stations, some stations recieve
+many tasks others recieve less or none. But the most loaded station is determining 
+the cycletime value, thats why some of these randomly loaded stations cause 
+really high c values.
+\newpage
+\section{Simulated Annealing}
+
+SA is moving a task to another station over and over again, 
+if the result improved or remained the same, the change gets applied. 
+Sometimes the change is also applied if the change is worse as well. 
+\\\\
+The objective function calculates the station load of every station,
+with the largest load being c.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+for task, station in solution.items():
+        station_loads[station] += tasktimes[task] 
+
+    max_time = max(station_loads.values())
+\end{lstlisting}
+
+
+shift\_neighbor builds a neighbor by randomly picking a task and 
+calculates to which stations the task is allowed to be assigned at.
+pretty similar to the random solver using lo and hi with the difference 
+that hi is not the last station m-1 anymore, but the lowest station 
+of its successors. As mentioned because the tasks are already fully assigned 
+via the initial solution, the task cannot move behind a successor. 
+\\\\
+For instance, if there is a task that has predecessors on station 1 and 2,
+and successors on 5 and 6, then the task is allowed to be assigned in 
+2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
+Eventually the function choses a random station out of the allowed stations,
+except for the current station.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+            candidate = shift_neighbor(current, pred, succ, m, rng)
+            if candidate is None:
+                continue
+            candidate_score = objective(candidate)
+\end{lstlisting}
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+for _ in range(max_tries):
+        j = rng.choice(tasks)                             # zufälligen Task wählen
+        lo, hi = bounds(j, solution, pred, succ, m)       # Bereich mit bounds berechnen
+        moeglich = [s for s in range(lo, hi + 1) if s != solution[j]]  # Stationen ohne die aktuelle
+        if moeglich:
+            neu = solution.copy()                # Kopie der Lösung
+            neu[j] = rng.choice(moeglich)        # zufällige Station aus moeglich
+            return neu
+    
+    return None
+\end{lstlisting}
+After the neighbor is built and the solution is rated, the next step is 
+to accept the change or not. This depends on wether c became less
+or stood the same, in which case SA always accepts. If c became 
+larger, SA accepts sometimes, however this depends on the 
+Temperature T, how many times will be accepted. This 
+implementation of SA is capable of accepting worse outcomes
+in moderation, which is needed in order to not be caught in local 
+optima.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+            delta = candidate_score - current_score
+
+            if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+                current = candidate
+                current_score = candidate_score
+\end{lstlisting}
+\newpage
+The new best solution that occured so far is being saved to remember.
+And whatever value was the best score in the end, will be returned.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+                if current_score < best_score:
+                    best = current.copy()
+                    best_score = current_score
+\end{lstlisting}
+After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
+Starting with T=100 and ending when T falls beyond 0,001.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+temperature *= cooling_rate
+\end{lstlisting}
+For this particular scenario, the choice of a dictionary was adding 
+efficiency because, seing where a specific task is, happens instantly. 
+shifting a task is a single allocation. Chosing a datastructure that
+that would require iterating over the whole sequence, to find or 
+change something, would be more expensive then neccessary.
+Calculating lo and hi first, makes sure that every new station is allowed.
+Also the best solution so far is being stored seperately apart from the 
+process because the current solution is allowed to become worse but the 
+overall solution should not.
+\\\\
+An example of a run would be T falling from 100 down to 0,001
+within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
+There are a few things too keep in mind, because the implementation 
+has a similar detail to the random solver. If SA wouldnt first calculate 
+the available stations between lo and hi, there would be many trials 
+that go lost, if SA would pick random stations that are unknown for if 
+there are even valid for a feasable solution or not. 
+The current implementation only uses shifts to change the distribution. 
+but SA can also be implemented with shifts and swaps as mentioned (reference in theory).
+In practice this could add more possabilities to balance loads among stations (could be appendix).
+Within the experiment, T is set to 100. But if we would be setting T to
+a samller value like 10 for example, that would mean that SA would 
+less frequently accept worse steps and it would freeze faster. 
+Changing the cooling rate also has a significant effect. e.g.
+if the cooling rate would change from 0.95 to 0.99, thats only
+a difference of 0.04, that would result in approxemately 
+5 times as many steps as before. 
+Currently SA has the objective to focus on the largest station load,
+because that is c. If SA would be simultanously taking the other station 
+loads into account, that would lead to SA finding many steps that
+deliver equal results, and SA would wander off aimlessly. 
+\newpage
+\section{Versuchsablauf}
+\subsection{experiment\_runner}
+The software uses the experiment\_runner component
+to actaully conduct the experiment, by having a sequence of calling
+the solvers and collecting their results. The component is made so 
+that the pipeline\_controller component can iterate over the benchmark
+and perform the experiment in a loop. Important to note as a distinction,
+that the component does not yet make any calculations with the result, 
+that is happening in the evaluation\_job component. The Experiment runner
+only runs the experiment and collects the result.
+\\\\
+experiment\_runner starts with building the two initial solutions
+using the rpw\_solver and the random\_solver. With the resutls that 
+they return, experiment\_runner executes SA two times in a row,
+with the two different initial solutions. Then both times the 
+result of SA is being validated for feasability, and afterwards 
+the result, if feasable is being appended with its own entry 
+containing the instance name, variant of SA, etc.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+        results.append({
+           "instance": ...,
+           "variant": "SA-RPW",
+           "initial_solution_c": ...,
+           "initial_solution_a": ...,
+           "c": ...,
+           "assignment": ...,
+        })
+\end{lstlisting}
+Finally the whole run returns with 2 entry, which are the exact 
+configurations and the list of results.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    return {
+        "config": {
+            "m": m,
+            "seed": seed,
+        },
+        "results": results,
+    }
+\end{lstlisting}
+\subsection{evaluation\_job}
+The research question is being awnsered by the data of the evaluation.
+It simply looks at how many times is the result better with a pre-optimized
+initial solution using the rpw method, compared to the random initial solution.
+And as established before, better means shorter cycletime.
+\\\\
+In every instance, the results of c are being compared, 
+from using SA with RPW and Random initial solution, side by side.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    for name in names:
+        rows.append({
+            "instance": name,
+            "c_rpw":    mean(werte[(name, "SA-RPW")]),   # Mittelwert von werte[(name, "SA-RPW")]
+            "c_random": mean(werte[(name, "SA-Zufall")]),   # Mittelwert von werte[(name, "SA-Zufall")]
+        })
+    return rows
+\end{lstlisting}
+\newpage
+As mentioned above the evaluation calculates by how many percent the RPW 
+based solutions was better, equal or worse.
+For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
+RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+    for row in rows:
+        c_rpw = row["c_rpw"]
+        c_random = row["c_random"]
+        # 1. diff ausrechnen und an diffs anhängen
+        diff = (c_random - c_rpw) / c_random * 100
+        diffs.append(diff)
+        # 2. passenden Zähler erhöhen
+        if c_rpw < c_random:          # RPW hat die kleinere Taktzeit
+            better += 1
+        elif c_rpw == c_random:        # beide gleich
+            equal += 1
+        else:
+            worse += 1
+
+    mean_diff_percent = mean(diffs)
+\end{lstlisting}
+The lower bound may not be the absolute optimum because 
+it doesnt take the precedences into account. For example
+it could be that there is a line that has no combination that would
+be able to reach the lower bound, hence the actual absolute optimum 
+would not always be equal to the lower bound which is just the lowest 
+value that could be reached. That is also the reason that the lower bound 
+is not included in the experiment.
+
+\newpage
+\section{Herausforderungen}
+Things often failed when understanding a concept, 
+didnt seamlessly translate into implementation.  
+Many components were built on top of a ai scaffolding,
+that claude or gemini produced. As well as some pre-existing 
+implementations made by GeeksforGeeks or Datacamp, that were then 
+modified.
+\\\\
+Within the AI sources, queries repeadetly appeared like
+making a correct statement about a theoretical outcome but 
+not writing how that outcome is practically calculated or achieved.
+Once claude provided a open scaffold or hints, about what the structure 
+of solving a paticular problem looks like, the underlaying calculations
+were solved rather quickly.   
+\\\\
+Some examples are about the parser component, Claude provided a scaffold for
+opening the file and two tasks that were related. The idea of the variable 
+that stores the current section as well as the entire rest of the parser
+was discovered with just the aid of hints. Reading multiple files in order,
+Gemini provided sort\_key to solve the problem that instance 10 was read
+before instance 2, because for the mashine, 10 contains 1 and 1 is lower
+than 2 so its being read first. The loop and function was not generated.
+In order to turn the positional weight into a priority list,
+it had to be sorted. eventually it was decided to use pythons internal 
+sorting method but there was a problem in understanding and explaining 
+how that algorithm actually worked. It was possible to give the 
+method the correct arguments to sort in a descending order starting 
+with the largest position first using the "'negative trick"' (-x[1], x[0])
+stemming from GeeksforGeeks and StackOverflow. But what these arguments actually 
+meant was not immeately understood. Searching with c caused some problem,    
+\begin{lstlisting}[language=Python, caption=Pseudo-code]
+for c in range (obere_schranke, untere_schranke):
+   ergebnis = task_assignment(...)
+   if len(ergebnis) >= m
+      return c
+\end{lstlisting}
+in this pseudocode approach the bounds where switched,
+that way the list appeared to be empty because range is 
+only counting up. what actually meant to be there was
+"'range(LC, UC)"' from lower to upper bound. on top of that
+UC was actaully never met in this attempt, because range counts 
+like this [LC, UC) but range stops right before it reaches UC, 
+which is mathemtically correct but what actually needed to be there
+was "'range(LC, UC+1)"' which is finally equivilant to [LC, UC],
+which is what was neccessary for this appraoch. Furthermore 
+the condition, comparing the length of the list of stations "'ergebnis"' 
+to the number of stations, had a false larger or equal sign, 
+len(ergebnis) >= m, would mean that a list could have 9 staions 
+even though only 7 are available. and the loop would be 
+finished after the first iteration. What actually needed to be there was
+len(ergebnis) <= m, because for a list to be 
+feasable, the list must use less or an equal amount of stations.
+\\\\
+throughout the implementatoin process, a multitude of such misunderstandings
+and hidden followup mistakes happened, but there are some general patterns
+that can be established when looking at the documented process of 
+comming up with solutions and trying to wrap around theoretical concepts 
+and how the translate into implementation.
+\\\\
+1. most implementations did not come from scratch, they usually had to be
+guided. So there was a notable reaccuring problem with translating concepts.
+2. if something came to mind, the idea was usually correct, but as seen
+in some of the examples there were instances were code produced wron outcomes 
+because of some false implemented sign, order or calculation. 
+3. translating mathematical formulars into python.
+\\\\
+In conclusion, there were a moderate amount of difficulties and 
+challaging parts for the implementation, but also strong 
+learning curves that expanded across the implementation process,
+compared to just looking at the theoretical part of matter. 
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{KI-Anteil pro Funktion}
+%   \label{tab:notation_salbp}
+%   \begin{tabular}{@{}lllp{6.5cm}@{}}
+%     \toprule
+%     Funktion  & Zeichen & Herkunft       \\
+%     \midrule
+%     simulated\_annealing (Hauptschleife) & Vorlage & GeeksforGeeks (Link im Code). Die Bausteine hast du ersetzt \\
+%     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
+%     $m$   & Number of stations; index $k=1,\dots,m$  \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
