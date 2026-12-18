@@ -82,7 +82,7 @@ Ergebnis einer Funktion als Argument für die nächste verwendet. Das begann als
 eine Art Sandbox zum Testen der Komponenten, bis die Abfolge der Funktionsaufrufe
 später selbst in eine Funktion umgewandelt wurde, die in einer Schleife verwendet
 werden kann. Der SA-Solver nutzt für die Hauptschleife die Implementierung von
-geeksforgeeks.org, wie im Quellcode angegeben, verwendet aber andere Parameter,
+GeeksforGeeks~\cite{gfg_sa}, wie im Quellcode angegeben, verwendet aber andere Parameter,
 und auch ein Teil des Inhalts unterscheidet sich.
 Schließlich folgte die letzte Schicht, der Pipeline Controller. Es ist jedoch
 anzumerken, dass dieser Teil, neben einigen anderen Dingen, die nicht rechtzeitig
@@ -259,12 +259,13 @@ def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[in
 % EN: and indirect successors. (reference in theory).
 % EN: So iterative dfs is usefull here because it uses a stack to collect tasks 
 % EN: that are in reach from the start, which includes direct and indirect successors. 
-Nach Helgeson und Birnie (1961) ist das Positionsgewicht einer Aufgabe die Summe
+Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer Aufgabe die Summe
 aus ihrer eigenen Bearbeitungszeit und den Bearbeitungszeiten aller ihrer
 direkten und indirekten Nachfolger (siehe Abschnitt~\ref{sec:rpw}).
 Daher ist die iterative Tiefensuche (engl. Depth-First Search, DFS) hier
 nützlich, da sie einen Stack verwendet, um die Aufgaben zu sammeln, die vom Start
 aus erreichbar sind, was direkte und indirekte Nachfolger einschließt.
+Die Implementierung orientiert sich an \cite{datacamp_dfs}.
 
 \begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
@@ -368,7 +369,7 @@ Die untere Schranke ist
 $LC = \max\left(\max_j t_j,\ \left\lceil \frac{\sum_j t_j}{m} \right\rceil\right)$,
 denn keine Station kann eine kleinere Belegung haben als die längste Aufgabe, und
 die gesamte Bearbeitungszeit muss auf $m$ Stationen verteilt werden. Als obere
-Schranke des Suchintervalls wird $UC = 2 \cdot LC$ verwendet.
+Schranke des Suchintervalls wird $UC = 2 \cdot LC$ verwendet \cite{ritt2018}.
 Anschließend wird über die Werte von $c$ innerhalb dieses Intervalls iteriert und
 für jeden Wert von $c$ die Liste der Zuordnungen berechnet. Abgebrochen wird,
 sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
@@ -521,8 +522,8 @@ Ergebnis verbessert hat oder gleich geblieben ist, wird die Änderung übernomme
 Manchmal wird die Änderung auch übernommen, wenn sie schlechter ist.
 Eine so veränderte Lösung wird als Nachbar bezeichnet. Wie oft schlechtere
 Nachbarn angenommen werden, steuert die Temperatur $T$: Eine Verschlechterung um
-$\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen (siehe
-Abschnitt~\ref{sec:sa}).
+$\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen \cite{kirkpatrick1983}
+(siehe Abschnitt~\ref{sec:sa}).
 \\\\
 % EN: The objective function calculates the station load of every station,
 % EN: with the largest load being c.
@@ -853,7 +854,7 @@ Um das Positionsgewicht in eine Prioritätsliste umzuwandeln, musste es sortiert
 werden. Schließlich fiel die Entscheidung auf die interne Sortiermethode von
 Python, es gab jedoch ein Problem damit, zu verstehen und zu erklären, wie dieser
 Algorithmus tatsächlich funktioniert. Es gelang, der Methode mit dem
-"`Negativ-Trick"' \texttt{(-x[1], x[0])} aus GeeksforGeeks und StackOverflow die
+"`Negativ-Trick"' \texttt{(-x[1], x[0])} aus GeeksforGeeks~\cite{gfg_sort} und StackOverflow die
 richtigen Argumente zu übergeben, um absteigend zu sortieren, beginnend mit dem
 größten Positionsgewicht. Was diese Argumente tatsächlich bedeuten, wurde jedoch
 nicht sofort verstanden. Auch die Suche über $c$ bereitete einige Probleme:
