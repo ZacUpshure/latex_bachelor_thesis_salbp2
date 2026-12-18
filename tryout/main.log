@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.10)  18 DEC 2026 18:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.10)  18 DEC 2026 18:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/aaronengelmann/Downloads/bhtThesis/latex_bachelor_thesis_salbp2/tryout/main.tex
-(/Users/aaronengelmann/Downloads/bhtThesis/latex_bachelor_thesis_salbp2/tryout/main.tex
+**/Users/aaronengelmann/Desktop/test_ansicht_korrektur/latex_bachelor_thesis_salbp2/tryout/main.tex
+(/Users/aaronengelmann/Desktop/test_ansicht_korrektur/latex_bachelor_thesis_salbp2/tryout/main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/local/texlive/2026/texmf-dist/tex/latex/base/book.cls
@@ -745,30 +745,23 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux
 Package babel Info: 'ngermanb' activates 'german' shorthands.
 (babel)             Reported on input line 5.
-
-
-LaTeX Warning: Label `tab:klassifizierung_salbp' multiply defined.
-
-
-LaTeX Warning: Label `tab:klassifizierung_salbp' multiply defined.
-
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 91.
-LaTeX Font Info:    ... okay on input line 91.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
  (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count395
@@ -791,7 +784,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package translations Info: no dictionary file `translations-basic-dictionary-.trsl' found. on input line 91.
+Package translations Info: no dictionary file `translations-basic-dictionary-.trsl' found. on input line 94.
 \c@mv@tabular=\count401
 \c@mv@boldtabular=\count402
 \c@lstlisting=\count403
@@ -879,6 +872,18 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 \tf@lof=\write7
 \openout7 = `main.lof'.
 
+ [3
+
+] (./main.lot)
+\tf@lot=\write8
+\openout8 = `main.lot'.
+
+ [4
+
+] (./main.lol)
+\tf@lol=\write9
+\openout9 = `main.lol'.
+
 ) (./kapitel1/ch1.tex [1
 
 ]
@@ -887,6 +892,9 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 20.74pt on input line 8.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 20.74pt on input line 8.
+
+LaTeX Warning: Citation `scholl2006' on page 2 undefined on input line 41.
+
 
 Underfull \hbox (badness 10000) in paragraph at lines 30--88
 
@@ -910,118 +918,273 @@ Underfull \hbox (badness 2529) in paragraph at lines 31--32
 []|\T1/LinuxLibertineT-TLF/m/n/10.95 Minimale, ma-xi-ma-le, ge-sam-te Be-ar-bei-
  []
 
+
+LaTeX Warning: Citation `scholl2006' on page 3 undefined on input line 66.
+
 [3
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 72--81
 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--81
-
- []
+LaTeX Warning: Citation `scholl2006' on page 4 undefined on input line 76.
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 90.
+(Font)              scaled to size 9.0pt on input line 91.
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--148
+
+ []
+
 Package babel Info: 'ngermanb' activates 'german' shorthands.
-(babel)             Reported on input line 145.
+(babel)             Reported on input line 148.
 [4{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/libertine/lbtn_7grukw.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 147--190
+
+LaTeX Warning: Citation `helgeson1961' on page 5 undefined on input line 151.
+
+
+LaTeX Warning: Citation `scholl2006' on page 5 undefined on input line 175.
+
+
+LaTeX Warning: Citation `scholl2006' on page 5 undefined on input line 190.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 151--194
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--190
+Underfull \hbox (badness 10000) in paragraph at lines 151--194
 
  []
 
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 191.
+(Font)              scaled to size 8.0pt on input line 195.
 
-Underfull \hbox (badness 10000) in paragraph at lines 192--220
+LaTeX Warning: Citation `scholl2006' on page 5 undefined on input line 221.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 196--224
 
  []
 
 [5]
-Underfull \hbox (badness 10000) in paragraph at lines 282--324
+
+LaTeX Warning: Citation `scholl2006' on page 6 undefined on input line 225.
+
+
+LaTeX Warning: Citation `scholl2006' on page 6 undefined on input line 297.
+
+
+LaTeX Warning: Citation `kirkpatrick1983' on page 6 undefined on input line 303.
+
+
+LaTeX Warning: Citation `kirkpatrick1983' on page 6 undefined on input line 321.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 287--327
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 282--324
+Underfull \hbox (badness 10000) in paragraph at lines 287--327
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 282--324
+Underfull \hbox (badness 10000) in paragraph at lines 287--327
 
  []
 
 [6]
-Underfull \hbox (badness 10000) in paragraph at lines 325--347
+
+LaTeX Warning: Citation `kirkpatrick1983' on page 7 undefined on input line 328.
+
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 7.0pt on input line 356.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 5.0pt on input line 356.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 10.0pt on input line 360.
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 9.0pt on input line 377.
+
+Underfull \hbox (badness 10000) in paragraph at lines 328--400
 
  []
 
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 352.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.0pt on input line 352.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 10.0pt on input line 356.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 373.
+
+LaTeX Warning: Citation `scholl2006' on page 7 undefined on input line 412.
+
+
+LaTeX Warning: Citation `scholl2006' on page 7 undefined on input line 413.
+
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 429--437
+
+LaTeX Warning: Citation `ritt2018' on page 8 undefined on input line 430.
+
+
+LaTeX Warning: Citation `scholl2006' on page 8 undefined on input line 438.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 436--444
 
  []
+
+
+LaTeX Warning: Citation `ritt2018' on page 8 undefined on input line 450.
 
 [8]) (./kapitel3/ch3.tex
 Kapitel 3.
-LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF on input line 53.
+LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF on input line 54.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd
 File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/LinuxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 53.
+(Font)              scaled to size 10.95pt on input line 54.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 53.
+(Font)              scaled to size 10.0pt on input line 54.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 60.
+(Font)              scaled to size 8.0pt on input line 61.
  [9
 
-{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}]
-LaTeX Font Info:    Trying to load font information for T1+fvm on input line 158.
+]
+LaTeX Font Info:    Trying to load font information for T1+fvm on input line 161.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/bera/t1fvm.fd
 File: t1fvm.fd 2004/09/07 scalable font definitions for T1/fvm.
 )
 LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
-(Font)              scaled to size 9.08852pt on input line 158.
+(Font)              scaled to size 9.08852pt on input line 161.
 LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
-(Font)              scaled to size 7.47002pt on input line 158.
+(Font)              scaled to size 7.47002pt on input line 161.
 LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
-(Font)              scaled to size 4.98001pt on input line 160.
-) (./kapitel4/ch4.tex [10]
+(Font)              scaled to size 4.98001pt on input line 163.
+) (./kapitel4/ch4.tex [10{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}]
 Kapitel 4.
+
+Underfull \hbox (badness 10000) in paragraph at lines 6--18
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6--18
+
+ []
+
+
+LaTeX Warning: Citation `gfg_sa' on page 11 undefined on input line 85.
+
 [11
 
 ]
 LaTeX Font Info:    Font shape `T1/fvm/b/n' will be
-(Font)              scaled to size 7.47002pt on input line 107.
+(Font)              scaled to size 7.47002pt on input line 121.
  [12]
 LaTeX Font Info:    Font shape `T1/fvm/m/it' in size <9> not available
-(Font)              Font shape `T1/fvm/m/sl' tried instead on input line 230.
+(Font)              Font shape `T1/fvm/m/sl' tried instead on input line 244.
 LaTeX Font Info:    Font shape `T1/fvm/m/sl' will be
-(Font)              scaled to size 7.47002pt on input line 230.
- [13] [14] [15] [16]) (./anhang.tex [17]
+(Font)              scaled to size 7.47002pt on input line 244.
+ [13] [14]
+
+LaTeX Warning: Citation `helgeson1961' on page 15 undefined on input line 262.
+
+
+LaTeX Warning: Citation `datacamp_dfs' on page 15 undefined on input line 268.
+
+[15]
+
+LaTeX Warning: Citation `ritt2018' on page 16 undefined on input line 372.
+
+[16]
+Underfull \hbox (badness 10000) in paragraph at lines 397--415
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 468--514
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 468--514
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 468--514
+
+ []
+
+[17] [18]
+
+LaTeX Warning: Citation `kirkpatrick1983' on page 19 undefined on input line 525.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 520--532
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 546--564
+
+ []
+
+[19] [20]
+Underfull \hbox (badness 10000) in paragraph at lines 629--682
+
+ []
+
+[21]
+Overfull \hbox (44.85646pt too wide) in paragraph at lines 693--716
+\T1/LinuxLibertineT-TLF/m/n/10.95 Bench-mark und führt das Ex-pe-ri-ment in ei-ner Schlei-fe durch; auf-ge-ru-fen wird sie von der Kom-po-nen-te \T1/fvm/m/n/10.95 pipeline_controller\T1/LinuxLibertineT-TLF/m/n/10.95 .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 693--716
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 744--753
+
+ []
+
+[22] [23]
+
+LaTeX Warning: Citation `gfg_sort' on page 24 undefined on input line 857.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 811--861
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 811--861
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 883--915
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 883--915
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 883--915
+
+ []
+
+[24]) (./anhang.tex [25]
 Anhang A.
-) [18
+) [26
 
 ] (./main.bbl
 
 LaTeX Warning: Empty `thebibliography' environment on input line 3.
 
-) [19
+) [27
 
 
 ] (./main.aux)
@@ -1031,22 +1194,22 @@ L3 programming layer <2026-01-19>
  ***********
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 26623 strings out of 467525
- 554404 string characters out of 5418982
- 1548135 words of memory out of 5000000
- 55020 multiletter control sequences out of 15000+600000
- 768082 words of font info for 139 fonts, out of 8000000 for 9000
+ 26705 strings out of 467525
+ 555517 string characters out of 5418982
+ 1550153 words of memory out of 5000000
+ 55093 multiletter control sequences out of 15000+600000
+ 769648 words of font info for 146 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 88i,14n,98p,484b,1408s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmro8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on main.pdf (24 pages, 532855 bytes).
+ 88i,14n,98p,495b,1408s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmro8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
+Output written on main.pdf (34 pages, 568059 bytes).
 PDF statistics:
- 215 PDF objects out of 1000 (max. 8388607)
- 137 compressed objects within 2 object streams
+ 252 PDF objects out of 1000 (max. 8388607)
+ 162 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  28 words of extra memory for PDF output out of 10000 (max. 10000000)
 
