@@ -292,8 +292,8 @@ because they are not in done and all their predecessors are in done.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     solution: dict[int, int] = {}
     for j in order:
-        lo = max((solution[p] for p in pred[j]), default=0)      # aus den Vorgängern
-        hi = m - 1                                               # aus den Nachfolgern
+        lo = max((solution[p] for p in pred[j]), default=0)      # 
+        hi = m - 1                                               # 
         solution[j] = rng.randint(lo, hi)
 
     return solution
