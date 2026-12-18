@@ -115,3 +115,7 @@
 
 \newcommand{\OPV}{Operations\-ver\-stär\-ker}
 
+% KI-Quellen: \ki{K01} oder \ki[Antwort-Code]{K01}
+% Verweist auf das Verzeichnis der KI-Nutzung im Anhang (Repository bachelor_thesis_salbp2_ai_sources)
+\newcommand{\ki}[2][]{[KI:~\hyperlink{ki:#2}{#2}\if\relax\detokenize{#1}\relax\else, #1\fi]}
+\newcommand{\kitarget}[1]{\hypertarget{ki:#1}{#1}}

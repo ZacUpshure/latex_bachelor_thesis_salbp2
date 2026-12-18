@@ -9,7 +9,8 @@
 \chapter{Angehängtes: Die Dateien des Pakets}
 
 Dieser Anhang enthält die verwendeten Bibliotheken der Software
-(Abschnitt~\ref{sec:anhang_bibliotheken}).
+(Abschnitt~\ref{sec:anhang_bibliotheken}) und das Verzeichnis der KI-Nutzung
+(Abschnitt~\ref{sec:anhang_ki}).
 
 \section{Verwendete Bibliotheken}
 \label{sec:anhang_bibliotheken}
@@ -53,4 +54,48 @@ Tabelle~\ref{tab:stdlib} listet die verwendeten Module der Python-Standardbiblio
     \texttt{typing}, \texttt{dataclasses} & Typangaben und Konfigurationsklasse \\
     \bottomrule
   \end{tabular}
+\end{table}
+
+\clearpage
+\section{Verzeichnis der KI-Nutzung}
+\label{sec:anhang_ki}
+Tabelle~\ref{tab:ki_verzeichnis} listet alle KI-Quellen der Arbeit. Im Text wird
+auf sie mit \ki{K01} bzw. mit Antwort-Code, z.\,B. \ki[TMB5-ZXS4-NOQK-Y7DL]{K01},
+verwiesen. Die vollständigen Gespräche liegen im Repository
+\texttt{bachelor\_thesis\_\allowbreak salbp2\_ai\_\allowbreak sources} (Ordner
+\texttt{chats/}, der Dateiname beginnt mit der ID). Im Quelltext verweisen
+Kommentare der Form \texttt{\# KI: K15} auf dieselben IDs.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Verzeichnis der KI-Nutzung}
+  \label{tab:ki_verzeichnis}
+  \begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    ID & Datum & Werkzeug, Modell & Thema & Verwendet in \\
+    \midrule
+    \kitarget{K01} & bitte ergänzen & claude.ai, Claude Sonnet 5.5 & Prioritätsregelbasierte Verfahren, RPW, Konstruktionsschemata & Kap. 2.2 (RPW) \\
+    \kitarget{K02} & bitte ergänzen & claude.ai, Claude Sonnet 5.5 & Prüfung: RPW, SALBP-F und Suche über c & Kap. 2.2 (RPW und SALBP-2) \\
+    \kitarget{K03} & bitte ergänzen & claude.ai, bitte ergänzen & TikZ-Beispiel für SALBP-2 & Kap. 2.1, Abbildung 2.1 \\
+    \kitarget{K04} & bitte ergänzen & claude.ai, bitte ergänzen & Prüfung von Einleitung und Theorietexten & Kap. 1 (Einleitung) \\
+    \kitarget{K05} & bitte ergänzen & claude.ai, bitte ergänzen & Entwurf der Systemarchitektur & Kap. 3.2, Abbildung 3.1 \\
+    \kitarget{K06} & 29.11.2026 & claude.ai, Claude Sonnet 5.5 & Stationsorientierte Zuordnung im RPW (task\_assignment\_c) & Code: rpw\_solver.py (task\_assignment\_c), Kap. 4.3.1 \\
+    \kitarget{K07} & bitte ergänzen & claude.ai, Claude Opus 5.5 & Schrittweises Programmieren von RPW und SA (KI als Tutor) & Code: rpw\_solver.py, sa\_solver.py; Kap. 4 \\
+    \kitarget{K08} & 17.11.2026 & Claude Code, Claude Sonnet 5.5 & Bachelor thesis review & Ausarbeitung allgemein \\
+    \kitarget{K09} & 19.11.2026 & Claude Code, Claude Sonnet 5.5 & TikZ-Grafik SALBP-2 in Kapitel 2 & Kap. 2.1, Abbildung 2.1 \\
+    \kitarget{K10} & 21.11.2026 & Claude Code, Claude Sonnet 5.5 & Leere Zwischenseiten (LaTeX-Layout) & LaTeX-Layout \\
+    \kitarget{K11} & 22.11.2026 & Claude Code, Claude Sonnet 5.5 & Software aus main.pdf schrittweise bauen (Teil 1) & Code: rpw\_solver.py, sa\_solver.py (KI als Tutor) \\
+    \kitarget{K12} & 22.11.2026 & Claude Code, Claude Sonnet 5.5 & Software aus main.pdf schrittweise bauen (Teil 2) & Code (KI als Tutor) \\
+    \kitarget{K13} & 22.11.2026 & Claude Code, Claude Sonnet 5.5 & Styling der Code-Beispiele (LaTeX listings) & LaTeX: personalMacros.tex (Code-Stil) \\
+    \kitarget{K14} & 28.11.2026 & Claude Code, Claude Sonnet 5.5 & Übersicht bestehender Codebase (u. a. MIP-Solver, OR-Tools) & Code: mip\_solver.py \\
+    \kitarget{K15} & 07.12.2026 & Claude Code, Claude Sonnet 5.5 & Check and validate im Experiment Runner & Code: utils.py (dict\_to\_list, is\_valid), experiment\_runner.py \\
+    \kitarget{K16} & 07.12.2026 & Claude Code, Claude Sonnet 5.5 & mip\_solver.py Fehler beheben (u. a. Gerüst random\_solver) & Code: mip\_solver.py, random\_solver.py, demo.py \\
+    \kitarget{K17} & 13.12.2026 & Claude Code, Claude Sonnet 5.5 & Pylance-Typen in evaluation\_job.py & Code: evaluation\_job.py (Result, InstanceRow) \\
+    \kitarget{K18} & 12.--14.12.2026 & Claude Code, Claude Opus 5.5 & Sitzung 12.--14.12.2026: Export, Protokollierung, Tests, Pipeline-Controller, Konfiguration & Code: export\_job.py, logger\_setup.py, pipeline\_controller.py, config\_loader.py, tests/ \\
+    \kitarget{K19} & 18.12.2026 & Claude (claude.ai, Projekt), Claude Opus 5.5 & Faktenprüfung, Übersetzung EN$\to$DE (Kap. 1--4), LaTeX-Verweise und Quellen & Kap. 1--4, Anhang, bhtThesis.bib \\
+    \kitarget{K20} & bitte ergänzen & Gemini, bitte ergänzen & sort\_key für die Sortierung der Instanzdateien & Code: parser.py (sort\_key) \\
+    \kitarget{K21} & bitte ergänzen & DeepL, DeepL (kostenlose Version) & Übersetzungen von Textstellen (Paper und Einleitung) & Kap. 1; material/translations.md \\
+    \bottomrule
+  \end{tabularx}
 \end{table}
