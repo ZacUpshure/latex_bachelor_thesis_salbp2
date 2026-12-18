@@ -2,58 +2,107 @@
 
 \section{Übersicht der technischen Realisierung}
 
-The Software is written in Python 3.13. and needs at least version 3.13
-to properly run the software. The implementation was 
-intended to be a python package that runs and is being called 
-in the terminal and does not come with a graphical user interface. 
-The "`experiment.toml"' configures the parameters by which the 
-experiment is run. This includes the data path, number of stations, 
-random seed and export location. In the final version the 
-code for the MIP solver is comented out, the reason being that this implementation
-is entirely ai generated and is not used in the experiments. Therefor the 
-commented code is part of the appendix and the MIP is part of the outlook. The first step of everything 
-was to have a datastructure that can be used to create objects that hold
-the actual content of the instances. And in order to create instances from
-the benchmark, a parser is neccessary as well. Since the benchmark uses its
-own data format "`.alb"', there wasnt a pre existing parser that to do it,
-this was part of the personal contribution together with the instance class.
-After this, the individual solvers and the experiment runner component followed.
-The idea was to go through the procedure step by step, when the data 
-is available for processing, the two methods that the research question 
-is inspecting here, are the RPW algortithm and another Algorithm to build
-a random but feasible solution, which are the initial solutions for the
-main Solver. Because in this scenario, the Simulated Annealing method is 
-utilizing an initial solution to perform its optimization on. After testing 
-the two solvers individually the experiment runner came to be, since it is
-running each component or solver after another and use the result of a 
-function as argument for the next. That started as a sort if sandbox of
-testing the components to later turning the sequence of function calls into 
-function itself that can be used in a loop. The SA solver uses the 
-implementation of geeksforgeeks.org as referenced in the sourcecode
-for the main loop, but uses different parameters and some of the content differs as well. 
-Finally there was the last layer which was the pipeline controller,
-although it is noted that this part is entirely ai generated and is
-not part of the personal contribution among a few other things that 
-were not finished in time. The component is inspired by the way 
-a data pipeline is build, because a pipeline is often just a sequence of 
-tasks that are executed, which is exactly what this is.
-Generally the development process happened 
-from bottom to top, starting with the individual components and than 
-building up to the ochestration layer. 
+% EN: The Software is written in Python 3.13. and needs at least version 3.13
+% EN: to properly run the software. The implementation was 
+% EN: intended to be a python package that runs and is being called 
+% EN: in the terminal and does not come with a graphical user interface. 
+% EN: The "`experiment.toml"' configures the parameters by which the 
+% EN: experiment is run. This includes the data path, number of stations, 
+% EN: random seed and export location. In the final version the 
+% EN: code for the MIP solver is comented out, the reason being that this implementation
+% EN: is entirely ai generated and is not used in the experiments. Therefor the 
+% EN: commented code is part of the appendix and the MIP is part of the outlook. The first step of everything 
+% EN: was to have a datastructure that can be used to create objects that hold
+% EN: the actual content of the instances. And in order to create instances from
+% EN: the benchmark, a parser is neccessary as well. Since the benchmark uses its
+% EN: own data format "`.alb"', there wasnt a pre existing parser that to do it,
+% EN: this was part of the personal contribution together with the instance class.
+% EN: After this, the individual solvers and the experiment runner component followed.
+% EN: The idea was to go through the procedure step by step, when the data 
+% EN: is available for processing, the two methods that the research question 
+% EN: is inspecting here, are the RPW algortithm and another Algorithm to build
+% EN: a random but feasible solution, which are the initial solutions for the
+% EN: main Solver. Because in this scenario, the Simulated Annealing method is 
+% EN: utilizing an initial solution to perform its optimization on. After testing 
+% EN: the two solvers individually the experiment runner came to be, since it is
+% EN: running each component or solver after another and use the result of a 
+% EN: function as argument for the next. That started as a sort if sandbox of
+% EN: testing the components to later turning the sequence of function calls into 
+% EN: function itself that can be used in a loop. The SA solver uses the 
+% EN: implementation of geeksforgeeks.org as referenced in the sourcecode
+% EN: for the main loop, but uses different parameters and some of the content differs as well. 
+% EN: Finally there was the last layer which was the pipeline controller,
+% EN: although it is noted that this part is entirely ai generated and is
+% EN: not part of the personal contribution among a few other things that 
+% EN: were not finished in time. The component is inspired by the way 
+% EN: a data pipeline is build, because a pipeline is often just a sequence of 
+% EN: tasks that are executed, which is exactly what this is.
+% EN: Generally the development process happened 
+% EN: from bottom to top, starting with the individual components and than 
+% EN: building up to the ochestration layer. 
+Die Software ist in Python 3.13 geschrieben und benötigt mindestens Version 3.13,
+um ordnungsgemäß zu laufen. Die Implementierung war als Python-Paket gedacht,
+das im Terminal ausgeführt und aufgerufen wird und keine grafische
+Benutzeroberfläche mitbringt. Die Datei \texttt{experiment.toml} konfiguriert die
+Parameter, mit denen das Experiment ausgeführt wird. Dazu gehören der Datenpfad,
+die Anzahl der Stationen, der Zufalls-Seed und der Speicherort für den Export.
+In der finalen Version ist der Code für den MIP-Solver (Mixed Integer Programming)
+auskommentiert, da diese Implementierung vollständig KI-generiert ist und in den
+Experimenten nicht verwendet wird. Daher ist der auskommentierte Code Teil des
+Anhangs und das MIP Teil des Ausblicks. Der erste Schritt von allem war eine
+Datenstruktur, mit der sich Objekte erzeugen lassen, die den eigentlichen Inhalt
+der Instanzen enthalten. Und um Instanzen aus dem Benchmark zu erzeugen, ist
+außerdem ein Parser notwendig. Da der Benchmark ein eigenes Datenformat
+(\texttt{.alb}) verwendet, gab es keinen bereits existierenden Parser dafür; dieser
+war zusammen mit der Instanzklasse Teil der Eigenleistung.
+Danach folgten die einzelnen Solver und die Komponente Experiment Runner.
+Die Idee war, das Vorgehen Schritt für Schritt zu durchlaufen: Sobald die Daten
+zur Verarbeitung bereitstehen, sind die beiden Verfahren, die die Forschungsfrage
+hier untersucht, der RPW-Algorithmus (Ranked Positional Weight) und ein weiterer
+Algorithmus zur Erzeugung einer zufälligen, aber zulässigen Lösung. Beide liefern
+die Startlösungen für den Hauptsolver, denn in diesem Szenario benötigt das
+Simulated Annealing (SA) eine Startlösung, auf der es seine Optimierung durchführt.
+Nachdem die beiden Solver einzeln getestet worden waren, entstand der Experiment
+Runner, da er jede Komponente bzw. jeden Solver nacheinander ausführt und das
+Ergebnis einer Funktion als Argument für die nächste verwendet. Das begann als
+eine Art Sandbox zum Testen der Komponenten, bis die Abfolge der Funktionsaufrufe
+später selbst in eine Funktion umgewandelt wurde, die in einer Schleife verwendet
+werden kann. Der SA-Solver nutzt für die Hauptschleife die Implementierung von
+geeksforgeeks.org, wie im Quellcode angegeben, verwendet aber andere Parameter,
+und auch ein Teil des Inhalts unterscheidet sich.
+Schließlich folgte die letzte Schicht, der Pipeline Controller. Es ist jedoch
+anzumerken, dass dieser Teil, neben einigen anderen Dingen, die nicht rechtzeitig
+fertig wurden, vollständig KI-generiert ist und nicht zur Eigenleistung gehört.
+Die Komponente ist an den Aufbau einer Datenpipeline angelehnt, denn eine
+Pipeline ist oft nur eine Abfolge von Aufgaben, die ausgeführt werden, und genau
+das ist hier der Fall.
+Grundsätzlich verlief der Entwicklungsprozess von unten nach oben: beginnend mit
+den einzelnen Komponenten und anschließend aufbauend bis zur Orchestrierungsschicht.
 \newpage
 \section{Parser \& Instanz Klasse}  
-most of the decisions where pretty straight foward when it comes to choosing 
-the types, but the task time and the precedence relations had an important
-difference although the entry looks quite similar within the benchmarks,
-the task time has one position for time and one for the task number
-each task has exactly one task time attached to it. for this, 
-a dictionary with two integer positions is sufficient. But this cannot be
-used for the precedence relations because the in the precedences list,
-one task does not only have one relation with another task, but one
-task can have many relations to other tasks. for that reason, 
-there is another type that suits this structure better. In this case 
-a list of tuples gave a flexable ground to later perform algorithms and 
-operations.
+% EN: most of the decisions where pretty straight foward when it comes to choosing 
+% EN: the types, but the task time and the precedence relations had an important
+% EN: difference although the entry looks quite similar within the benchmarks,
+% EN: the task time has one position for time and one for the task number
+% EN: each task has exactly one task time attached to it. for this, 
+% EN: a dictionary with two integer positions is sufficient. But this cannot be
+% EN: used for the precedence relations because the in the precedences list,
+% EN: one task does not only have one relation with another task, but one
+% EN: task can have many relations to other tasks. for that reason, 
+% EN: there is another type that suits this structure better. In this case 
+% EN: a list of tuples gave a flexable ground to later perform algorithms and 
+% EN: operations.
+Die meisten Entscheidungen bei der Wahl der Datentypen waren recht eindeutig,
+aber die Bearbeitungszeiten und die Vorrangbeziehungen wiesen einen wichtigen
+Unterschied auf, obwohl die Einträge in den Benchmarks recht ähnlich aussehen.
+Die Bearbeitungszeit hat eine Position für die Zeit und eine für die Tasknummer;
+jede Task hat genau eine Bearbeitungszeit. Hierfür reicht ein Dictionary mit zwei
+Integer-Positionen aus. Für die Vorrangbeziehungen kann dies jedoch nicht
+verwendet werden, da in der Liste der Vorrangbeziehungen eine Task nicht nur eine
+Beziehung zu einer anderen Task hat, sondern eine Task viele Beziehungen zu
+anderen Tasks haben kann. Aus diesem Grund gibt es einen anderen Typ, der besser
+zu dieser Struktur passt. In diesem Fall bot eine Liste von Tupeln eine flexible
+Grundlage, um später Algorithmen und Operationen durchzuführen.
 \begin{lstlisting}[language=Python, caption=Instanz Klasse]
 class Instance:
     def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
@@ -92,16 +141,27 @@ class Instance:
 <end>
 \end{lstlisting}
 \newpage
-When reading the file into the parser, the file can be treadet as a 
-text file essentially. The headlines are marked with 
-the characters "`<"' and "`>"'. The parser iterates over the file line by
-line, but the data is in a different format each section. So the parser needs
-to keep track of the sections to know what information it is storing and how. 
-So the section variable is assigned to the value of the current line if the
-line stars and ends with the less than / greater than signs. And than there 
-is a case distinction, in which section we are which controlls how and where 
-the data is stored. The .strip() method removes the $\setminus n$ hence there 
-is only the contents of clean line left.
+% EN: When reading the file into the parser, the file can be treadet as a 
+% EN: text file essentially. The headlines are marked with 
+% EN: the characters "`<"' and "`>"'. The parser iterates over the file line by
+% EN: line, but the data is in a different format each section. So the parser needs
+% EN: to keep track of the sections to know what information it is storing and how. 
+% EN: So the section variable is assigned to the value of the current line if the
+% EN: line stars and ends with the less than / greater than signs. And than there 
+% EN: is a case distinction, in which section we are which controlls how and where 
+% EN: the data is stored. The .strip() method removes the $\setminus n$ hence there 
+% EN: is only the contents of clean line left.
+Beim Einlesen in den Parser kann die Datei im Wesentlichen als Textdatei
+behandelt werden. Die Überschriften sind mit den Zeichen \texttt{<} und
+\texttt{>} gekennzeichnet. Der Parser iteriert Zeile für Zeile über die Datei,
+die Daten haben jedoch in jedem Abschnitt ein anderes Format. Daher muss der
+Parser die Abschnitte verfolgen, um zu wissen, welche Informationen er speichert
+und wie. Deshalb wird der Variablen \texttt{section} der Wert der aktuellen Zeile
+zugewiesen, wenn die Zeile mit dem Kleiner- bzw. Größer-als-Zeichen beginnt und
+endet. Danach folgt eine Fallunterscheidung, in welchem Abschnitt man sich
+befindet, die steuert, wie und wo die Daten gespeichert werden. Die Methode
+\texttt{.strip()} entfernt das \texttt{\textbackslash n}, sodass nur der Inhalt
+der bereinigten Zeile übrig bleibt.
 \begin{lstlisting}[language=Python, caption=Parse Funktion]
     instance_name = Path(filepath).stem
 
@@ -124,10 +184,14 @@ is only the contents of clean line left.
                 pred, succ = clean_line.split(",")
                 precedence.append((int(pred), int(succ)))
 \end{lstlisting}
-To parse every file in the folder, the second function iteratively calls
-the parse function on every file within the directory. And also appends the
-instance that is returned each iteration to the list of instances,
-that is later being returned after the loop ends.
+% EN: To parse every file in the folder, the second function iteratively calls
+% EN: the parse function on every file within the directory. And also appends the
+% EN: instance that is returned each iteration to the list of instances,
+% EN: that is later being returned after the loop ends.
+Um jede Datei im Ordner einzulesen, ruft die zweite Funktion die Parse-Funktion
+iterativ für jede Datei im Verzeichnis auf. Außerdem hängt sie die in jeder
+Iteration zurückgegebene Instanz an die Liste der Instanzen an, die nach dem Ende
+der Schleife zurückgegeben wird.
 
 \begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
     instances: list[Instance] = []
@@ -138,17 +202,29 @@ that is later being returned after the loop ends.
     return instances
 \end{lstlisting}
 
-Because SA needs both predecessors and successors and the RPW 
-implementation also uses the successors to build the list of 
-positional weights and the predecessors to finally solve salbp-2.
-Within the parser there are 
-also a few utility functions, among those, there are two functions that convert the tuple 
-list into a dictionary adjacency list for both successor and predecessor. 
-Both functions create a new dictionary (defaultdict) and then loop through the tuple list. when 
-the key `i` appears for the first time in the list, `defaultdict` 
-automatically sets `succ[i] = []` and then appends `j` at that position.
-In the function for the predecessor, `i` and `j` are swapped; when we 
-write `pred[j].append(i)`, we get exactly the predecessor.
+% EN: Because SA needs both predecessors and successors and the RPW 
+% EN: implementation also uses the successors to build the list of 
+% EN: positional weights and the predecessors to finally solve salbp-2.
+% EN: Within the parser there are 
+% EN: also a few utility functions, among those, there are two functions that convert the tuple 
+% EN: list into a dictionary adjacency list for both successor and predecessor. 
+% EN: Both functions create a new dictionary (defaultdict) and then loop through the tuple list. when 
+% EN: the key `i` appears for the first time in the list, `defaultdict` 
+% EN: automatically sets `succ[i] = []` and then appends `j` at that position.
+% EN: In the function for the predecessor, `i` and `j` are swapped; when we 
+% EN: write `pred[j].append(i)`, we get exactly the predecessor.
+SA benötigt sowohl Vorgänger als auch Nachfolger, und die RPW-Implementierung
+verwendet ebenfalls die Nachfolger, um die Liste der Positionsgewichte
+aufzubauen, und die Vorgänger, um schließlich SALBP-2 zu lösen.
+Neben dem Parser gibt es außerdem einige Hilfsfunktionen, darunter zwei
+Funktionen, die die Tupelliste in eine Adjazenzliste als Dictionary umwandeln,
+jeweils für Nachfolger und Vorgänger. Beide Funktionen erzeugen ein neues
+Dictionary (\texttt{defaultdict}) und durchlaufen dann die Tupelliste. Wenn der
+Schlüssel \texttt{i} zum ersten Mal in der Liste auftaucht, setzt
+\texttt{defaultdict} automatisch \texttt{succ[i] = []} und hängt dann \texttt{j}
+an dieser Stelle an. In der Funktion für die Vorgänger sind \texttt{i} und
+\texttt{j} vertauscht; wenn man \texttt{pred[j].append(i)} schreibt, erhält man
+genau die Vorgänger.
 
 \begin{lstlisting}[language=Python, caption=convert successors Funktion]
 # convert tuple list into dictionary adjacancy list for successors
@@ -163,11 +239,17 @@ def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[in
 \newpage
 \section{Startlösungen} 
 \subsection{RPW Solver mit suche über c}
-According to (Helgeson \& Birnie 1961) the positional weight of one task is
-the sum of its own task time and the sum of all task times of its direct 
-and indirect successors. (reference in theory).
-So iterative dfs is usefull here because it uses a stack to collect tasks 
-that are in reach from the start, which includes direct and indirect successors. 
+% EN: According to (Helgeson \& Birnie 1961) the positional weight of one task is
+% EN: the sum of its own task time and the sum of all task times of its direct 
+% EN: and indirect successors. (reference in theory).
+% EN: So iterative dfs is usefull here because it uses a stack to collect tasks 
+% EN: that are in reach from the start, which includes direct and indirect successors. 
+Nach Helgeson und Birnie (1961) ist das Positionsgewicht einer Task die Summe
+aus ihrer eigenen Bearbeitungszeit und den Bearbeitungszeiten aller ihrer
+direkten und indirekten Nachfolger. (Verweis auf Theorie)
+Daher ist die iterative Tiefensuche (engl. Depth-First Search, DFS) hier
+nützlich, da sie einen Stack verwendet, um die Tasks zu sammeln, die vom Start
+aus erreichbar sind, was direkte und indirekte Nachfolger einschließt.
 
 \begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
@@ -184,8 +266,10 @@ def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> s
 
     return gefunden
 \end{lstlisting}
-the rpw function takes a task, collects their successors and than 
-adds the tasktimes of all successors onto the tasktime of that task.
+% EN: the rpw function takes a task, collects their successors and than 
+% EN: adds the tasktimes of all successors onto the tasktime of that task.
+Die Funktion \texttt{rpw} nimmt eine Task, sammelt ihre Nachfolger und addiert
+dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Task.
 \begin{lstlisting}[language=Python, caption=rpw Funktion]
 def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
     nachfolger = iterative_dfs(adj, task)
@@ -194,7 +278,9 @@ def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) 
         gesamtzeit = gesamtzeit + tasktimes[t]
     return gesamtzeit
 \end{lstlisting}
-rpw all uses the rpw function to repeat that process for all tasks.
+% EN: rpw all uses the rpw function to repeat that process for all tasks.
+\texttt{rpw\_all} verwendet die Funktion \texttt{rpw}, um diesen Vorgang für
+alle Tasks zu wiederholen.
 \begin{lstlisting}[language=Python, caption=rpw all Funktion]
 def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
     ergebnis: dict[int, int] = {}
@@ -202,20 +288,34 @@ def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict
         ergebnis[task] = rpw(task, tasktimes, adj)
     return ergebnis
 \end{lstlisting}
-After that the result is a dictionary that contains the positional weights
-of all tasks of a respective instance. At this point the dictionary is not yet
-sorted. In order to obtain the ranked position weight as the name states,
-the list needs to be sorted in a descending way. So it starts with the
-largest positional weight and decreases from there. If two tasks have the same weight, the smaller task number comes first. By the time the 
-tasks are now sorted, the positional weight can be discarded. The only 
-reason the positional weight was calculated was so it could be used to 
-sort the list of tasks by that value.  
+% EN: After that the result is a dictionary that contains the positional weights
+% EN: of all tasks of a respective instance. At this point the dictionary is not yet
+% EN: sorted. In order to obtain the ranked position weight as the name states,
+% EN: the list needs to be sorted in a descending way. So it starts with the
+% EN: largest positional weight and decreases from there. If two tasks have the same weight, the smaller task number comes first. By the time the 
+% EN: tasks are now sorted, the positional weight can be discarded. The only 
+% EN: reason the positional weight was calculated was so it could be used to 
+% EN: sort the list of tasks by that value.  
+Danach ist das Ergebnis ein Dictionary, das die Positionsgewichte aller Tasks
+der jeweiligen Instanz enthält. Zu diesem Zeitpunkt ist das Dictionary noch nicht
+sortiert. Um, wie der Name sagt, das Ranked Positional Weight zu erhalten, muss
+die Liste absteigend sortiert werden. Sie beginnt also mit dem größten
+Positionsgewicht und nimmt von dort ab. Haben zwei Tasks dasselbe Gewicht, kommt
+die kleinere Tasknummer zuerst. Sobald die Tasks sortiert sind, kann das
+Positionsgewicht verworfen werden. Der einzige Grund für die Berechnung des
+Positionsgewichts war, die Liste der Tasks nach diesem Wert sortieren zu können.
 \newpage
-From the ranked list which is stored in "`unassigned"' in this excerpt, the function
-uses greedy logic to assign the first task that still fits in the remaining time
-that is left until the station load surpasses c. Also its predecessors need to be 
-already assigned. After that, it repeats. When no remaining task fits into the station anymore, the station 
-closes and the next one opens up.
+% EN: From the ranked list which is stored in "`unassigned"' in this excerpt, the function
+% EN: uses greedy logic to assign the first task that still fits in the remaining time
+% EN: that is left until the station load surpasses c. Also its predecessors need to be 
+% EN: already assigned. After that, it repeats. When no remaining task fits into the station anymore, the station 
+% EN: closes and the next one opens up.
+Aus der Rangliste, die in diesem Ausschnitt in \texttt{unassigned} gespeichert
+ist, weist die Funktion mit einer Greedy-Logik die erste Task zu, die noch in die
+verbleibende Zeit passt, bevor die Stationsbelegung $c$ überschreiten würde.
+Außerdem müssen ihre Vorgänger bereits zugewiesen sein. Danach wiederholt sich der
+Vorgang. Wenn keine verbleibende Task mehr in die Station passt, wird die Station
+geschlossen und die nächste geöffnet.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     while unassigned:
         station: list[int] = []
@@ -239,13 +339,21 @@ closes and the next one opens up.
 
         stations.append(station)
 \end{lstlisting}
-The last step is then to eventually solve SALBP-2 by establishing an
-interval between the lower and upper bound and then iterating 
-over the c values within that interval and calculate the list of assignment
-with each c value and stop once the first list is found, where the lenght
-is smaller or equal to m, and return that list of assignments together with
-the c value that was used to set the limit of station loads, within the interval 
-of the bounds. (reference in theory)
+% EN: The last step is then to eventually solve SALBP-2 by establishing an
+% EN: interval between the lower and upper bound and then iterating 
+% EN: over the c values within that interval and calculate the list of assignment
+% EN: with each c value and stop once the first list is found, where the lenght
+% EN: is smaller or equal to m, and return that list of assignments together with
+% EN: the c value that was used to set the limit of station loads, within the interval 
+% EN: of the bounds. (reference in theory)
+Der letzte Schritt besteht dann darin, SALBP-2 schließlich zu lösen, indem ein
+Intervall zwischen der unteren und der oberen Schranke aufgestellt wird.
+Anschließend wird über die Werte von $c$ innerhalb dieses Intervalls iteriert und
+für jeden Wert von $c$ die Liste der Zuordnungen berechnet. Abgebrochen wird,
+sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
+diese Liste der Zuordnungen wird zusammen mit dem Wert von $c$ zurückgegeben, der
+innerhalb des Intervalls der Schranken als Grenze für die Stationsbelegung
+verwendet wurde. (Verweis auf Theorie)
 \begin{lstlisting}[language=Python, caption=Auschnitt solve salbp2 Funktion]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
@@ -273,10 +381,14 @@ of the bounds. (reference in theory)
 %     \bottomrule
 %   \end{tabular}
 % \end{table}
-The random solver takes a different appoach, because the
-tasks are directly assigned to the fixed number of stations m and the cycletime c is resulting in the end.
-Beginning with the random order function, that produces a random but
-feasable order. 
+% EN: The random solver takes a different appoach, because the
+% EN: tasks are directly assigned to the fixed number of stations m and the cycletime c is resulting in the end.
+% EN: Beginning with the random order function, that produces a random but
+% EN: feasable order. 
+Der Zufallssolver verfolgt einen anderen Ansatz, da die Tasks direkt auf die
+feste Anzahl von Stationen $m$ verteilt werden und sich die Taktzeit $c$ erst am
+Ende ergibt. Den Anfang macht die Funktion \texttt{random\_order}, die eine
+zufällige, aber zulässige Reihenfolge erzeugt.
 \begin{lstlisting}[language=Python, caption=Auschnitt random order Funktion]
     while len(order) < len(tasks):
         available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
@@ -284,9 +396,13 @@ feasable order.
         order.append(j)                     
         done.add(j)
 \end{lstlisting}
-The loop is running as until every task is included in the order. 
-especially the list comprehension, provides the tasks that are allowed to be next,
-because they are not in done and all their predecessors are in done.  
+% EN: The loop is running as until every task is included in the order. 
+% EN: especially the list comprehension, provides the tasks that are allowed to be next,
+% EN: because they are not in done and all their predecessors are in done.  
+Die Schleife läuft so lange, bis jede Task in der Reihenfolge enthalten ist.
+Insbesondere die List Comprehension liefert die Tasks, die als Nächstes an der
+Reihe sein dürfen, weil sie noch nicht in \texttt{done} enthalten sind und alle
+ihre Vorgänger bereits in \texttt{done} sind.
 \begin{lstlisting}[language=Python, caption=Auschnitt assign random stations Funktion]
     solution: dict[int, int] = {}
     for j in order:
