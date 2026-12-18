@@ -121,12 +121,12 @@ Die formale Modellierung als MIP folgt in Abschnitt~\ref{sec:mip}. Abbildung~\re
   
     % Taktzeit
     \node[align=center] at (4,-3.8)
-      {Taktzeit $c = 10\,$s \quad mit $c \geq \max_k t(S_k)$};
+      {Taktzeit $c = \max_k t(S_k) = 9\,$s};
   \end{tikzpicture}
   \caption{Beispiel einer SALBP-2-Zuordnung von sechs Aufgaben auf drei Stationen}
   \label{fig:salbp2_beispiel}
 \end{figure}
-Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 10 = \underline{30s} $ und einer
+Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 9 = \underline{27s} $ und einer
 Arbeitslast (siehe Tabelle~\ref{tab:bearbeitungszeiten}):
 \begin{table}[htbp]
   \centering
@@ -142,10 +142,10 @@ Arbeitslast (siehe Tabelle~\ref{tab:bearbeitungszeiten}):
 \end{table}
 \\
 mit $\sum t_j = 5+3+4+6+2+4 = \underline{24s}$ und einer Leerzeit 
-$m \cdot c - \sum t_j = 30s - 24s = \underline{6s}$. 
-Somit ist der Bandwirkungsgrad: $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s} = \underline{0,8 = 80\% }$.
+$m \cdot c - \sum t_j = 27s - 24s = \underline{3s}$. 
+Somit ist der Bandwirkungsgrad: $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{27s} \approx \underline{0{,}89 = 89\,\%}$.
 Wobei $100\%$ bedeutet, keine Leerzeit.\\
-Untere Schranke: max( max $t_j$ ,$\bigg[\frac{\sum t_j}{m}\bigg]$) = max(6, 8) = \underline{8}\\
+Untere Schranke: $\max\left(\max_j t_j, \left\lceil\frac{\sum t_j}{m}\right\rceil\right) = \max(6, 8) = \underline{8}$\\
 (convo 3, 1LE3-HO8K-SU6R-D14D )
 \newpage
 \section{Ranked Positional Weight - RPW }
@@ -170,7 +170,7 @@ zulässige Lösung ohne dass man alle möglichen Belegungen ausprobieren muss. W
 zu beachten ist dass die Lösung keine Optimale Lösung ist bzw keine optimalität garantiert.
 Die Prioritätswerte entscheiden dabei was zuerst eingeplant wird. Aufgaben mit 
 längeren Nachfolgerketten werden früher eingesetzt um später einen Engpass 
-zu vermeiden. Z.B. $\{A:4s, B:2s, C:3s, D:5s\}$, $c = 7s$ Dann sind die Positionswerte
+zu vermeiden. Z.B. $\{A:4s, B:2s, C:3s, D:5s\}$ mit den Vorrangbeziehungen $A \to C$, $B \to C$, $C \to D$ und $c = 7s$. Dann sind die Positionswerte
 $A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$. Und die Prioritätsliste 
 $\{A, B, C, D\}$. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen
 weil $6+3 > 7$ ist. Station 2 kann nurnoch C aufnehmen. Und Station 3 bekommt dann D. 
@@ -210,7 +210,7 @@ Parameter haben und nur für c ein Testwert eingesetzt wird und dann die
 Zulässigkeit prüft. Auf diese Instanz wird das RPW Verfahren angewendet.
 Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl,
 wenn das Ergebnis $\leq m$ ist, dann wurde eine zulässige Lösung gefunden. 
-Wenn das Ergebnis $> m$ ist, wurde keine zulässige Lösung.
+Wenn das Ergebnis $> m$ ist, wurde keine zulässige Lösung gefunden.
 Das Lösen von SALBP-F wird wiederholt, mit verscheidenen Testwerten
 die aus dem Interval [LC, UC] genommen werden. Das Ergebnis für 
 SALBP-2 ist das kleinste c aus dem Intervall, für das RPW das 
@@ -242,9 +242,9 @@ Prioritätswerten aufgstellt was demonstriert das es noch andere Prioritätsrege
             MaxT & Bearbeitungszeit $t_j$ \\
             MaxPW & Positionsgewicht $pw_j = t_j + \sum_{h \in F_j^*} t_h $ \\
             MaxF & Anzahl der Nachfolger $|F_j^*|$ \\
-            MaxTL & Bearbeitungszeit über der letzten Station \\
-            MaxTS & Bearbeitungszeit über der Pufferzeit \\
-            MaxCPW & Kumuliertes Positionsgewicht \\
+            MaxTL & Bearbeitungszeit geteilt durch späteste Station $t_j/L_j$ \\
+            MaxTS & Bearbeitungszeit geteilt durch Schlupf $t_j/(L_j-E_j+1)$ \\
+            MaxCPW & Kumuliertes Positionsgewicht $t_j + \sum_{h \in F_j} pw_h$ \\
             \bottomrule
         \end{tabularx}
     \end{minipage}\hfill
@@ -278,12 +278,12 @@ Nachfolger von 3 so wie 3 ein indirekter Vorgänger von 5 ist.
 Lokale Suchverfahren versuchen eine gegebene zulässige Lösung schrittweise 
 zu verbessern. Die Transformation wird als Zug oder engl. "move" bezeichnet.
 Eine Lösung die aus einer gegebenen Lösung X gewonnen wurde und mit nur einem
-einzigen Zug entstanden ist, wird Nachbarlösung oder Nachbar von S genannt.
+einzigen Zug entstanden ist, wird Nachbarlösung oder Nachbar von X genannt.
 Somit ist eine Lösung die as mehr als einem Zug entstanden ist, kein Nachbar mehr.
 Sondern der Nachbar eines Nachbarn. Die Menge der Nachbarn wird Nachbarschaft N(X)
 genannt. IN SALBP-2 ist eine Lösung eine Zuordnung der Aufgaben auf die Stationen,
 mit dem Ziel eine möglichst kurze Taktzeit zu erhalten. Ein möglicher Zug ist z.B.
-eine Aufgabe an eine Nachbarstation zu verschieben, wenn dabei die Vorangsbeziehungen 
+eine Aufgabe an eine andere Station zu verschieben, wenn dabei die Vorangsbeziehungen 
 eingehalten sind. Ein anderer Zug könnte zwei Vorgänge zwische Stationen vertauschen. 
 
 $X_1$ ist ein Nachbar von $X_0$ und in der Folge $X_0 \to X_1 \to X_2$ wird die 
@@ -302,8 +302,8 @@ basiert, wie die Züge die vorher beschrieben wurden.
 \\\\
 Das Problem mit einer reinen lokalen Suche ist das bei der "'iterative improvement"'
 -Suche nur kostensenkende Änderungen angenommen werden. Dadurch bleibt das 
-Verfahren in einem lokalen Optima hängen. Kirkpatrick et al.~\cite{kirkpatrick1983} schreiben dass wenn beim Glühen ein Material erhitzt wird, 
-kühlt es sehr langsam ab. Damit findet das Material seinen energieärmsten 
+Verfahren in einem lokalen Optima hängen. Kirkpatrick et al.~\cite{kirkpatrick1983} schreiben, dass beim Glühen ein Material erhitzt und 
+anschließend sehr langsam abgekühlt wird. Damit findet das Material seinen energieärmsten 
 Zustand. Die Kosten der Optimierung entsprechen der Energie, die Lösung
 entspricht der Konfiguration, und die Temperatur ist ein Steuerparameter 
 in den selben Einheiten wie die Kosten. Bei der Akzeptanzregel (Metropolis),
@@ -329,12 +329,13 @@ wird das als "'adaptives Divide-and-Conquer"' bezeichnet.
 
 \cite{kirkpatrick1983} 
 \\\\
-Alle lokalen Suchverfahren für SALBP, basieren auf "'shifts and swaps"'.
+Alle lokalen Suchverfahren für SALBP basieren auf "'shifts and swaps"'.
 Shift(j, $k_1$, $k_2$) beschreibt die Versetzung der Aufgabe j von Station $k_1$
 nach Station $k_2$ wobei $k_1 \neq k_2$ gilt. Swap($j_1$,$k_1$,$j_2$,$k_2$) 
 tauscht zwei Aufgaben, die keine Vorangsbeziehung teilen zwischen zwei verschieden 
 Stationen $k_1$ und $k_2$. Diese Züge sind zulässig, wenn die zugehörigen 
 Shifts ($j_1$,$k_1$,$k_2$) und ($j_2$,$k_2$,$k_1$) zulässig sind.
+Ein Shift ist zulässig, wenn $k_2 \in [LP_j, ES_j]$ gilt~\cite[Abschn.~5.3.1]{scholl2006}.
 Tabelle~\ref{tab:notation_nachbarschaft} fasst die Notation zusammen,
 Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.  
 \begin{table}[htbp]
@@ -345,8 +346,8 @@ Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.
     \toprule
     Notation & Beschreibung  \\
     \midrule
-    $LP_j$   & Letzte Station auf die ein Nachfolger von Aufgabe j zugewiesen ist. \\
-    $ES_j$   & Frühste Station auf die ein Vorgänger von Aufgabe j zugewiesen ist. \\
+    $LP_j$   & Späteste Station, der ein Vorgänger von Aufgabe $j$ zugeordnet ist. \\
+    $ES_j$   & Früheste Station, der ein Nachfolger von Aufgabe $j$ zugeordnet ist. \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -357,7 +358,7 @@ Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.
 
   % ---------- Vorbereitung ----------
   \node[proc] (init) at (0,0)
-    {Zykluszeit bewerten:\\ $c=\max_k(\text{Last Station }k)$\\ Starttemperatur $T\leftarrow T_0$};
+    {Taktzeit bewerten:\\ $c=\max_k(\text{Last Station }k)$\\ Starttemperatur $T\leftarrow T_0$};
 
   % ---------- Hauptschleife ----------
   \node[proc] (move) at (6.4,0)
@@ -374,7 +375,7 @@ Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.
   \node[dec]  (stop) at (6.4,-10.6)
     {Zeitbudget\\ erreicht oder\\ eingefroren?};
   \node[io, text width=4.4cm]   (out) at (0,-10.6)
-    {Ausgabe: beste Zuordnung\\ und Zykluszeit $c_{\text{best}}$};
+    {Ausgabe: beste Zuordnung\\ und Taktzeit $c_{\text{best}}$};
 
   \draw[arr] (init) -- (move);
   \draw[arr] (move) -- (prec);
@@ -406,30 +407,31 @@ Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.
 \label{sec:mip}
 
 SALBP-F ist ein NP-Vollständiges Zulässigkeitsproblem. 
-Daraus folgt, dass Optimierungsverfahren die mehrere SALBP-F Instanzen 
-iterativ lösen, NP-Hart sind. Wie bereits erwähnt, ist SALBP-2 ein solches
+Daraus folgt, dass die Optimierungsprobleme, die sich durch iteratives Lösen mehrerer 
+SALBP-F-Instanzen lösen lassen, NP-schwer sind. Wie bereits erwähnt, ist SALBP-2 ein solches
 Problem, das durch iteratives Lösen von SALBP-F mit verschiedenen c Werten
 im Intervall [LC, UC] gelöst werden kann. Auf die genauen Details 
 Exakter Lösungsverfahren (Branch-and-Bound) werden nicht weiter eingegangen, 
-das sie im Rahmen der Arbeit nicht implementiert werden. Als exakte Referenz
-dient das MIP-Modell. Scholl \& Becker beschreibn mehr in 3.2. - 3.4., 3.6.
+da sie im Rahmen der Arbeit nicht implementiert werden. Als exakte Referenz
+war das MIP-Modell vorgesehen; in den Experimenten wird es nicht verwendet (siehe Ausblick). Scholl \& Becker beschreibn mehr in 3.2. - 3.4., 3.6.
 \cite[Abschn.~2, S.~668]{scholl2006}
 \cite[Abschn.~4.2.1]{scholl2006}
 \subsection{Grundlegendes Modell für SALBP}
 \textbf{Zielfunktion:} min c \\
 (1) Jeder Vorgang ist genau einer Station zugeordnet. \\ 
-(2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\geq$ $\text{Station}_j$. \\
+(2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\leq$ $\text{Station}_j$. \\
 (3) $t(S_k) \leq  c$ für alle Stationen k. 
 \[
   (1) \hspace{5mm} \sum_{k\in K} x_{jk}= 1 \hspace{5mm} \forall j
 \]
 \[
-  (2) \hspace{5mm} \sum_{k} kx_{ik} \leq \sum_{k} kx_{ik} \hspace{5mm} \forall (i, j) \in E
+  (2) \hspace{5mm} \sum_{k} kx_{ik} \leq \sum_{k} kx_{jk} \hspace{5mm} \forall (i, j) \in E
 \]
 \[
   (3) \hspace{5mm} \sum_{j \in V} t_j x_{jk} \leq c \hspace{5mm} \forall k
 \]
-Zuordnungsvariablen: $x_{jk} \in \{0,1\}$\hspace{5mm} $\forall j \in V, k\in K$ 
+Zuordnungsvariablen: $x_{jk} \in \{0,1\}$\hspace{5mm} $\forall j \in V, k\in K$, 
+wobei $K = \{1,\dots,m\}$ die Menge der Stationen und $E$ hier die Menge der Vorrangbeziehungen bezeichnet.
 
 \cite{ritt2018}
 
@@ -446,7 +448,7 @@ Wenn c minimiert wird, wird c also genau auf die größte Stationszeit gedrückt
 \\\\
 Definition der Schranken für SALBP-2.
 \[
-  LC = \text{max}\{ \text{max}_{j\in V} t_J, \bigg[\sum_{j\in V} \frac{t_j}{m}\bigg]  \}
+  LC = \max\left\{ \max_{j\in V} t_j, \left\lceil \frac{\sum_{j\in V} t_j}{m} \right\rceil \right\}
 \]
 \[
   UC = 2LC
