@@ -124,12 +124,12 @@ genau $n=50$ Aufgaben haben, was bedeutet, dass nicht berücksichtigt wird, auf
 welche Weise sich ein Verhalten ändern würde, wenn Instanzen größer oder kleiner
 werden. Die untere Schranke und der MIP-Solver (Abschnitt~\ref{sec:mip}) wurden
 im Experiment nicht als Referenzpunkt verwendet.
-Auch wenn vermutlich der unterschied unter den gegebenen Eigenschaften sich
-nicht großartig ändern würde, ist die implementierung von dem Algorithmus,
-der die Zufällige Lösung erstellt, nicht optimal verlaufen. 
-selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
-durch das komplette experiement. 
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+Auch wenn sich der Unterschied unter den gegebenen Eigenschaften vermutlich
+nicht großartig ändern würde, ist die Implementierung des Algorithmus,
+der die zufällige Lösung erstellt, nicht optimal verlaufen.
+Selbst wenn hier nur ein Ausschnitt gezeigt ist (siehe Listing~\ref{lst:run_log}), zieht sich dieses Verhalten
+durch das komplette Experiment.
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:run_log]
     2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
     2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
     2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
@@ -139,17 +139,19 @@ durch das komplette experiement.
     2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
     2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
-Die Startwerte die zufällig generiert wurden, sind übermäßig groß im vergleich zu 
-den RPW Startwerten, das liegt daran wie bereits angesprochen im implementierungs 
-Kapitel, an der Weise wie der Algorithmus die Aufgaben zuweist und die 
-Taktzeit auf basis der meist belastetesten Station berechnet, selbst wenn die 
-Station viel höher bestückt ist als manche andere stationen, die dann 
-nicht mehr beachtet werden, weil random auch nicht auf das balancing achtet.
-Das ist im grunde auch gut so, das ist das was für das Experiment gewollte ist, 
-es soll nicht voroptimiert sein, darum geht es in dem Vergleich. Aber 
-manche verteilungen sind ziemlich disproportional, sodass man behaubten 
-könnte dass der Vergleich unfair ist.
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+Die Startwerte, die zufällig generiert wurden, sind übermäßig groß im Vergleich zu
+den RPW-Startwerten. Das liegt, wie bereits im Implementierungskapitel
+(Abschnitt~\ref{subsec:zufallsstart}) angesprochen, an der Weise, wie der Algorithmus die Aufgaben zuweist und die
+Taktzeit auf Basis der am stärksten belasteten Station berechnet, selbst wenn diese
+Station viel höher bestückt ist als manche andere Stationen, die dann
+nicht mehr beachtet werden, weil der Zufallssolver auch nicht auf das Balancing achtet.
+Da \texttt{lo} entlang der Vorrangbeziehungen nur steigen kann und \texttt{hi}
+immer die letzte Station ist, landen die Aufgaben zudem eher auf den hinteren Stationen.
+Das ist im Grunde auch gut so, das ist das, was für das Experiment gewollt ist,
+es soll nicht voroptimiert sein, darum geht es in dem Vergleich. Aber
+manche Verteilungen sind ziemlich disproportional, sodass man behaupten
+könnte, dass der Vergleich unfair ist (siehe Listing~\ref{lst:raw_zufall}).
+\begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (SA-Zufall), label=lst:raw_zufall]
 ...  
 {  
     "instance": "instance_n=50_1",
@@ -162,15 +164,15 @@ könnte dass der Vergleich unfair ist.
   ...
 }
 \end{lstlisting} 
-Vorne ist die liste sichtbar schmall besetzt, manchmal sogar mit 0 Aufgaben pro station,
-aber meist mit 1 bis 2 Aufgaben. Danach landen ein Großteil der Aufgaben in der letzen
+Vorne ist die Liste sichtbar schmal besetzt, manchmal sogar mit 0 Aufgaben pro Station,
+aber meist mit 1 bis 2 Aufgaben. Danach landet ein Großteil der Aufgaben in der letzten
 und vorletzten Station. Und aus diesen disproportional beladenen Stationen wird dann
-die Taktzeit berechnet, die dann entsprächend hoch ausfällt.
+die Taktzeit berechnet, die dann entsprechend hoch ausfällt.
 \\\\
-Die RPW Startwerte sind im Vergleich mehr ausgeglichen was zu erwarten ist, weil
-in dem Algorithmus, trotzdem darauf geachtet wird dass die Stationen 
-nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+Die RPW-Startwerte sind im Vergleich ausgeglichener, was zu erwarten ist, weil
+in dem Algorithmus trotzdem darauf geachtet wird, dass die Stationen
+nach einem vorgegebenen Richtwert für die Taktzeit ausgeglichen werden (siehe Listing~\ref{lst:raw_rpw}).
+\begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (SA-RPW), label=lst:raw_rpw]
 ...  
 {
     "instance": "instance_n=50_2",
@@ -191,8 +193,8 @@ nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
 In dieser Konfiguration liegt die RPW-Startlösung in fast zwei von drei Fällen
 vorne. Mit einer mittleren Differenz von 0,33\,\% ist der Vorteil jedoch klein.
 \\\\
-Daraus zeigt sich auch dass nach der SA optimierung, dieser Vorsprung 
-aufgeholt wird, was sich auch 
+Daraus zeigt sich auch, dass der große Vorsprung der RPW-Startwerte
+(Listing~\ref{lst:run_log}) durch die SA-Optimierung weitgehend aufgeholt wird, was sich
 % EN: So in relation to the literature, the results seem to affirm the statements of
 % EN: Scholl and Becker that the initial solution does not have a significant impact
 % EN: in solving SALBP-2. At least in this specific setting, it
@@ -203,4 +205,4 @@ Tabu-Suche berichten, dass die Startlösung beim Lösen von SALBP-2 keinen
 nennenswerten Einfluss hat. Zumindest in dieser speziellen Konfiguration scheint
 das auch für SA der Fall zu sein. Das beantwortet den ersten Teil der
 Forschungsfrage; die Frage nach der Instanzgröße bleibt offen
-(Abschnitt~\ref{sec:failed_lim}).
+(Abschnitt~\ref{sec:result}).

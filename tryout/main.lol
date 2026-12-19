@@ -22,5 +22,5 @@
 \contentsline {lstlisting}{\numberline {4.22}{\ignorespaces Ausschnitt summary Funktion}}{22}{lstlisting.4.22}%
 \contentsline {lstlisting}{\numberline {4.23}{\ignorespaces Pseudo-code}}{23}{lstlisting.4.23}%
 \contentsline {lstlisting}{\numberline {5.1}{\ignorespaces Ausschnitt run log}}{26}{lstlisting.5.1}%
-\contentsline {lstlisting}{\numberline {5.2}{\ignorespaces Ausschnitt run log}}{27}{lstlisting.5.2}%
-\contentsline {lstlisting}{\numberline {5.3}{\ignorespaces Ausschnitt run log}}{27}{lstlisting.5.3}%
+\contentsline {lstlisting}{\numberline {5.2}{\ignorespaces Ausschnitt raw\_results.json (SA-Zufall)}}{27}{lstlisting.5.2}%
+\contentsline {lstlisting}{\numberline {5.3}{\ignorespaces Ausschnitt raw\_results.json (SA-RPW)}}{27}{lstlisting.5.3}%

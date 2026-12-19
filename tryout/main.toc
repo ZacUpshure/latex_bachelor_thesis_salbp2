@@ -1,4 +1,4 @@
-\babel@toc {ngermanb}{}\relax 
+\babel@toc {ngerman}{}\relax 
 \contentsline {chapter}{\numberline {1}Einleitung}{2}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Theoretischer Hintergrund}{3}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Grundbegriffe und SALBP}{3}{section.2.1}%
