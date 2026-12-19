@@ -1,5 +1,4 @@
 \chapter{Ergebnisse}
-
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
 % EN: The experiment is specifically made for the instances
@@ -14,84 +13,74 @@ Instanzgröße wurde gewählt, um den Arbeitsaufwand, den die Maschine leisten m
 abzuwägen, da der Aufwand mit größeren Instanzen wächst, die Instanzen aber auch
 nicht zu klein zu haben, da die meisten Optimierungen dann wahrscheinlich nicht auf
 sinnvolle Weise messbar wären. Der Datensatz umfasst 525 Instanzen dieser Größe.
-
 % EN: This is the exact configuration used in the final conduct of the experiment:
 Tabelle~\ref{tab:exp_config} zeigt die genaue Konfiguration, die bei der finalen
 Durchführung des Experiments verwendet wurde. Die SA-Parameter sind in
 Abschnitt~\ref{sec:sa} und Abschnitt~\ref{sec:impl_sa} beschrieben.
-\begin{table}[htbp]
-  \centering
-  \caption{Konfiguration des Experiments}
-  \label{tab:exp_config}
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Parameter                & Wert \\
-    \midrule
-    Anzahl der Stationen     & $m = 7$ \\
-    Zufalls-Seed             & $\mathit{seed} = 42$ \\
-    \midrule
-    SA-Parameter             & $T_0 = 100$, $\alpha = 0{,}95$ \\
-                             & $T_{min} = 0{,}001$, $L = 100$ \\
-    \midrule
-    Python-Version           & 3.13 \\
-    \midrule
-    Hardware (Prozessor)     & 2,4 GHz 8-Core Intel Core i9 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
-% EN: The objective of SALBP-2 as discussed throughout the entire thesis,
-% EN: is to minimize the cycletime. From that, can be concluded that smaller is better
-% EN: as a general way of meassuring to what extent the difference
-% EN: has an effect on the quality of outcome. This way, a simple way of looking at the
-% EN: results is to look at wether the optimized solution using the SA algorithm
-% EN: is better, equal or worse in comparison to the random solution. In addition,
-% EN: calculating a mean difference, to see what the average case would be.
-Das Ziel von SALBP-2 ist, wie in der gesamten Arbeit besprochen, die Taktzeit zu
-minimieren (Abschnitt~\ref{subsec:salbp2}). Daraus lässt sich schließen, dass
-kleiner besser ist, als allgemeine Art zu messen, in welchem Ausmaß der Unterschied
-eine Auswirkung auf die Qualität des Ergebnisses hat. Auf diese Weise ist eine
-einfache Art, die Ergebnisse zu betrachten, zu schauen, ob die Lösung von SA mit
-RPW-Startlösung besser, gleich oder schlechter ist im Vergleich zur Lösung von SA
-mit zufälliger Startlösung. Zusätzlich wird eine mittlere Differenz berechnet, um zu
-sehen, wie der durchschnittliche Fall aussehen würde. Damit der Vergleich fair
-ist, werden beide Varianten auf derselben Instanz, mit demselben $m$ und derselben
-Anzahl an SA-Iterationen ausgeführt; nur die Startlösung unterscheidet sich.
-
-% EN: Structure of the experiment:
-Tabelle~\ref{tab:exp_ablauf} zeigt den Ablauf des Experiments, der in
-Abschnitt~\ref{sec:versuchsablauf} im Detail beschrieben ist.
 \begin{table}[htbp]
     \centering
     \caption{Ablauf des Experiments}
     \label{tab:exp_ablauf}
     \begin{minipage}[t]{0.48\linewidth}
-        % EN: Collecting information:
-        Informationen sammeln:
-        \begin{enumerate}
-            % EN: \item build rpw and random initial solution
-            % EN: \item runnning SA with each initial solution
-            % EN: \item validating the solutions
-            % EN: \item store both results
-            \item RPW- und zufällige Startlösung erstellen
-            \item SA mit jeder Startlösung ausführen
-            \item die Lösungen auf Zulässigkeit prüfen
-            \item beide Ergebnisse speichern
-        \end{enumerate}
+          \centering
+          \caption{Konfiguration des Experiments}
+          \label{tab:exp_config}
+          \begin{tabular}{@{}ll@{}}
+            \toprule
+            Parameter                & Wert \\
+            \midrule
+            Anzahl der Stationen     & $m = 7$ \\
+            Zufalls-Seed             & $\mathit{seed} = 42$ \\
+            \midrule
+            SA-Parameter             & $T_0 = 100$, $\alpha = 0{,}95$ \\
+                                     & $T_{min} = 0{,}001$, $L = 100$ \\
+            \midrule
+            Python-Version           & 3.13 \\
+            \midrule
+            Hardware (Prozessor)     & 2,4 GHz 8-Core Intel Core i9 \\
+            \bottomrule
+          \end{tabular}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
-        % EN: Evaluating:
-        Auswerten:
-        \begin{enumerate}
-            % EN: \item comparing c values with and without rpw-start
-            % EN: \item calculating by how many percent is RPW better then, equal or worse
-            \item $c$-Werte mit und ohne RPW-Start vergleichen
-            \item zählen, wie oft RPW besser, gleich oder schlechter ist, und
-                  berechnen, um wie viel Prozent RPW im Mittel besser ist
-        \end{enumerate}
+        % EN: The objective of SALBP-2 as discussed throughout the entire thesis,
+        % EN: is to minimize the cycletime. From that, can be concluded that smaller is better
+        % EN: as a general way of meassuring to what extent the difference
+        % EN: has an effect on the quality of outcome. This way, a simple way of looking at the
+        % EN: results is to look at wether the optimized solution using the SA algorithm
+        % EN: is better, equal or worse in comparison to the random solution. In addition,
+        % EN: calculating a mean difference, to see what the average case would be.
+        Das Ziel von SALBP-2 ist, wie in der gesamten Arbeit besprochen, die Taktzeit zu
+        minimieren (Abschnitt~\ref{subsec:salbp2}). Daraus lässt sich schließen, dass
+        kleiner besser ist, als allgemeine Art zu messen, in welchem Ausmaß der Unterschied
+        eine Auswirkung auf die Qualität des Ergebnisses hat. Auf diese Weise ist eine
+        einfache Art, die Ergebnisse zu betrachten, zu schauen, ob die Lösung von SA mit
+        RPW-Startlösung besser, gleich oder schlechter ist im Vergleich zur Lösung von SA
+        mit zufälliger Startlösung. Zusätzlich wird eine mittlere Differenz berechnet, um zu
+        sehen, wie der durchschnittliche Fall aussehen würde. Damit der Vergleich fair
+        ist, werden beide Varianten auf derselben Instanz, mit demselben $m$ und derselben
+        Anzahl an SA-Iterationen ausgeführt; nur die Startlösung unterscheidet sich. 
     \end{minipage}
 \end{table}
+% EN: Structure of the experiment:
+% Tabelle~\ref{tab:exp_ablauf} zeigt den Ablauf des Experiments, der in
+% Abschnitt~\ref{sec:versuchsablauf} im Detail beschrieben ist.
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+    \toprule
+    \textbf{Phase} & \textbf{Schritte} \\
+    \midrule
+    \textbf{Informationen sammeln} & 
+    1.~RPW- und zufällige Startlösung erstellen \newline
+    2.~SA mit jeder Startlösung ausführen \newline
+    3.~Lösungen auf Zulässigkeit prüfen \newline
+    4.~Beide Ergebnisse speichern \\
+    \midrule
+    \textbf{Auswerten} & 
+    1.~$c$-Werte mit und ohne RPW-Start vergleichen \newline
+    2.~Häufigkeit (besser, gleich, schlechter) zählen und mittlere prozentuale Verbesserung von RPW berechnen \\
+    \bottomrule
+\end{tabularx}
 
 \section{Ergebnisse}
 \label{sec:result}
@@ -120,9 +109,6 @@ klein.
     \bottomrule
   \end{tabular}
 \end{table}
-
-\section{Misserfolge und Grenzen}
-\label{sec:failed_lim}
 % EN: Some important limits to keep in mind: within the entire experiment there is only
 % EN: one seed used across all components during one run at a time. This can limit
 % EN: the flexability of how the results are reproducable, and there is als not a
@@ -138,21 +124,81 @@ genau $n=50$ Aufgaben haben, was bedeutet, dass nicht berücksichtigt wird, auf
 welche Weise sich ein Verhalten ändern würde, wenn Instanzen größer oder kleiner
 werden. Die untere Schranke und der MIP-Solver (Abschnitt~\ref{sec:mip}) wurden
 im Experiment nicht als Referenzpunkt verwendet.
-
-\section{Diskussion}
-\label{sec:discuss}
+Auch wenn vermutlich der unterschied unter den gegebenen Eigenschaften sich
+nicht großartig ändern würde, ist die implementierung von dem Algorithmus,
+der die Zufällige Lösung erstellt, nicht optimal verlaufen. 
+selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
+durch das komplette experiement. 
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | (*@\colorbox{yellow}{SA-Zufall | Start c=9258}@*) -> SA c=1818
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | SA-RPW    | Start c=1481 -> SA c=1481
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | (*@\colorbox{yellow}{SA-Zufall | Start c=6474}@*) -> SA c=1488
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
+    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
+\end{lstlisting}
+Die Startwerte die zufällig generiert wurden, sind übermäßig groß im vergleich zu 
+den RPW Startwerten, das liegt daran wie bereits angesprochen im implementierungs 
+Kapitel, an der Weise wie der Algorithmus die Aufgaben zuweist und die 
+Taktzeit auf basis der meist belastetesten Station berechnet, selbst wenn die 
+Station viel höher bestückt ist als manche andere stationen, die dann 
+nicht mehr beachtet werden, weil random auch nicht auf das balancing achtet.
+Das ist im grunde auch gut so, das ist das was für das Experiment gewollte ist, 
+es soll nicht voroptimiert sein, darum geht es in dem Vergleich. Aber 
+manche verteilungen sind ziemlich disproportional, sodass man behaubten 
+könnte dass der Vergleich unfair ist.
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+...  
+{  
+    "instance": "instance_n=50_1",
+    "variant": "SA-Zufall",
+    "initial_solution_c": 4787,
+    "initial_solution_a": [
+      [1, 3], [5, 10], [], [6], [2, 4], [9, 7, 15, 23, 11, 14, 21, 29, 30, 38, 48],
+      [8, 17, 22, 20, 12, 13, 16, 18, 27, 31, 26, 34, 44, 32, 25, 19, 28, 37, 35, 33, 40, 36, 41, 45, 24, 43, 46, 47, 50, 39, 49, 42 ]
+    ],
+  ...
+}
+\end{lstlisting} 
+Vorne ist die liste sichtbar schmall besetzt, manchmal sogar mit 0 Aufgaben pro station,
+aber meist mit 1 bis 2 Aufgaben. Danach landen ein Großteil der Aufgaben in der letzen
+und vorletzten Station. Und aus diesen disproportional beladenen Stationen wird dann
+die Taktzeit berechnet, die dann entsprächend hoch ausfällt.
+\\\\
+Die RPW Startwerte sind im Vergleich mehr ausgeglichen was zu erwarten ist, weil
+in dem Algorithmus, trotzdem darauf geachtet wird dass die Stationen 
+nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+...  
+{
+    "instance": "instance_n=50_2",
+    "variant": "SA-RPW",
+    "initial_solution_c": 810,
+    "initial_solution_a": [
+      [ 3, 2, 4, 1, 10, 6, 7 ],
+      [ 19, 5, 29, 36, 39, 42 ],
+      [ 20, 35, 23, 11, 24, 18, 28, 37 ],
+      [ 12, 13, 31 ],
+      [ 15, 8, 34, 46, 14, 16, 27 ],
+      [ 38, 41, 17, 9, 25, 22, 50 ],
+      [ 21, 33, 43, 40, 44, 45, 26, 47, 48, 49, 32, 30 ]],
+  ...
+}
+\end{lstlisting} 
 % EN: In this setting the RPW initial solution is leading in two out of three cases.
 In dieser Konfiguration liegt die RPW-Startlösung in fast zwei von drei Fällen
 vorne. Mit einer mittleren Differenz von 0,33\,\% ist der Vorteil jedoch klein.
-
-\section{Vergleich mit bestehenden Lösungen}
-\label{sec:compair}
+\\\\
+Daraus zeigt sich auch dass nach der SA optimierung, dieser Vorsprung 
+aufgeholt wird, was sich auch 
 % EN: So in relation to the literature, the results seem to affirm the statements of
 % EN: Scholl and Becker that the initial solution does not have a significant impact
 % EN: in solving SALBP-2. At least in this specific setting, it
 % EN: does not seem to be the case. Which also awnsers the research question conclusively.
-Im Verhältnis zur Literatur scheinen die Ergebnisse also die Aussagen von Scholl und
-Becker \cite[Abschn.~5.3.2--5.3.3]{scholl2006} zu bestätigen, die für die
+im Verhältnis zur Literatur auch mit den Aussagen von Scholl und
+Becker \cite[Abschn.~5.3.2--5.3.3]{scholl2006} zu bestätigen scheint, die für die
 Tabu-Suche berichten, dass die Startlösung beim Lösen von SALBP-2 keinen
 nennenswerten Einfluss hat. Zumindest in dieser speziellen Konfiguration scheint
 das auch für SA der Fall zu sein. Das beantwortet den ersten Teil der

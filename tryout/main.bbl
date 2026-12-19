@@ -2,53 +2,39 @@
 
 \bibitem[{DataCamp} 2025]{datacamp_dfs}
 {DataCamp}, {Depth-First Search in Python}.
-\newblock
-  \newline\texttt{https://www.datacamp.com/tutorial/depth-first-search-in-python},
-  Zugriff: 18.12.2026.
+\newblock \newline\texttt{https://www.datacamp.com/tutorial/depth-first-search-in-python}, Zugriff: 18.12.2026.
 
 \bibitem[{GeeksforGeeks} 2025a]{gfg_sa}
 {GeeksforGeeks}, {Implement Simulated Annealing in Python}.
-\newblock
-  \newline\texttt{https://www.geeksforgeeks.org/dsa/implement-simulated-annealing-in-python/},
-  Zugriff: 18.12.2026.
+\newblock \newline\texttt{https://www.geeksforgeeks.org/dsa/implement-simulated-annealing-in-python/}, Zugriff: 18.12.2026.
 
 \bibitem[{GeeksforGeeks} 2025b]{gfg_sort}
 {GeeksforGeeks}, {Python -- Custom sorting in list of tuples}.
-\newblock
-  \newline\texttt{https://www.geeksforgeeks.org/python/python-custom-sorting-in-list-of-tuples/},
-  Zugriff: 18.12.2026.
+\newblock \newline\texttt{https://www.geeksforgeeks.org/python/python-custom-sorting-in-list-of-tuples/}, Zugriff: 18.12.2026.
 
 \bibitem[Helgeson und Birnie 1961]{helgeson1961}
-Helgeson, W.~B. und Birnie, D.~P., {Assembly line balancing using the ranked
-  positional weight technique}.
+Helgeson, W.~B. und Birnie, D.~P., {Assembly line balancing using the ranked positional weight technique}.
 \newblock {\em Journal of Industrial Engineering}, 12(6):394--398.
 
 \bibitem[Kirkpatrick et~al. 1983]{kirkpatrick1983}
-Kirkpatrick, S., Gelatt, C.~D., und Vecchi, M.~P., {Optimization by Simulated
-  Annealing}.
+Kirkpatrick, S., Gelatt, C.~D., und Vecchi, M.~P., {Optimization by Simulated Annealing}.
 \newblock {\em Science}, 220(4598):671--680.
 
 \bibitem[Otto et~al. 2013]{otto2013}
-Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design
-  for solution algorithms on the example of SALBPGen for assembly line
-  balancing}.
+Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design for solution algorithms on the example of SALBPGen for assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 228(1):33--45.
 
 \bibitem[Ritt und Costa 2018]{ritt2018}
-Ritt, M. und Costa, A.~M., {Improved integer programming models for simple
-  assembly line balancing and related problems}.
-\newblock {\em International Transactions in Operational Research},
-  25(4):1345--1359.
+Ritt, M. und Costa, A.~M., {Improved integer programming models for simple assembly line balancing and related problems}.
+\newblock {\em International Transactions in Operational Research}, 25(4):1345--1359.
 \newblock Preprint: arXiv:1111.0934.
 
 \bibitem[Scholl und Becker 2006]{scholl2006}
-Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution
-  procedures for simple assembly line balancing}.
+Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution procedures for simple assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 168(3):666--693.
 
 \bibitem[Vo{\ss} 2025]{voss2025}
-Vo{\ss}, S.-H., {Wichtige Regeln und Tipps zum Verfassen einer
-  Abschlussarbeit}.
+Vo{\ss}, S.-H., {Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit}.
 \newblock Berliner Hochschule f{\"u}r Technik, Fachbereich VI.
 \newblock Stand: 10.10.2025.
 

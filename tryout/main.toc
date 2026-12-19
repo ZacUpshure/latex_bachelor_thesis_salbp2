@@ -1,4 +1,4 @@
-\babel@toc {ngerman}{}\relax 
+\babel@toc {ngermanb}{}\relax 
 \contentsline {chapter}{\numberline {1}Einleitung}{2}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Theoretischer Hintergrund}{3}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Grundbegriffe und SALBP}{3}{section.2.1}%
@@ -28,10 +28,7 @@
 \contentsline {chapter}{\numberline {5}Ergebnisse}{25}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Testaufbau und Methodik}{25}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Ergebnisse}{26}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Misserfolge und Grenzen}{26}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Diskussion}{26}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Vergleich mit bestehenden Lösungen}{26}{section.5.5}%
-\contentsline {chapter}{\numberline {A}Angehängtes: Die Dateien des Pakets}{27}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Verwendete Bibliotheken}{27}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Verzeichnis der KI-Nutzung}{28}{section.A.2}%
-\contentsline {chapter}{Literatur- und Quellenverzeichnis}{29}{table.caption.23}%
+\contentsline {chapter}{\numberline {A}Angehängtes: Die Dateien des Pakets}{28}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Verwendete Bibliotheken}{28}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Verzeichnis der KI-Nutzung}{29}{section.A.2}%
+\contentsline {chapter}{Literatur- und Quellenverzeichnis}{30}{table.caption.22}%
