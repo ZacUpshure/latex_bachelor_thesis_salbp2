@@ -1,0 +1,64 @@
+\chapter{Zusammenfassung und Ausblick}
+In this thesis, SALBP-2 was covered with a fixed amount of stations
+with the objective to minimize the cycletime. 
+\\\\
+The question of wether the quality of the initial solution is 
+significantly impacting the outcome of solving SALBP-2 using the Simulated 
+Annealing Algorithm, was awnsered with a result that further affirms the 
+claims made by \cite[Abschn.~5.3.2--5.3.3]{scholl2006}. The research question 
+emerged directly from their findings about the same question regarding the 
+tabu search algorithm. Altough having several limitations by the way the 
+experiment was conducted, including the resources available to run the 
+experiment, size of instances and how some behaviors would change when 
+instances become larger, were not included within the trials. However it 
+still reflects this behavior in respect to the settings used in the 
+experiment. In two out of three cases the RPW initial solution comes up with a
+better result in SA, while RPW is having a larger projection over 
+the random initial solution, but during SA the projection is being 
+cought up, leaving a small advantage in the final result that 
+does not lead to a significant difference in quality of the final
+result after solving SALBP-2 with SA. The specific input values are n=50 
+tasks over 525 instances, with m=7 stations and a random seed of 42.
+And the numbers summarizing, in 325 cases RPW turned out to be better,
+while in 164 cases they are worse for SA than a random initial solution.
+In 36 cases they are even. The mean difference is 0.33\% in favor of the 
+RPW initial solution. The excecution was done with a python package that parses the \cite{otto2013}
+benchmark, builds the initial solutions for both RPW with a search over c and 
+a random initial solution, running SA with both start solutions in sequence via 
+a dedicated component conducting the experiment. 
+\\\\
+Some important chritizisms would be the very limited ways in which the code 
+could be written, using mostly pre-existing implementations, being 
+unflexable when it comes to building out features and expanding the 
+experiment. Most of the code could not be established withoud ai 
+generated scafolding, therefor a lot of implementations where intentionally 
+not included as part of this thesis, because it would not be an honest 
+contribution in this context. Hence it is important to note that the
+translation as mentioned multiple times in the chapter 5 (Abschnitt~\ref{sec:result})
+from theoretical concepts into code were by far the biggest challange.
+\\\\
+As part of the appendix, there could be a MIP solver implementation that could be 
+utilized as a reference point to show how far away the results are from the 
+actaul optima. The current MIP solver is entirely ai generated and also not used
+in the actual software, its commented out. partly because it would take too much
+time to calculate many instances together with the other algorithms.
+It was later decided to leave this component out. The Lower bound could serve as a 
+replacement for that, but the Lower bound does not consider any precedences 
+so it isnt actually garanteed that there is a feasable order that actually can
+reach that lower bound, which would be the absolute optimum, but there might be 
+instances that do not reach that, no matter in what order the tasks are assigned,
+so that was eventually dropped as well since then.
+Another valuable extension of the
+could be a more statistical evaluation with more vizualizations and 
+comparing instances, adding more parameters to the experiment, calculating
+more information from the results, leveraging the fact that so many instances
+were included in the experiment which could have been used to make a more in depth 
+analysis. Furthermore the part about assembly lines specifically for 
+automobile manufacturing was almost entirely left out throughout the 
+thesis. In real car manufacturing factories, there are 
+varying processing times \cite{suresh1994}, and sometimes tasks are being 
+processed in two stations simultanously \cite{mcmullen1998}. 
+building use cases that apply to car assembly lines would be a very 
+meaningful extension to this thesis, especially if it would be awnsering 
+a question that adds to the car related part of the title of the thesis,
+since there was such a lack of that in the current implementation and coverage.

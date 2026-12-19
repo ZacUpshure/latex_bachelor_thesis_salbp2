@@ -22,28 +22,22 @@ Abschnitt~\ref{sec:sa} und Abschnitt~\ref{sec:impl_sa} beschrieben.
     \centering
     \caption{Ablauf des Experiments}
     \label{tab:exp_ablauf}
-    \begin{minipage}[t]{0.48\linewidth}
-          \centering
-          \caption{Konfiguration des Experiments}
-          \label{tab:exp_config}
-          \begin{tabular}{@{}ll@{}}
-            \toprule
-            Parameter                & Wert \\
-            \midrule
-            Anzahl der Stationen     & $m = 7$ \\
-            Zufalls-Seed             & $\mathit{seed} = 42$ \\
-            \midrule
-            SA-Parameter             & $T_0 = 100$, $\alpha = 0{,}95$ \\
-                                     & $T_{min} = 0{,}001$, $L = 100$ \\
-            \midrule
-            Python-Version           & 3.13 \\
-            \midrule
-            Hardware (Prozessor)     & 2,4 GHz 8-Core Intel Core i9 \\
-            \bottomrule
-          \end{tabular}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.46\linewidth}
+    \begin{tabular}{@{}ll@{}}
+      \toprule
+      Parameter                & Wert \\
+      \midrule
+      Anzahl der Stationen     & $m = 7$ \\
+      Zufalls-Seed             & $\mathit{seed} = 42$ \\
+      \midrule
+      SA-Parameter             & $T_0 = 100$, $\alpha = 0{,}95$ \\
+                               & $T_{min} = 0{,}001$, $L = 100$ \\
+      \midrule
+      Python-Version           & 3.13 \\
+      \midrule
+      Hardware (Prozessor)     & 2,4 GHz 8-Core Intel Core i9 \\
+      \bottomrule
+    \end{tabular}
+\end{table}
         % EN: The objective of SALBP-2 as discussed throughout the entire thesis,
         % EN: is to minimize the cycletime. From that, can be concluded that smaller is better
         % EN: as a general way of meassuring to what extent the difference
@@ -61,8 +55,7 @@ Abschnitt~\ref{sec:sa} und Abschnitt~\ref{sec:impl_sa} beschrieben.
         sehen, wie der durchschnittliche Fall aussehen würde. Damit der Vergleich fair
         ist, werden beide Varianten auf derselben Instanz, mit demselben $m$ und derselben
         Anzahl an SA-Iterationen ausgeführt; nur die Startlösung unterscheidet sich. 
-    \end{minipage}
-\end{table}
+
 % EN: Structure of the experiment:
 % Tabelle~\ref{tab:exp_ablauf} zeigt den Ablauf des Experiments, der in
 % Abschnitt~\ref{sec:versuchsablauf} im Detail beschrieben ist.
@@ -130,14 +123,14 @@ der die zufällige Lösung erstellt, nicht optimal verlaufen.
 Selbst wenn hier nur ein Ausschnitt gezeigt ist (siehe Listing~\ref{lst:run_log}), zieht sich dieses Verhalten
 durch das komplette Experiment.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:run_log]
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | (*@\colorbox{yellow}{SA-Zufall | Start c=9258}@*) -> SA c=1818
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | SA-RPW    | Start c=1481 -> SA c=1481
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | (*@\colorbox{yellow}{SA-Zufall | Start c=6474}@*) -> SA c=1488
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
+... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
+... | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
+... | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
+... | instance_n=50_71 | (*@\colorbox{yellow}{SA-Zufall | Start c=9258}@*) -> SA c=1818
+... | instance_n=50_72 | SA-RPW    | Start c=1481 -> SA c=1481
+... | instance_n=50_72 | (*@\colorbox{yellow}{SA-Zufall | Start c=6474}@*) -> SA c=1488
+... | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
+... | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
 Die Startwerte, die zufällig generiert wurden, sind übermäßig groß im Vergleich zu
 den RPW-Startwerten. Das liegt, wie bereits im Implementierungskapitel
@@ -153,16 +146,11 @@ manche Verteilungen sind ziemlich disproportional, sodass man behaupten
 könnte, dass der Vergleich unfair ist (siehe Listing~\ref{lst:raw_zufall}).
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (SA-Zufall), label=lst:raw_zufall]
 ...  
-{  
-    "instance": "instance_n=50_1",
-    "variant": "SA-Zufall",
-    "initial_solution_c": 4787,
-    "initial_solution_a": [
-      [1, 3], [5, 10], [], [6], [2, 4], [9, 7, 15, 23, 11, 14, 21, 29, 30, 38, 48],
-      [8, 17, 22, 20, 12, 13, 16, 18, 27, 31, 26, 34, 44, 32, 25, 19, 28, 37, 35, 33, 40, 36, 41, 45, 24, 43, 46, 47, 50, 39, 49, 42 ]
-    ],
-  ...
-}
+[
+    [1, 3], [5, 10], [], [6], [2, 4], [9, 7, 15, 23, 11, 14, 21, 29, 30, 38, 48],
+    [8, 17, 22, 20, 12, 13, 16, 18, 27, 31, 26, 34, 44, 32, 25, 19, 28, 37, 35, 33, 40, 36, 41, 45, 24, 43, 46, 47, 50, 39, 49, 42 ]
+],
+...
 \end{lstlisting} 
 Vorne ist die Liste sichtbar schmal besetzt, manchmal sogar mit 0 Aufgaben pro Station,
 aber meist mit 1 bis 2 Aufgaben. Danach landet ein Großteil der Aufgaben in der letzten
@@ -174,20 +162,16 @@ in dem Algorithmus trotzdem darauf geachtet wird, dass die Stationen
 nach einem vorgegebenen Richtwert für die Taktzeit ausgeglichen werden (siehe Listing~\ref{lst:raw_rpw}).
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (SA-RPW), label=lst:raw_rpw]
 ...  
-{
-    "instance": "instance_n=50_2",
-    "variant": "SA-RPW",
-    "initial_solution_c": 810,
-    "initial_solution_a": [
-      [ 3, 2, 4, 1, 10, 6, 7 ],
-      [ 19, 5, 29, 36, 39, 42 ],
-      [ 20, 35, 23, 11, 24, 18, 28, 37 ],
-      [ 12, 13, 31 ],
-      [ 15, 8, 34, 46, 14, 16, 27 ],
-      [ 38, 41, 17, 9, 25, 22, 50 ],
-      [ 21, 33, 43, 40, 44, 45, 26, 47, 48, 49, 32, 30 ]],
-  ...
-}
+[
+    [ 3, 2, 4, 1, 10, 6, 7 ],
+    [ 19, 5, 29, 36, 39, 42 ],
+    [ 20, 35, 23, 11, 24, 18, 28, 37 ],
+    [ 12, 13, 31 ],
+    [ 15, 8, 34, 46, 14, 16, 27 ],
+    [ 38, 41, 17, 9, 25, 22, 50 ],
+    [ 21, 33, 43, 40, 44, 45, 26, 47, 48, 49, 32, 30 ]
+],
+...
 \end{lstlisting} 
 % EN: In this setting the RPW initial solution is leading in two out of three cases.
 In dieser Konfiguration liegt die RPW-Startlösung in fast zwei von drei Fällen
@@ -205,4 +189,4 @@ Tabu-Suche berichten, dass die Startlösung beim Lösen von SALBP-2 keinen
 nennenswerten Einfluss hat. Zumindest in dieser speziellen Konfiguration scheint
 das auch für SA der Fall zu sein. Das beantwortet den ersten Teil der
 Forschungsfrage; die Frage nach der Instanzgröße bleibt offen
-(Abschnitt~\ref{sec:result}).
+(Abschnitt~\ref{sec:result}). 

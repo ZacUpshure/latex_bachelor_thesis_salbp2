@@ -20,6 +20,10 @@ Helgeson, W.~B. und Birnie, D.~P., {Assembly line balancing using the ranked pos
 Kirkpatrick, S., Gelatt, C.~D., und Vecchi, M.~P., {Optimization by Simulated Annealing}.
 \newblock {\em Science}, 220(4598):671--680.
 
+\bibitem[McMullen und Frazier 1998]{mcmullen1998}
+McMullen, P.~R. und Frazier, G.~V., {Using simulated annealing to solve a multiobjective assembly line balancing problem with parallel workstations}.
+\newblock {\em International Journal of Production Research}, 36(10):2717--2741.
+
 \bibitem[Otto et~al. 2013]{otto2013}
 Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design for solution algorithms on the example of SALBPGen for assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 228(1):33--45.
@@ -32,6 +36,10 @@ Ritt, M. und Costa, A.~M., {Improved integer programming models for simple assem
 \bibitem[Scholl und Becker 2006]{scholl2006}
 Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution procedures for simple assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 168(3):666--693.
+
+\bibitem[Suresh und Sahu 1994]{suresh1994}
+Suresh, G. und Sahu, S., {Stochastic assembly line balancing using simulated annealing}.
+\newblock {\em International Journal of Production Research}, 32(8):1801--1810.
 
 \bibitem[Vo{\ss} 2025]{voss2025}
 Vo{\ss}, S.-H., {Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit}.
