@@ -14,7 +14,7 @@ Stationsbelegung $c = \max_k t(S_k)$. Bei SALBP-2
 Lösung heißt zulässig, wenn jede Aufgabe genau einer Station zugeordnet ist und
 keine Aufgabe auf einer früheren Station liegt als einer ihrer Vorgänger. Im Code
 werden die Stationen ab 0 gezählt, die letzte Station hat also den Index $m-1$.
-\\\\
+
 
 % EN: The Software is written in Python 3.13. and needs at least version 3.13
 % EN: to properly run the software. The implementation was 
@@ -154,7 +154,6 @@ class Instance:
 
 <end>
 \end{lstlisting}
-\newpage
 % EN: When reading the file into the parser, the file can be treadet as a 
 % EN: text file essentially. The headlines are marked with 
 % EN: the characters "`<"' and "`>"'. The parser iterates over the file line by
@@ -320,7 +319,6 @@ Positionsgewicht und nimmt von dort ab. Haben zwei Aufgaben dasselbe Gewicht, ko
 die kleinere Aufgabennummer zuerst. Sobald die Aufgaben sortiert sind, kann das
 Positionsgewicht verworfen werden. Der einzige Grund für die Berechnung des
 Positionsgewichts war, die Liste der Aufgaben nach diesem Wert sortieren zu können.
-\newpage
 % EN: From the ranked list which is stored in "`unassigned"' in this excerpt, the function
 % EN: uses greedy logic to assign the first task that still fits in the remaining time
 % EN: that is left until the station load surpasses c. Also its predecessors need to be 
@@ -386,7 +384,6 @@ verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}). Listing~\ref{lst:solve_sa
         if len(result) <= m: 
             return c, result
 \end{lstlisting}
-\newpage
 \subsection{Zufallsstart}
 
 
@@ -399,7 +396,7 @@ Positionsgewicht einer Aufgabe jedoch vollständig ignoriert. Das Experiment nut
 als schlechtere Vergleichsbasis für die RPW-Startlösung. Claude hat ein
 allgemeines Gerüst für die Funktionen \texttt{random\_order} und
 \texttt{random\_solver} vorgegeben, dessen Lücken selbst gefüllt wurden.
-\\\\
+
 % EN: random\_order builds a random topological order. In each iteration, only
 % EN: those tasks are available, that are not yet chosen but all of its predecessors were.
 % EN: Out of these tasks one is beeing picked. In order to calculate lo, a 
@@ -476,7 +473,7 @@ Außerdem ist später bei SA ein Unterschied zu beachten: Beim Zufallssolver rei
 es, dass \texttt{hi} immer $m-1$ ist, da die Nachfolger noch nicht zugewiesen sind.
 Bei SA sind sie jedoch bereits zugewiesen, daher darf eine Aufgabe nicht hinter
 einen Nachfolger verschoben werden.
-\\\\
+
 % EN: Essentially this approach produces an order first and then assigns the stations.
 % EN: if the task would be assigned directly to any random station. In conseqeunce
 % EN: the precedences would almost never match and it would lead to complications
@@ -485,12 +482,12 @@ Im Kern erzeugt dieser Ansatz zuerst eine Reihenfolge und weist dann die
 Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugewiesen, würden die Vorrangbeziehungen in der Folge fast nie passen, und das
 würde während SA zu Komplikationen führen.
-\\\\
+
 % EN: From that, random\_solver builds the list of stations, calculates c with the
 % EN: objective to the largest station load. 
 Daraus baut \texttt{random\_solver} die Liste der Stationen und berechnet $c$ mit
 der Zielfunktion als größte Stationsbelegung.
-\\\\
+
 % EN: And both RPW and Random use the same output format, in order to be used 
 % EN: interchangebly in SA. Empty stations are not a problem because 
 % EN: an empty station has a load of 0 and does not influence the 
@@ -513,6 +510,7 @@ bestimmt aber den Wert der Taktzeit, deshalb verursachen einige dieser zufällig
 belegten Stationen sehr hohe Werte für $c$.
 \newpage
 \section{Simulated Annealing}
+\label{sec:impl_sa}
 
 % EN: SA is moving a task to another station over and over again, 
 % EN: if the result improved or remained the same, the change gets applied. 
@@ -524,7 +522,7 @@ Eine so veränderte Lösung wird als Nachbar bezeichnet. Wie oft schlechtere
 Nachbarn angenommen werden, steuert die Temperatur $T$: Eine Verschlechterung um
 $\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen \cite{kirkpatrick1983}
 (siehe Abschnitt~\ref{sec:sa}).
-\\\\
+
 % EN: The objective function calculates the station load of every station,
 % EN: with the largest load being c.
 Die Zielfunktion berechnet die Belegung jeder Station, wobei die größte Belegung
@@ -550,7 +548,7 @@ Unterschied, dass \texttt{hi} nicht mehr die letzte Station $m-1$ ist, sondern d
 niedrigste Station ihrer Nachfolger. Wie erwähnt, kann die Aufgabe nicht hinter einen
 Nachfolger verschoben werden, da die Aufgaben über die Startlösung bereits
 vollständig zugewiesen sind.
-\\\\
+
 % EN: For instance, if there is a task that has predecessors on station 1 and 2,
 % EN: and successors on 5 and 6, then the task is allowed to be assigned in 
 % EN: 2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
@@ -601,7 +599,6 @@ Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleib
                 current = candidate
                 current_score = candidate_score
 \end{lstlisting}
-\newpage
 % EN: The new best solution that occured so far is being saved to remember.
 % EN: And whatever value was the best score in the end, will be returned.
 Die bisher beste Lösung wird gespeichert, um sie sich zu merken. Und welcher Wert
@@ -636,7 +633,7 @@ Dass \texttt{lo} und \texttt{hi} zuerst berechnet werden, stellt sicher, dass je
 neue Station erlaubt ist. Außerdem wird die bisher beste Lösung getrennt vom
 Ablauf gespeichert, da die aktuelle Lösung schlechter werden darf, die
 Gesamtlösung aber nicht.
-\\\\
+
 % EN: An example of a run would be T falling from 100 down to 0,001
 % EN: within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
 % EN: There are a few things too keep in mind, because the implementation 
@@ -682,6 +679,7 @@ liefern, und SA kann ziellos umherwandern. Würde SA gleichzeitig die übrigen
 Stationsbelegungen berücksichtigen, ließe sich das vermeiden.
 \newpage
 \section{Versuchsablauf}
+\label{sec:versuchsablauf}
 \subsection{experiment\_runner}
 % EN: The software uses the experiment\_runner component
 % EN: to actaully conduct the experiment, by having a sequence of calling
@@ -699,7 +697,7 @@ Komponente \texttt{pipeline\_controller}. Wichtig als Abgrenzung ist, dass die
 Komponente noch keine Berechnungen mit dem Ergebnis durchführt; das geschieht in
 der Komponente \texttt{evaluation\_job}. Der Experiment Runner führt nur das
 Experiment aus und sammelt das Ergebnis.
-\\\\
+
 % EN: experiment\_runner starts with building the two initial solutions
 % EN: using the rpw\_solver and the random\_solver. With the resutls that 
 % EN: they return, experiment\_runner executes SA two times in a row,
@@ -746,7 +744,7 @@ Die Forschungsfrage wird durch die Daten der Auswertung beantwortet. Sie
 betrachtet einfach, wie oft das Ergebnis mit einer vorab optimierten Startlösung
 nach dem RPW-Verfahren besser ist als mit der zufälligen Startlösung. Und wie
 bereits festgelegt, bedeutet besser eine kürzere Taktzeit.
-\\\\
+
 % EN: In every instance, the results of c are being compared, 
 % EN: from using SA with RPW and Random initial solution, side by side.
 Für jede Instanz werden die Ergebnisse für $c$ aus SA mit RPW-Startlösung und mit
@@ -760,7 +758,6 @@ zufälliger Startlösung nebeneinandergestellt und verglichen (siehe Listing~\re
         })
     return rows
 \end{lstlisting}
-\newpage
 % EN: As mentioned above the evaluation calculates by how many percent the RPW 
 % EN: based solutions was better, equal or worse.
 % EN: For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
@@ -814,7 +811,7 @@ in die Implementierung übertragen ließ.
 Viele Komponenten wurden auf einem KI-Gerüst aufgebaut, das Claude oder Gemini
 erzeugt hatte, sowie auf einigen bereits existierenden Implementierungen von
 GeeksforGeeks oder DataCamp, die anschließend angepasst wurden.
-\\\\
+
 % EN: Within the AI sources, queries repeadetly appeared like
 % EN: making a correct statement about a theoretical outcome but 
 % EN: not writing how that outcome is practically calculated or achieved.
@@ -827,7 +824,7 @@ dieses Ergebnis praktisch berechnet oder erreicht wird.
 Sobald Claude ein offenes Gerüst oder Hinweise dazu gab, wie die Struktur zur
 Lösung eines bestimmten Problems aussieht, waren die zugrunde liegenden
 Berechnungen recht schnell gelöst.
-\\\\
+
 % EN: Some examples are about the parser component, Claude provided a scaffold for
 % EN: opening the file and two tasks that were related. The idea of the variable 
 % EN: that stores the current section as well as the entire rest of the parser
@@ -895,7 +892,7 @@ könnte, obwohl nur 7 verfügbar sind, und die Schleife wäre nach der ersten
 Iteration beendet. Eigentlich nötig war \texttt{len(ergebnis) <= m}, denn damit
 eine Liste zulässig ist, darf sie höchstens so viele Stationen verwenden, wie
 verfügbar sind.
-\\\\
+
 % EN: throughout the implementatoin process, a multitude of such misunderstandings
 % EN: and hidden followup mistakes happened, but there are some general patterns
 % EN: that can be established when looking at the documented process of 
@@ -906,7 +903,7 @@ Missverständnisse und versteckter Folgefehler auf. Es lassen sich jedoch einige
 allgemeine Muster feststellen, wenn man den dokumentierten Prozess betrachtet,
 in dem Lösungen gefunden und theoretische Konzepte durchdrungen wurden und wie
 sie sich in die Implementierung übertragen lassen.
-\\\\
+
 % EN: 1. most implementations did not come from scratch, they usually had to be
 % EN: guided. So there was a notable reaccuring problem with translating concepts.
 % EN: 2. if something came to mind, the idea was usually correct, but as seen

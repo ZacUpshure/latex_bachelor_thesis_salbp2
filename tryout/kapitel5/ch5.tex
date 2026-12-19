@@ -2,121 +2,159 @@
 
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
-The experiment is specifically made for the instances 
-of the otto-benchmark specifically the ones with n=50 stations. 
-That number of stations were chosen because of the weighing the 
-worload that the mashine has to perform since the expense grows with 
-larger instances but also not having them too small since most optimizations
-would probably not be measurable in a meaningfull way. 
-\\\\
-This is the exact configuration used in the final conduct of the experiment:
+% EN: The experiment is specifically made for the instances
+% EN: of the otto-benchmark specifically the ones with n=50 stations.
+% EN: That number of stations were chosen because of the weighing the
+% EN: worload that the mashine has to perform since the expense grows with
+% EN: larger instances but also not having them too small since most optimizations
+% EN: would probably not be measurable in a meaningfull way.
+Das Experiment ist speziell für die Instanzen des Otto-Benchmarks
+\cite{otto2013} gemacht, speziell für die mit $n=50$ Aufgaben. Diese
+Instanzgröße wurde gewählt, um den Arbeitsaufwand, den die Maschine leisten muss,
+abzuwägen, da der Aufwand mit größeren Instanzen wächst, die Instanzen aber auch
+nicht zu klein zu haben, da die meisten Optimierungen dann wahrscheinlich nicht auf
+sinnvolle Weise messbar wären. Der Datensatz umfasst 525 Instanzen dieser Größe.
+
+% EN: This is the exact configuration used in the final conduct of the experiment:
+Tabelle~\ref{tab:exp_config} zeigt die genaue Konfiguration, die bei der finalen
+Durchführung des Experiments verwendet wurde. Die SA-Parameter sind in
+Abschnitt~\ref{sec:sa} und Abschnitt~\ref{sec:impl_sa} beschrieben.
 \begin{table}[htbp]
   \centering
-  \caption{Konfiguration}
+  \caption{Konfiguration des Experiments}
   \label{tab:exp_config}
-  \begin{tabular}{@{}llp{6.5cm}@{}}
+  \begin{tabular}{@{}ll@{}}
     \toprule
-    Parameter  & Value        \\
+    Parameter                & Wert \\
     \midrule
-    number of stations      & m = 7 \\
-    random seed             & seed = 42   \\
+    Anzahl der Stationen     & $m = 7$ \\
+    Zufalls-Seed             & $\mathit{seed} = 42$ \\
     \midrule
-    SA parameters             & $T_0=100$, $\alpha=0,95$   \\
-    & $T_{min} = 0,001$, L = 100   \\
+    SA-Parameter             & $T_0 = 100$, $\alpha = 0{,}95$ \\
+                             & $T_{min} = 0{,}001$, $L = 100$ \\
     \midrule
-    python version             & 3.13   \\
+    Python-Version           & 3.13 \\
     \midrule
-    hardware (processor)            & 2,4 GHz 8-Core Intel Core i9 \\
+    Hardware (Prozessor)     & 2,4 GHz 8-Core Intel Core i9 \\
     \bottomrule
   \end{tabular}
 \end{table}
-\\
-The objective of SALBP-2 as discussed throughout the entire thesis,
-is to minimize the cycletime. From that, can be concluded that smaller is better
-as a general way of meassuring to what extent the difference 
-has an effect on the quality of outcome. This way, a simple way of looking at the 
-results is to look at wether the optimized solution using the SA algorithm
-is better, equal or worse in comparison to the random solution. In addition,
-calculating a mean difference, to see what the average case would be.
-\\\\
-Structure of the experiment:
+
+% EN: The objective of SALBP-2 as discussed throughout the entire thesis,
+% EN: is to minimize the cycletime. From that, can be concluded that smaller is better
+% EN: as a general way of meassuring to what extent the difference
+% EN: has an effect on the quality of outcome. This way, a simple way of looking at the
+% EN: results is to look at wether the optimized solution using the SA algorithm
+% EN: is better, equal or worse in comparison to the random solution. In addition,
+% EN: calculating a mean difference, to see what the average case would be.
+Das Ziel von SALBP-2 ist, wie in der gesamten Arbeit besprochen, die Taktzeit zu
+minimieren (Abschnitt~\ref{subsec:salbp2}). Daraus lässt sich schließen, dass
+kleiner besser ist, als allgemeine Art zu messen, in welchem Ausmaß der Unterschied
+eine Auswirkung auf die Qualität des Ergebnisses hat. Auf diese Weise ist eine
+einfache Art, die Ergebnisse zu betrachten, zu schauen, ob die Lösung von SA mit
+RPW-Startlösung besser, gleich oder schlechter ist im Vergleich zur Lösung von SA
+mit zufälliger Startlösung. Zusätzlich wird eine mittlere Differenz berechnet, um zu
+sehen, wie der durchschnittliche Fall aussehen würde. Damit der Vergleich fair
+ist, werden beide Varianten auf derselben Instanz, mit demselben $m$ und derselben
+Anzahl an SA-Iterationen ausgeführt; nur die Startlösung unterscheidet sich.
+
+% EN: Structure of the experiment:
+Tabelle~\ref{tab:exp_ablauf} zeigt den Ablauf des Experiments, der in
+Abschnitt~\ref{sec:versuchsablauf} im Detail beschrieben ist.
 \begin{table}[htbp]
     \centering
+    \caption{Ablauf des Experiments}
+    \label{tab:exp_ablauf}
     \begin{minipage}[t]{0.48\linewidth}
-        Collecting information:
+        % EN: Collecting information:
+        Informationen sammeln:
         \begin{enumerate}
-            \item build rpw and random initial solution
-            \item runnning SA with each initial solution
-            \item validating the solutions
-            \item store both results
+            % EN: \item build rpw and random initial solution
+            % EN: \item runnning SA with each initial solution
+            % EN: \item validating the solutions
+            % EN: \item store both results
+            \item RPW- und zufällige Startlösung erstellen
+            \item SA mit jeder Startlösung ausführen
+            \item die Lösungen auf Zulässigkeit prüfen
+            \item beide Ergebnisse speichern
         \end{enumerate}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
-        Evaluating:
+        % EN: Evaluating:
+        Auswerten:
         \begin{enumerate}
-            \item comparing c values with and without rpw-start
-            \item calculating by how many percent is RPW better then, equal or worse
+            % EN: \item comparing c values with and without rpw-start
+            % EN: \item calculating by how many percent is RPW better then, equal or worse
+            \item $c$-Werte mit und ohne RPW-Start vergleichen
+            \item zählen, wie oft RPW besser, gleich oder schlechter ist, und
+                  berechnen, um wie viel Prozent RPW im Mittel besser ist
         \end{enumerate}
     \end{minipage}
 \end{table}
-\newpage
+
 \section{Ergebnisse}
 \label{sec:result}
-\begin{lstlisting}[language=python, caption=summary\_json]
-{
-  "config": {
-    "m": 7,
-    "seed": 42,
-  },
-  "summary": {
-    "rpw_better": 325,
-    "rpw_worse": 164,
-    "equal": 36,
-    "mean_diff_percent": 0.33148104837923836
-  }
-}
-\end{lstlisting}
-The result reveals that within the experiment the rpw initial solution
-delivered a shorter cycletime a lot more often then random did, 
-but the difference of the projection is rather small.
+% EN: (Listing summary_json mit dem Inhalt von summary.json entfernt, da
+% EN: Tabelle tab:results dieselben Werte zeigt.)
+% EN: The result reveals that within the experiment the rpw initial solution
+% EN: delivered a shorter cycletime a lot more often then random did,
+% EN: but the difference of the projection is rather small.
+Tabelle~\ref{tab:results} zeigt die Ergebnisse über alle 525 Instanzen. Das
+Ergebnis zeigt, dass innerhalb des Experiments die RPW-Startlösung deutlich öfter
+eine kürzere Taktzeit geliefert hat als die zufällige, aber der Unterschied ist eher
+klein.
 \begin{table}[htbp]
   \centering
-  \caption{Konfiguration}
-  \label{tab:exp_config}
-  \begin{tabular}{@{}lllp{6.5cm}@{}}
+  \caption{Ergebnisse des Experiments (525 Instanzen, $m=7$)}
+  \label{tab:results}
+  \begin{tabular}{@{}lrr@{}}
     \toprule
-    & Anzahl  & Anteil        \\
+                                & Anzahl & Anteil \\
     \midrule
-    RPW besser                  & 325 & 61,9 \% \\
-    RPW schlechter              & 164 & 31,2 \% \\
-    gleich                      & 36  & 6,9 \%  \\
+    RPW besser                  & 325 & 61,9\,\% \\
+    RPW schlechter              & 164 & 31,2\,\% \\
+    gleich                      & 36  & 6,9\,\%  \\
     \midrule
-    Mittlere Differenz: 0,33\%   \\
-    zugunsten von RPW   \\
+    \multicolumn{3}{@{}l}{Mittlere Differenz: 0,33\,\% zugunsten von RPW} \\
     \bottomrule
   \end{tabular}
 \end{table}
-In this setting the RPW initial solution is leading in two out of three cases.
-\\\\
-So in relation to the literature, the results seem to affirm the statements of
-Scholl and Becker that the initial solution does not have a significant impact
-in solving SALBP-2. At least in this specific setting, it 
-does not seem to be the case. Which also awnsers the research question conclusively.
-\\\\   
-Some important limits to keep in mind: within the entire experiment there is only
-one seed used across all components during one run at a time. This can limit 
-the flexability of how the results are reproducable, and there is als not a
-known variation to it. The experiment also only looks at instances that 
-have exactly n=50 tasks, which means that in what way a behavior would change 
-if instances become larger or smaller, are not taken into account. The lower
-bound and the MIP solver have not been used in the experiment, as a referencepoint.
-  
+
 \section{Misserfolge und Grenzen}
 \label{sec:failed_lim}
+% EN: Some important limits to keep in mind: within the entire experiment there is only
+% EN: one seed used across all components during one run at a time. This can limit
+% EN: the flexability of how the results are reproducable, and there is als not a
+% EN: known variation to it. The experiment also only looks at instances that
+% EN: have exactly n=50 tasks, which means that in what way a behavior would change
+% EN: if instances become larger or smaller, are not taken into account. The lower
+% EN: bound and the MIP solver have not been used in the experiment, as a referencepoint.
+Einige wichtige Grenzen, die man im Kopf behalten sollte: Im gesamten Experiment
+wird nur ein Seed für alle Komponenten während eines Laufs verwendet. Der feste
+Seed macht die Läufe zwar reproduzierbar, aber es ist keine Streuung über
+verschiedene Seeds bekannt. Das Experiment betrachtet außerdem nur Instanzen, die
+genau $n=50$ Aufgaben haben, was bedeutet, dass nicht berücksichtigt wird, auf
+welche Weise sich ein Verhalten ändern würde, wenn Instanzen größer oder kleiner
+werden. Die untere Schranke und der MIP-Solver (Abschnitt~\ref{sec:mip}) wurden
+im Experiment nicht als Referenzpunkt verwendet.
 
 \section{Diskussion}
 \label{sec:discuss}
+% EN: In this setting the RPW initial solution is leading in two out of three cases.
+In dieser Konfiguration liegt die RPW-Startlösung in fast zwei von drei Fällen
+vorne. Mit einer mittleren Differenz von 0,33\,\% ist der Vorteil jedoch klein.
 
 \section{Vergleich mit bestehenden Lösungen}
 \label{sec:compair}
+% EN: So in relation to the literature, the results seem to affirm the statements of
+% EN: Scholl and Becker that the initial solution does not have a significant impact
+% EN: in solving SALBP-2. At least in this specific setting, it
+% EN: does not seem to be the case. Which also awnsers the research question conclusively.
+Im Verhältnis zur Literatur scheinen die Ergebnisse also die Aussagen von Scholl und
+Becker \cite[Abschn.~5.3.2--5.3.3]{scholl2006} zu bestätigen, die für die
+Tabu-Suche berichten, dass die Startlösung beim Lösen von SALBP-2 keinen
+nennenswerten Einfluss hat. Zumindest in dieser speziellen Konfiguration scheint
+das auch für SA der Fall zu sein. Das beantwortet den ersten Teil der
+Forschungsfrage; die Frage nach der Instanzgröße bleibt offen
+(Abschnitt~\ref{sec:failed_lim}).

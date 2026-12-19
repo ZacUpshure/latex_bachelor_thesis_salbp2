@@ -1,4 +1,4 @@
-\babel@toc {ngermanb}{}\relax 
+\babel@toc {ngerman}{}\relax 
 \contentsline {chapter}{\numberline {1}Einleitung}{2}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Theoretischer Hintergrund}{3}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Grundbegriffe und SALBP}{3}{section.2.1}%
@@ -8,30 +8,30 @@
 \contentsline {paragraph}{Problemstellung.}{4}{section*.10}%
 \contentsline {section}{\numberline {2.2}Ranked Positional Weight - RPW }{5}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Simulated Annealing - SA}{6}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Exakte Verfahren \& MIP Modell}{7}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Grundlegendes Modell für SALBP}{7}{subsection.2.4.1}%
-\contentsline {chapter}{\numberline {3}Konzeptionierung und Entwurf}{9}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Anforderungen}{9}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Entwurf und Systemarchitektur}{9}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Argumentation und Begründung für Design-Entscheidungen}{9}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Implementierung}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Übersicht der technischen Realisierung}{12}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Parser \& Instanz Klasse}{13}{section.4.2}%
+\contentsline {section}{\numberline {2.4}Exakte Verfahren \& MIP Modell}{8}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Grundlegendes Modell für SALBP}{8}{subsection.2.4.1}%
+\contentsline {chapter}{\numberline {3}Konzeptionierung und Entwurf}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Anforderungen}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Entwurf und Systemarchitektur}{10}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Argumentation und Begründung für Design-Entscheidungen}{11}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Implementierung}{13}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Übersicht der technischen Realisierung}{13}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Parser \& Instanz Klasse}{14}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Startlösungen}{16}{section.4.3}%
 \contentsline {subsection}{\numberline {4.3.1}RPW Solver mit Suche über $c$}{16}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Zufallsstart}{18}{subsection.4.3.2}%
-\contentsline {section}{\numberline {4.4}Simulated Annealing}{20}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Versuchsablauf}{23}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}experiment\_runner}{23}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}evaluation\_job}{23}{subsection.4.5.2}%
-\contentsline {section}{\numberline {4.6}Herausforderungen}{25}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Ergebnisse}{27}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Testaufbau und Methodik}{27}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Ergebnisse}{28}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Misserfolge und Grenzen}{28}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Diskussion}{28}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Vergleich mit bestehenden Lösungen}{28}{section.5.5}%
-\contentsline {chapter}{\numberline {A}Angehängtes: Die Dateien des Pakets}{29}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Verwendete Bibliotheken}{29}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Verzeichnis der KI-Nutzung}{30}{section.A.2}%
-\contentsline {chapter}{Literatur- und Quellenverzeichnis}{31}{table.caption.23}%
+\contentsline {subsection}{\numberline {4.3.2}Zufallsstart}{17}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Simulated Annealing}{19}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Versuchsablauf}{21}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}experiment\_runner}{21}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}evaluation\_job}{21}{subsection.4.5.2}%
+\contentsline {section}{\numberline {4.6}Herausforderungen}{23}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Ergebnisse}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Testaufbau und Methodik}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Ergebnisse}{26}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Misserfolge und Grenzen}{26}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Diskussion}{26}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Vergleich mit bestehenden Lösungen}{26}{section.5.5}%
+\contentsline {chapter}{\numberline {A}Angehängtes: Die Dateien des Pakets}{27}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Verwendete Bibliotheken}{27}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Verzeichnis der KI-Nutzung}{28}{section.A.2}%
+\contentsline {chapter}{Literatur- und Quellenverzeichnis}{29}{table.caption.23}%

@@ -94,8 +94,6 @@ vollständig KI-generiert ist, wird sie in den Experimenten nicht verwendet
     \node[leaf, left=0.4cm of sa]             (rpw) {RPW\\Solver};
     \node[leaf, left=0.4cm of rpw]            (rnd) {Zufalls-\\Solver};
     \node[leaf, right=0.4cm of sa, dashed, draw=gray, text=gray] (mip) {MIP\\Solver\\(nicht verwendet)};
-    \node[draw, dashed, rounded corners, inner sep=4pt, fit=(rnd)(rpw)(sa)(mip),
-          label={[note]below:Solver interface}] {};                           % NEU
 
     % Kanten
     \draw[flow] (data)   -- (parser);
@@ -118,53 +116,49 @@ vollständig KI-generiert ist, wird sie in den Experimenten nicht verwendet
 \ki[AXEA-X7NV-IUTT-YU7D]{K05}
 \section{Argumentation und Begründung für Design-Entscheidungen}
 Tabelle~\ref{tab:ordnerstruktur} zeigt die Ordnerstruktur des Pakets.
+% EN: The components are partially derived from the requirements
+% EN: that the research question of the thesis is demanding.
+% EN: As established in the theory chapter, the main
+% EN: information that is examined in the proposed
+% EN: experiment, is the difference in quality of the
+% EN: initial solution. Therefore the the idea to
+% EN: require interchangble initial solutions came to mind.
+% EN: The hybrid of RPW and SA, would be advantageous,
+% EN: because it can be implemented well in python and
+% EN: it has clear examples in literature that can be cited.
+% EN: The MIP solver is less part of what the paper is
+% EN: examining, and was planned as a tool to see how well the heuristic
+% EN: solution compares to an exact one. It is not used in the
+% EN: experiments (see appendix and outlook).
+Die Komponenten leiten sich teilweise aus den Anforderungen ab,
+die die Forschungsfrage der Arbeit stellt. Wie im Theoriekapitel
+festgehalten, ist die wesentliche Information, die im vorgeschlagenen
+Experiment untersucht wird, der Qualitätsunterschied der Startlösung.
+Daher entstand die Idee, austauschbare Startlösungen vorzusehen.
+Die Kombination aus RPW und SA ist vorteilhaft, weil sie sich gut in
+Python umsetzen lässt und es klare Beispiele in der Literatur gibt,
+die zitiert werden können. Der MIP-Solver ist weniger Teil dessen, was
+die Arbeit untersucht, und war als Werkzeug vorgesehen, um zu sehen, wie
+gut die heuristische Lösung im Vergleich zu einer exakten abschneidet.
+In den Experimenten wird er nicht verwendet (siehe Ausblick).
+
+
 \begin{table}[htbp]
     \centering
-    \begin{minipage}[t]{0.48\linewidth}
-        % EN: The components are partially derived from the requirements
-        % EN: that the research question of the thesis is demanding.
-        % EN: As established in the theory chapter, the main
-        % EN: information that is examined in the proposed
-        % EN: experiment, is the difference in quality of the
-        % EN: initial solution. Therefore the the idea to
-        % EN: require interchangble initial solutions came to mind.
-        % EN: The hybrid of RPW and SA, would be advantageous,
-        % EN: because it can be implemented well in python and
-        % EN: it has clear examples in literature that can be cited.
-        % EN: The MIP solver is less part of what the paper is
-        % EN: examining, and was planned as a tool to see how well the heuristic
-        % EN: solution compares to an exact one. It is not used in the
-        % EN: experiments (see appendix and outlook).
-        Die Komponenten leiten sich teilweise aus den Anforderungen ab,
-        die die Forschungsfrage der Arbeit stellt. Wie im Theoriekapitel
-        festgehalten, ist die wesentliche Information, die im vorgeschlagenen
-        Experiment untersucht wird, der Qualitätsunterschied der Startlösung.
-        Daher entstand die Idee, austauschbare Startlösungen vorzusehen.
-        Die Kombination aus RPW und SA ist vorteilhaft, weil sie sich gut in
-        Python umsetzen lässt und es klare Beispiele in der Literatur gibt,
-        die zitiert werden können. Der MIP-Solver ist weniger Teil dessen, was
-        die Arbeit untersucht, und war als Werkzeug vorgesehen, um zu sehen, wie
-        gut die heuristische Lösung im Vergleich zu einer exakten abschneidet.
-        In den Experimenten wird er nicht verwendet (siehe Ausblick).
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.46\linewidth}
-        % \centering
-        \caption{Ordnerstruktur}
-        \label{tab:ordnerstruktur}
-        \begin{tabularx}{\linewidth}{@{}lX@{}}
-            \toprule
-            Ordner          & Funktion                       \\
-            \midrule
-            data/           & Parser, Instanz, Vorranggraph  \\
-            solvers/        & RPW, random, SA, MIP (nicht verwendet) \\
-            experiment/     & Runner, Config                 \\
-            evaluation/     & Auswertung, Metriken           \\
-            export/         & Exporter, Log                  \\
-            pipeline/       & Ochestration                   \\
-            \bottomrule
-        \end{tabularx}
-    \end{minipage}
+    \caption{Ordnerstruktur}
+    \label{tab:ordnerstruktur}
+    \begin{tabularx}{0.7\linewidth}{@{}lX@{}}
+        \toprule
+        Ordner          & Funktion                       \\
+        \midrule
+        data/           & Parser, Instanz, Vorranggraph  \\
+        solvers/        & RPW, random, SA, MIP (nicht verwendet) \\
+        experiment/     & Runner, Config                 \\
+        evaluation/     & Auswertung, Metriken           \\
+        export/         & Exporter, Log                  \\
+        pipeline/       & Orchestrierung                   \\
+        \bottomrule
+    \end{tabularx}
 \end{table}
 % EN: In order to have any algorithm work on the imported data,
 % EN: the software needs a datastructre to process and apply the

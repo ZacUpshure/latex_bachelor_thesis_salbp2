@@ -119,3 +119,21 @@
 % Verweist auf das Verzeichnis der KI-Nutzung im Anhang (Repository bachelor_thesis_salbp2_ai_sources)
 \newcommand{\ki}[2][]{[KI:~\hyperlink{ki:#2}{#2}\if\relax\detokenize{#1}\relax\else, #1\fi]}
 \newcommand{\kitarget}[1]{\hypertarget{ki:#1}{#1}}
+
+%% ---------------------------------------------------------------
+%% Layout (19.12.2026)
+%% ---------------------------------------------------------------
+% Absätze durch Abstand trennen statt durch \\ (parindent ist 0)
+\setlength{\parskip}{0.5\baselineskip plus 2pt minus 1pt}
+% Seiten nicht künstlich strecken, dadurch keine großen Lücken mitten im Text
+\raggedbottom
+% Gleitobjekte (Abbildungen, Tabellen) bleiben in ihrem Abschnitt
+\usepackage[section]{placeins}
+% Listings nicht über einen Seitenumbruch teilen
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{lstlisting}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{lstlisting}{\end{minipage}\par}
+% weniger Warnungen zu Witwen und Waisen (einzelne Zeilen am Seitenrand)
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
