@@ -1,0 +1,122 @@
+\chapter{Ergebnisse}
+
+\section{Testaufbau und Methodik}
+\label{sec:test_method}
+The experiment is specifically made for the instances 
+of the otto-benchmark specifically the ones with n=50 stations. 
+That number of stations were chosen because of the weighing the 
+worload that the mashine has to perform since the expense grows with 
+larger instances but also not having them too small since most optimizations
+would probably not be measurable in a meaningfull way. 
+\\\\
+This is the exact configuration used in the final conduct of the experiment:
+\begin{table}[htbp]
+  \centering
+  \caption{Konfiguration}
+  \label{tab:exp_config}
+  \begin{tabular}{@{}llp{6.5cm}@{}}
+    \toprule
+    Parameter  & Value        \\
+    \midrule
+    number of stations      & m = 7 \\
+    random seed             & seed = 42   \\
+    \midrule
+    SA parameters             & $T_0=100$, $\alpha=0,95$   \\
+    & $T_{min} = 0,001$, L = 100   \\
+    \midrule
+    python version             & 3.13   \\
+    \midrule
+    hardware (processor)            & 2,4 GHz 8-Core Intel Core i9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\\
+The objective of SALBP-2 as discussed throughout the entire thesis,
+is to minimize the cycletime. From that, can be concluded that smaller is better
+as a general way of meassuring to what extent the difference 
+has an effect on the quality of outcome. This way, a simple way of looking at the 
+results is to look at wether the optimized solution using the SA algorithm
+is better, equal or worse in comparison to the random solution. In addition,
+calculating a mean difference, to see what the average case would be.
+\\\\
+Structure of the experiment:
+\begin{table}[htbp]
+    \centering
+    \begin{minipage}[t]{0.48\linewidth}
+        Collecting information:
+        \begin{enumerate}
+            \item build rpw and random initial solution
+            \item runnning SA with each initial solution
+            \item validating the solutions
+            \item store both results
+        \end{enumerate}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.46\linewidth}
+        Evaluating:
+        \begin{enumerate}
+            \item comparing c values with and without rpw-start
+            \item calculating by how many percent is RPW better then, equal or worse
+        \end{enumerate}
+    \end{minipage}
+\end{table}
+\newpage
+\section{Ergebnisse}
+\label{sec:result}
+\begin{lstlisting}[language=python, caption=summary\_json]
+{
+  "config": {
+    "m": 7,
+    "seed": 42,
+  },
+  "summary": {
+    "rpw_better": 325,
+    "rpw_worse": 164,
+    "equal": 36,
+    "mean_diff_percent": 0.33148104837923836
+  }
+}
+\end{lstlisting}
+The result reveals that within the experiment the rpw initial solution
+delivered a shorter cycletime a lot more often then random did, 
+but the difference of the projection is rather small.
+\begin{table}[htbp]
+  \centering
+  \caption{Konfiguration}
+  \label{tab:exp_config}
+  \begin{tabular}{@{}lllp{6.5cm}@{}}
+    \toprule
+    & Anzahl  & Anteil        \\
+    \midrule
+    RPW besser                  & 325 & 61,9 \% \\
+    RPW schlechter              & 164 & 31,2 \% \\
+    gleich                      & 36  & 6,9 \%  \\
+    \midrule
+    Mittlere Differenz: 0,33\%   \\
+    zugunsten von RPW   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+In this setting the RPW initial solution is leading in two out of three cases.
+\\\\
+So in relation to the literature, the results seem to affirm the statements of
+Scholl and Becker that the initial solution does not have a significant impact
+in solving SALBP-2. At least in this specific setting, it 
+does not seem to be the case. Which also awnsers the research question conclusively.
+\\\\   
+Some important limits to keep in mind: within the entire experiment there is only
+one seed used across all components during one run at a time. This can limit 
+the flexability of how the results are reproducable, and there is als not a
+known variation to it. The experiment also only looks at instances that 
+have exactly n=50 tasks, which means that in what way a behavior would change 
+if instances become larger or smaller, are not taken into account. The lower
+bound and the MIP solver have not been used in the experiment, as a referencepoint.
+  
+\section{Misserfolge und Grenzen}
+\label{sec:failed_lim}
+
+\section{Diskussion}
+\label{sec:discuss}
+
+\section{Vergleich mit bestehenden Lösungen}
+\label{sec:compair}
