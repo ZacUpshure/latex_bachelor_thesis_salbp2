@@ -91,7 +91,6 @@ Pipeline ist oft nur eine Abfolge von Aufgaben, die ausgeführt werden, und gena
 das ist hier der Fall.
 Grundsätzlich verlief der Entwicklungsprozess von unten nach oben: beginnend mit
 den einzelnen Komponenten und anschließend aufbauend bis zur Orchestrierungsschicht.
-\newpage
 \section{Parser \& Instanz Klasse}  
 % EN: most of the decisions where pretty straight foward when it comes to choosing 
 % EN: the types, but the task time and the precedence relations had an important
@@ -384,6 +383,7 @@ verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}). Listing~\ref{lst:solve_sa
         if len(result) <= m: 
             return c, result
 \end{lstlisting}
+\newpage
 \subsection{Zufallsstart}
 \label{subsec:zufallsstart}
 
@@ -509,7 +509,6 @@ dieser speziellen Art, Stationen zufällig zu wählen: Manche Stationen erhalten
 viele Aufgaben, andere weniger oder gar keine. Die am stärksten belegte Station
 bestimmt aber den Wert der Taktzeit, deshalb verursachen einige dieser zufällig
 belegten Stationen sehr hohe Werte für $c$.
-\newpage
 \section{Simulated Annealing}
 \label{sec:impl_sa}
 
@@ -678,7 +677,6 @@ Aktuell hat SA das Ziel, sich auf die größte Stationsbelegung zu konzentrieren
 da diese $c$ ist. Dadurch findet SA viele Schritte, die gleich gute Ergebnisse
 liefern, und SA kann ziellos umherwandern. Würde SA gleichzeitig die übrigen
 Stationsbelegungen berücksichtigen, ließe sich das vermeiden.
-\newpage
 \section{Versuchsablauf}
 \label{sec:versuchsablauf}
 \subsection{experiment\_runner}

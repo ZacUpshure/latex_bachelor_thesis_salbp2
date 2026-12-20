@@ -258,7 +258,7 @@ In Bezug auf Tabelle~\ref{tab:vorgaenger-nachfolger}: Um es an einem direkten Be
 verdeutlichen, betrachten wir eine Linie mit mehreren Vorgängen, darunter die Vorgänge $\dots, 3, 4, 5, \dots$. 
 Dann ist  4 der direkte Vorgänger von 5 und der direkte Nachfolger von 3. 
 Zwischen 3 und 5 gibt es keinen direkten Pfeil aber 5 ist trotzdem ein indirekter Nachfolger von 3 so wie 3 ein indirekter Vorgänger von 5 ist.  
-
+\newpage
 \section{Simulated Annealing - SA}
 \label{sec:sa}
 
@@ -309,9 +309,7 @@ Die notwendigen Komponenten nach Kirkpatrick et al.~\cite{kirkpatrick1983} sind 
 eine Zielfunktion und ein Annealing Schedule. Das funktioniert, weil bei hohen Temperaturen die groben Strukturen der Lösung entstehen. 
 Bei niedriger Temperatur entstehen die Feinheiten. In der Publikation
 wird das als "`adaptives Divide-and-Conquer"' bezeichnet. 
-
 \cite{kirkpatrick1983} 
-
 Alle lokalen Suchverfahren für SALBP basieren auf "`shifts and swaps"'.
 Shift(j, $k_1$, $k_2$) beschreibt die Versetzung der Aufgabe j von Station $k_1$
 nach Station $k_2$ wobei $k_1 \neq k_2$ gilt. Swap($j_1$,$k_1$,$j_2$,$k_2$) 
@@ -337,7 +335,7 @@ Abbildung~\ref{fig:sa_ablauf} zeigt den Ablauf der Hauptschleife von SA.
 % tikz bild
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=0.7, transform shape]
+  \begin{tikzpicture}[scale=.85, transform shape]
 
   % ---------- Vorbereitung ----------
   \node[proc] (init) at (0,0)

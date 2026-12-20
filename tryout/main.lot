@@ -6,15 +6,15 @@
 \contentsline {table}{\numberline {2.3}{\ignorespaces Bearbeitungszeit pro Aufgabe}}{5}{table.caption.12}%
 \contentsline {table}{\numberline {2.4}{\ignorespaces Prioritätswerte}}{7}{table.caption.13}%
 \contentsline {table}{\numberline {2.5}{\ignorespaces Notation der Vorgänger und Nachfolger}}{7}{table.caption.13}%
-\contentsline {table}{\numberline {2.6}{\ignorespaces Notation für Nachbarschaftsdefinition}}{8}{table.caption.14}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Notation für Nachbarschaftsdefinition}}{9}{table.caption.14}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Ordnerstruktur}}{12}{table.caption.17}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Ablauf des Experiments}}{28}{table.caption.18}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Ergebnisse des Experiments (525 Instanzen, $m=7$)}}{29}{table.caption.19}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Ordnerstruktur}}{13}{table.caption.17}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Externe Bibliotheken und Werkzeuge}}{33}{table.caption.20}%
-\contentsline {table}{\numberline {A.2}{\ignorespaces Verwendete Module der Python-Standardbibliothek}}{33}{table.caption.21}%
-\contentsline {table}{\numberline {A.3}{\ignorespaces Verzeichnis der KI-Nutzung}}{34}{table.caption.22}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Ablauf des Experiments}}{27}{table.caption.18}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Ergebnisse des Experiments (525 Instanzen, $m=7$)}}{28}{table.caption.19}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Externe Bibliotheken und Werkzeuge}}{32}{table.caption.20}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Verwendete Module der Python-Standardbibliothek}}{32}{table.caption.21}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Verzeichnis der KI-Nutzung}}{33}{table.caption.22}%
