@@ -1,46 +1,46 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: myapalike.bst
 Database file #1: bhtThesis.bib
-You've used 11 entries,
+You've used 4 entries,
             1921 wiz_defined-function locations,
-            543 strings with 5672 characters,
-and the built_in function-call counts, 3808 in all, are:
-= -- 386
-> -- 129
-< -- 9
-+ -- 41
-- -- 40
-* -- 309
-:= -- 666
-add.period$ -- 24
-call.type$ -- 11
-change.case$ -- 75
-chr.to.int$ -- 10
-cite$ -- 11
-duplicate$ -- 138
-empty$ -- 286
-format.name$ -- 61
-if$ -- 741
-int.to.chr$ -- 2
+            502 strings with 4505 characters,
+and the built_in function-call counts, 1632 in all, are:
+= -- 163
+> -- 57
+< -- 3
++ -- 18
+- -- 18
+* -- 146
+:= -- 275
+add.period$ -- 8
+call.type$ -- 4
+change.case$ -- 29
+chr.to.int$ -- 4
+cite$ -- 4
+duplicate$ -- 56
+empty$ -- 127
+format.name$ -- 28
+if$ -- 320
+int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 7
-newline$ -- 49
-num.names$ -- 33
-pop$ -- 42
+missing$ -- 4
+newline$ -- 19
+num.names$ -- 12
+pop$ -- 18
 preamble$ -- 1
-purify$ -- 75
+purify$ -- 29
 quote$ -- 0
-skip$ -- 111
+skip$ -- 44
 stack$ -- 0
-substring$ -- 319
-swap$ -- 7
+substring$ -- 154
+swap$ -- 4
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 66
+type$ -- 24
 warning$ -- 0
-while$ -- 36
+while$ -- 16
 width$ -- 0
-write$ -- 123
+write$ -- 46

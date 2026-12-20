@@ -1,122 +1,62 @@
 \chapter{Implementierung}
 
 \section{Übersicht der technischen Realisierung}
-\label{sec:impl_uebersicht}
 
-Im Folgenden gelten die Notationen aus Abschnitt~\ref{subsec:notation}
-(Tabelle~\ref{tab:notation_salbp}). Insbesondere bezeichnet $n$ die Anzahl der
-Aufgaben, $t_j$ die Bearbeitungszeit der Aufgabe $j$, $m$ die Anzahl der
-Stationen und $c$ die Taktzeit. Die Stationszeit $t(S_k)$, im Folgenden auch
-Stationsbelegung genannt, ist die Summe der Bearbeitungszeiten aller Aufgaben,
-die der Station $k$ zugeordnet sind; die Taktzeit einer Lösung ist die größte
-Stationsbelegung $c = \max_k t(S_k)$. Bei SALBP-2
-(Abschnitt~\ref{subsec:salbp2}) ist $m$ vorgegeben und $c$ wird minimiert. Eine
-Lösung heißt zulässig, wenn jede Aufgabe genau einer Station zugeordnet ist und
-keine Aufgabe auf einer früheren Station liegt als einer ihrer Vorgänger. Im Code
-werden die Stationen ab 0 gezählt, die letzte Station hat also den Index $m-1$.
-
-
-% EN: The Software is written in Python 3.13. and needs at least version 3.13
-% EN: to properly run the software. The implementation was 
-% EN: intended to be a python package that runs and is being called 
-% EN: in the terminal and does not come with a graphical user interface. 
-% EN: The "`experiment.toml"' configures the parameters by which the 
-% EN: experiment is run. This includes the data path, number of stations, 
-% EN: random seed and export location. In the final version the 
-% EN: code for the MIP solver is comented out, the reason being that this implementation
-% EN: is entirely ai generated and is not used in the experiments. Therefor the 
-% EN: commented code is part of the appendix and the MIP is part of the outlook. The first step of everything 
-% EN: was to have a datastructure that can be used to create objects that hold
-% EN: the actual content of the instances. And in order to create instances from
-% EN: the benchmark, a parser is neccessary as well. Since the benchmark uses its
-% EN: own data format "`.alb"', there wasnt a pre existing parser that to do it,
-% EN: this was part of the personal contribution together with the instance class.
-% EN: After this, the individual solvers and the experiment runner component followed.
-% EN: The idea was to go through the procedure step by step, when the data 
-% EN: is available for processing, the two methods that the research question 
-% EN: is inspecting here, are the RPW algortithm and another Algorithm to build
-% EN: a random but feasible solution, which are the initial solutions for the
-% EN: main Solver. Because in this scenario, the Simulated Annealing method is 
-% EN: utilizing an initial solution to perform its optimization on. After testing 
-% EN: the two solvers individually the experiment runner came to be, since it is
-% EN: running each component or solver after another and use the result of a 
-% EN: function as argument for the next. That started as a sort if sandbox of
-% EN: testing the components to later turning the sequence of function calls into 
-% EN: function itself that can be used in a loop. The SA solver uses the 
-% EN: implementation of geeksforgeeks.org as referenced in the sourcecode
-% EN: for the main loop, but uses different parameters and some of the content differs as well. 
-% EN: Finally there was the last layer which was the pipeline controller,
-% EN: although it is noted that this part is entirely ai generated and is
-% EN: not part of the personal contribution among a few other things that 
-% EN: were not finished in time. The component is inspired by the way 
-% EN: a data pipeline is build, because a pipeline is often just a sequence of 
-% EN: tasks that are executed, which is exactly what this is.
-% EN: Generally the development process happened 
-% EN: from bottom to top, starting with the individual components and than 
-% EN: building up to the ochestration layer. 
-Die Software ist in Python 3.13 geschrieben und benötigt mindestens Version 3.13,
-um ordnungsgemäß zu laufen. Die Implementierung war als Python-Paket gedacht,
-das im Terminal ausgeführt und aufgerufen wird und keine grafische
-Benutzeroberfläche mitbringt. Die Datei \texttt{experiment.toml} konfiguriert die
-Parameter, mit denen das Experiment ausgeführt wird. Dazu gehören der Datenpfad,
-die Anzahl der Stationen, der Zufalls-Seed und der Speicherort für den Export.
-In der finalen Version ist der Code für den MIP-Solver (Mixed Integer Programming, Abschnitt~\ref{sec:mip})
-auskommentiert, da diese Implementierung vollständig KI-generiert ist und in den
-Experimenten nicht verwendet wird. Daher ist das MIP Teil des Ausblicks. Der erste Schritt von allem war eine
-Datenstruktur, mit der sich Objekte erzeugen lassen, die den eigentlichen Inhalt
-der Instanzen enthalten. Und um Instanzen aus dem Benchmark zu erzeugen, ist
-außerdem ein Parser notwendig. Da der Benchmark ein eigenes Datenformat
-(\texttt{.alb}) verwendet, gab es keinen bereits existierenden Parser dafür; dieser
-war zusammen mit der Instanzklasse Teil der Eigenleistung.
-Danach folgten die einzelnen Solver und die Komponente Experiment Runner.
-Die Idee war, das Vorgehen Schritt für Schritt zu durchlaufen: Sobald die Daten
-zur Verarbeitung bereitstehen, sind die beiden Verfahren, die die Forschungsfrage
-hier untersucht, der RPW-Algorithmus (Ranked Positional Weight, Abschnitt~\ref{sec:rpw}) und ein weiterer
-Algorithmus zur Erzeugung einer zufälligen, aber zulässigen Lösung. Beide liefern
-die Startlösungen für den Hauptsolver, denn in diesem Szenario benötigt das
-Simulated Annealing (SA, Abschnitt~\ref{sec:sa}) eine Startlösung, auf der es seine Optimierung durchführt.
-Nachdem die beiden Solver einzeln getestet worden waren, entstand der Experiment
-Runner, da er jede Komponente bzw. jeden Solver nacheinander ausführt und das
-Ergebnis einer Funktion als Argument für die nächste verwendet. Das begann als
-eine Art Sandbox zum Testen der Komponenten, bis die Abfolge der Funktionsaufrufe
-später selbst in eine Funktion umgewandelt wurde, die in einer Schleife verwendet
-werden kann. Der SA-Solver nutzt für die Hauptschleife die Implementierung von
-GeeksforGeeks~\cite{gfg_sa}, wie im Quellcode angegeben, verwendet aber andere Parameter,
-und auch ein Teil des Inhalts unterscheidet sich.
-Schließlich folgte die letzte Schicht, der Pipeline Controller. Es ist jedoch
-anzumerken, dass dieser Teil, neben einigen anderen Dingen, die nicht rechtzeitig
-fertig wurden, vollständig KI-generiert ist und nicht zur Eigenleistung gehört.
-Die Komponente ist an den Aufbau einer Datenpipeline angelehnt, denn eine
-Pipeline ist oft nur eine Abfolge von Aufgaben, die ausgeführt werden, und genau
-das ist hier der Fall.
-Grundsätzlich verlief der Entwicklungsprozess von unten nach oben: beginnend mit
-den einzelnen Komponenten und anschließend aufbauend bis zur Orchestrierungsschicht.
+The Software is written in Python 3.13. and needs at least version 3.13
+to properly run the software. The implementation was 
+intended to be a python package that runs and is being called 
+in the terminal and does not come with a graphical user interface. 
+The "'experiment.toml"' configures the parameters by which the 
+experiment is run. This includes the data path, number of stations, 
+random seed, time budget\fc{F22} and export location. In the final version the 
+code for the MIP solver is comented out, the reason being that the time
+that the software need woul increase so much that it would take too long 
+to conduct the experiments of the instances in a loop. Therefor the 
+commented code is part of the appendix.\fc{F23} The first step of everything 
+was to have a datastructure that can be used to create objects that hold
+the actual content of the instances. And in order to create instances from
+the benchmark, a parser is neccessary as well. Since the benchmark uses its
+own data format "'.alb"', there wasnt a pre existing parser that to do it,
+this was part of the personal contribution together with the instance class.
+After this, the individual solvers and the experiment runner component followed.
+The idea was to go through the procedure step by step, when the data 
+is available for processing, the two methods that the research question 
+is inspecting here, are the RPW algortithm and another Algorithm to build
+a random but feasible solution, which are the initial solutions for the
+main Solver. Because in this scenario, the Simulated Annealing method is 
+utilizing an initial solution to perform its optimization on. After testing 
+the two solvers individually the experiment runner came to be, since it is
+running each component or solver after another and use the result of a 
+function as argument for the next. That started as a sort if sandbox of
+testing the components to later turning the sequence of function calls into 
+function itself that can be used in a loop. The SA solver uses the 
+implementation of geeksforgeeks.org as referenced in the sourcecode
+for the main loop, but uses different parameters and partially different 
+parameters and some of the content differs as well. 
+Finally there was the last layer which was the pipeline controller,
+although it is noted that this part is entirely ai generated and is
+not part of the personal contribution among a few other things that 
+were not finished in time. The component is inspired by the way 
+a data pipeline is build, because a pipeline is often just a sequence of 
+tasks that are executed, which is exactly what this is.
+Generally the development process happened 
+from bottom to top, starting with the individual components and than 
+building up to the ochestration layer. 
+\newpage
 \section{Parser \& Instanz Klasse}  
-% EN: most of the decisions where pretty straight foward when it comes to choosing 
-% EN: the types, but the task time and the precedence relations had an important
-% EN: difference although the entry looks quite similar within the benchmarks,
-% EN: the task time has one position for time and one for the task number
-% EN: each task has exactly one task time attached to it. for this, 
-% EN: a dictionary with two integer positions is sufficient. But this cannot be
-% EN: used for the precedence relations because the in the precedences list,
-% EN: one task does not only have one relation with another task, but one
-% EN: task can have many relations to other tasks. for that reason, 
-% EN: there is another type that suits this structure better. In this case 
-% EN: a list of tuples gave a flexable ground to later perform algorithms and 
-% EN: operations.
-Die meisten Entscheidungen bei der Wahl der Datentypen waren recht eindeutig,
-aber die Bearbeitungszeiten und die Vorrangbeziehungen wiesen einen wichtigen
-Unterschied auf, obwohl die Einträge in den Benchmarks recht ähnlich aussehen.
-Die Bearbeitungszeit hat eine Position für die Zeit und eine für die Aufgabennummer;
-jede Aufgabe hat genau eine Bearbeitungszeit. Hierfür reicht ein Dictionary mit zwei
-Integer-Positionen aus. Für die Vorrangbeziehungen kann dies jedoch nicht
-verwendet werden, da in der Liste der Vorrangbeziehungen eine Aufgabe nicht nur eine
-Beziehung zu einer anderen Aufgabe hat, sondern eine Aufgabe viele Beziehungen zu
-anderen Aufgaben haben kann. Aus diesem Grund gibt es einen anderen Typ, der besser
-zu dieser Struktur passt. In diesem Fall bot eine Liste von Tupeln eine flexible
-Grundlage, um später Algorithmen und Operationen durchzuführen. Listing~\ref{lst:instanz_klasse} zeigt die
-Instanzklasse, Listing~\ref{lst:instanz_format} den Aufbau einer Instanzdatei.
-\begin{lstlisting}[language=Python, caption=Instanz Klasse, label=lst:instanz_klasse]
+most of the decisions where pretty straight foward when it comes to choosing 
+the types, but the task time and the precedence relations had an important
+difference although the entry looks quite similar within the benchmarks,
+the task time has one position for time and one for the station number
+each station has exactly one task time attached to it.\fc{F24} for this, 
+a dictionary with two integer positions is sufficient. But this cannot be
+used for the precedence relations because the in the precedences list,
+one station does not only have one relation with another station, but one
+station can have many relations to other stations.\fc{F25} for that reason, 
+there is another type that suits this structure better. In this case 
+a list of tuples gave a flexable ground to later perform algorithms and 
+operations.
+\begin{lstlisting}[language=Python, caption=Instanz Klasse]
 class Instance:
     def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
         self.name = name
@@ -126,7 +66,7 @@ class Instance:
 \end{lstlisting}
 
 
-\begin{lstlisting}[language=Python, caption=Instanz Format, label=lst:instanz_format]
+\begin{lstlisting}[language=Python, caption=Instanz Format]
 <number of tasks>
 50
 ...
@@ -153,28 +93,18 @@ class Instance:
 
 <end>
 \end{lstlisting}
-% EN: When reading the file into the parser, the file can be treadet as a 
-% EN: text file essentially. The headlines are marked with 
-% EN: the characters "`<"' and "`>"'. The parser iterates over the file line by
-% EN: line, but the data is in a different format each section. So the parser needs
-% EN: to keep track of the sections to know what information it is storing and how. 
-% EN: So the section variable is assigned to the value of the current line if the
-% EN: line stars and ends with the less than / greater than signs. And than there 
-% EN: is a case distinction, in which section we are which controlls how and where 
-% EN: the data is stored. The .strip() method removes the $\setminus n$ hence there 
-% EN: is only the contents of clean line left.
-Beim Einlesen in den Parser kann die Datei im Wesentlichen als Textdatei
-behandelt werden. Die Überschriften sind mit den Zeichen \texttt{<} und
-\texttt{>} gekennzeichnet. Der Parser iteriert Zeile für Zeile über die Datei,
-die Daten haben jedoch in jedem Abschnitt ein anderes Format. Daher muss der
-Parser die Abschnitte verfolgen, um zu wissen, welche Informationen er speichert
-und wie. Deshalb wird der Variablen \texttt{section} der Wert der aktuellen Zeile
-zugewiesen, wenn die Zeile mit dem Kleiner- bzw. Größer-als-Zeichen beginnt und
-endet. Danach folgt eine Fallunterscheidung, in welchem Abschnitt man sich
-befindet, die steuert, wie und wo die Daten gespeichert werden. Die Methode
-\texttt{.strip()} entfernt das \texttt{\textbackslash n}, sodass nur der Inhalt
-der bereinigten Zeile übrig bleibt (siehe Listing~\ref{lst:parse}).
-\begin{lstlisting}[language=Python, caption=Parse Funktion, label=lst:parse]
+\newpage
+When reading the file into the parser, the file can be treadet as a 
+text file essentially. The headlines are marked with 
+the characters "'<"' and "'>"'. The parser iterates over the file line by
+line, but the data is in a different format each section. So the parser needs
+to keep track of the sections to know what information it is storing and how. 
+So the section variable is assigned to the value of the current line if the
+line stars and ends with the less than / greater than signs. And than there 
+is a case distinction, in which section we are which controlls how and where 
+the data is stored. The .strip() method removes the $\setminus n$ hence there 
+is only the contents of clean line left.
+\begin{lstlisting}[language=Python, caption=Parse Funktion]
     instance_name = Path(filepath).stem
 
     with open(filepath, encoding="utf-8") as f:
@@ -196,16 +126,12 @@ der bereinigten Zeile übrig bleibt (siehe Listing~\ref{lst:parse}).
                 pred, succ = clean_line.split(",")
                 precedence.append((int(pred), int(succ)))
 \end{lstlisting}
-% EN: To parse every file in the folder, the second function iteratively calls
-% EN: the parse function on every file within the directory. And also appends the
-% EN: instance that is returned each iteration to the list of instances,
-% EN: that is later being returned after the loop ends.
-Um jede Datei im Ordner einzulesen, ruft die zweite Funktion die Parse-Funktion
-iterativ für jede Datei im Verzeichnis auf. Außerdem hängt sie die in jeder
-Iteration zurückgegebene Instanz an die Liste der Instanzen an, die nach dem Ende
-der Schleife zurückgegeben wird (siehe Listing~\ref{lst:parse_folder}).
+To parse every file in the folder, the second function iteratively calls
+the parse function on every file within the directory. And also appends the
+instance that is returned each iteration to the list of instances,
+that is later being returned after the loop ends.
 
-\begin{lstlisting}[language=Python, caption=Parse Folder Funktion, label=lst:parse_folder]
+\begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
     instances: list[Instance] = []
 
     for file_path in files:
@@ -214,31 +140,19 @@ der Schleife zurückgegeben wird (siehe Listing~\ref{lst:parse_folder}).
     return instances
 \end{lstlisting}
 
-% EN: Because SA needs both predecessors and successors and the RPW 
-% EN: implementation also uses the successors to build the list of 
-% EN: positional weights and the predecessors to finally solve salbp-2.
-% EN: Within the parser there are 
-% EN: also a few utility functions, among those, there are two functions that convert the tuple 
-% EN: list into a dictionary adjacency list for both successor and predecessor. 
-% EN: Both functions create a new dictionary (defaultdict) and then loop through the tuple list. when 
-% EN: the key `i` appears for the first time in the list, `defaultdict` 
-% EN: automatically sets `succ[i] = []` and then appends `j` at that position.
-% EN: In the function for the predecessor, `i` and `j` are swapped; when we 
-% EN: write `pred[j].append(i)`, we get exactly the predecessor.
-SA benötigt sowohl Vorgänger als auch Nachfolger, und die RPW-Implementierung
-verwendet ebenfalls die Nachfolger, um die Liste der Positionsgewichte
-(Abschnitt~\ref{subsec:rpw_solver}) aufzubauen, und die Vorgänger, um schließlich SALBP-2 zu lösen.
-Neben dem Parser gibt es außerdem einige Hilfsfunktionen, darunter zwei
-Funktionen, die die Tupelliste in eine Adjazenzliste als Dictionary umwandeln,
-jeweils für Nachfolger und Vorgänger. Beide Funktionen erzeugen ein neues
-Dictionary (\texttt{defaultdict}) und durchlaufen dann die Tupelliste. Wenn der
-Schlüssel \texttt{i} zum ersten Mal in der Liste auftaucht, setzt
-\texttt{defaultdict} automatisch \texttt{succ[i] = []} und hängt dann \texttt{j}
-an dieser Stelle an. In der Funktion für die Vorgänger sind \texttt{i} und
-\texttt{j} vertauscht; wenn man \texttt{pred[j].append(i)} schreibt, erhält man
-genau die Vorgänger (siehe Listing~\ref{lst:convert_successors}).
+Because SA needs both predecessors and successors and the RPW 
+implementation also uses the successors to build the list of 
+positional weights and the predecessors to finally solve salbp-2.
+Within the parser there are 
+also a few utility functions, among those, there are two functions that convert the tuple 
+list into a dictionary adjacency list for both successor and predecessor. 
+Both functions create a new list and then loop through the old list.\fc{F26} when 
+the key `i` appears for the first time in the list, `defaultdict` 
+automatically sets `succ[i] = []` and then appends `j` at that position.
+In the function for the predecessor, `i` and `j` are swapped; when we 
+write `pred[j].append[i]`,\fc{F27} we get exactly the predecessor.
 
-\begin{lstlisting}[language=Python, caption=convert successors Funktion, label=lst:convert_successors]
+\begin{lstlisting}[language=Python, caption=convert successors Funktion]
 # convert tuple list into dictionary adjacancy list for successors
 def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[int, list[int]]:
     succ: defaultdict[int, list[int]] = defaultdict(list)
@@ -250,22 +164,14 @@ def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[in
 \end{lstlisting}
 \newpage
 \section{Startlösungen} 
-\subsection{RPW Solver mit Suche über $c$}
-\label{subsec:rpw_solver}
-% EN: According to (Helgeson \& Birnie 1961) the positional weight of one task is
-% EN: the sum of its own task time and the sum of all task times of its direct 
-% EN: and indirect successors. (reference in theory).
-% EN: So iterative dfs is usefull here because it uses a stack to collect tasks 
-% EN: that are in reach from the start, which includes direct and indirect successors. 
-Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer Aufgabe die Summe
-aus ihrer eigenen Bearbeitungszeit und den Bearbeitungszeiten aller ihrer
-direkten und indirekten Nachfolger (siehe Abschnitt~\ref{sec:rpw}).
-Daher ist die iterative Tiefensuche (engl. Depth-First Search, DFS) hier
-nützlich, da sie einen Stack verwendet, um die Aufgaben zu sammeln, die vom Start
-aus erreichbar sind, was direkte und indirekte Nachfolger einschließt.
-Die Implementierung orientiert sich an \cite{datacamp_dfs}. Listing~\ref{lst:iterative_dfs} zeigt die Funktion.
+\subsection{RPW Solver mit suche über c}
+According to (Helgeson \& Birnie 1961) the positional weight of one task is
+the sum of its own task time and the sum of all task times of its direct 
+and indirect successors. (reference in theory).
+So iterative dfs is usefull here because it uses a stack to collect tasks 
+that are in reach from the start, which includes direct and indirect successors. 
 
-\begin{lstlisting}[language=Python, caption=iterative dfs Funktion, label=lst:iterative_dfs]
+\begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
 def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> set[int]:
     gefunden: set[int] = set()  # Track visited nodes
@@ -280,11 +186,9 @@ def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> s
 
     return gefunden
 \end{lstlisting}
-% EN: the rpw function takes a task, collects their successors and than 
-% EN: adds the tasktimes of all successors onto the tasktime of that task.
-Die Funktion \texttt{rpw} nimmt eine Aufgabe, sammelt ihre Nachfolger und addiert
-dann die Bearbeitungszeiten aller Nachfolger zur Bearbeitungszeit dieser Aufgabe (siehe Listing~\ref{lst:rpw}).
-\begin{lstlisting}[language=Python, caption=rpw Funktion, label=lst:rpw]
+the rpw function takes a task, collects their successors and than 
+adds the tasktimes of all successors onto the tasktime of that task.
+\begin{lstlisting}[language=Python, caption=rpw Funktion]
 def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
     nachfolger = iterative_dfs(adj, task)
     gesamtzeit = tasktimes[task] 
@@ -292,45 +196,29 @@ def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) 
         gesamtzeit = gesamtzeit + tasktimes[t]
     return gesamtzeit
 \end{lstlisting}
-% EN: rpw all uses the rpw function to repeat that process for all tasks.
-\texttt{rpw\_all} verwendet die Funktion \texttt{rpw}, um diesen Vorgang für
-alle Aufgaben zu wiederholen (siehe Listing~\ref{lst:rpw_all}).
-\begin{lstlisting}[language=Python, caption=rpw all Funktion, label=lst:rpw_all]
+rpw all uses the rpw function to repeat that process for all tasks.
+\begin{lstlisting}[language=Python, caption=rpw all Funktion]
 def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
     ergebnis: dict[int, int] = {}
     for task in tasktimes:                          
         ergebnis[task] = rpw(task, tasktimes, adj)
     return ergebnis
 \end{lstlisting}
-% EN: After that the result is a dictionary that contains the positional weights
-% EN: of all tasks of a respective instance. At this point the dictionary is not yet
-% EN: sorted. In order to obtain the ranked position weight as the name states,
-% EN: the list needs to be sorted in a descending way. So it starts with the
-% EN: largest positional weight and decreases from there. If two tasks have the same weight, the smaller task number comes first. By the time the 
-% EN: tasks are now sorted, the positional weight can be discarded. The only 
-% EN: reason the positional weight was calculated was so it could be used to 
-% EN: sort the list of tasks by that value.  
-Danach ist das Ergebnis ein Dictionary, das die Positionsgewichte aller Aufgaben
-der jeweiligen Instanz enthält. Zu diesem Zeitpunkt ist das Dictionary noch nicht
-sortiert. Um, wie der Name sagt, das Ranked Positional Weight zu erhalten, muss
-die Liste absteigend sortiert werden. Sie beginnt also mit dem größten
-Positionsgewicht und nimmt von dort ab. Haben zwei Aufgaben dasselbe Gewicht, kommt
-die kleinere Aufgabennummer zuerst. Sobald die Aufgaben sortiert sind, kann das
-Positionsgewicht verworfen werden. Der einzige Grund für die Berechnung des
-Positionsgewichts war, die Liste der Aufgaben nach diesem Wert sortieren zu können.
-% EN: From the ranked list which is stored in "`unassigned"' in this excerpt, the function
-% EN: uses greedy logic to assign the first task that still fits in the remaining time
-% EN: that is left until the station load surpasses c. Also its predecessors need to be 
-% EN: already assigned. After that, it repeats. When no remaining task fits into the station anymore, the station 
-% EN: closes and the next one opens up.
-Aus der Rangliste, die in diesem Ausschnitt in \texttt{unassigned} gespeichert
-ist, weist die Funktion mit einer Greedy-Logik (es wird immer sofort die erste passende Aufgabe
-genommen, ohne spätere Auswirkungen zu prüfen) die erste Aufgabe zu, die noch in die
-verbleibende Zeit passt, bevor die Stationsbelegung $c$ überschreiten würde.
-Außerdem müssen ihre Vorgänger bereits zugewiesen sein. Danach wiederholt sich der
-Vorgang. Wenn keine verbleibende Aufgabe mehr in die Station passt, wird die Station
-geschlossen und die nächste geöffnet (siehe Listing~\ref{lst:task_assignment_c}).
-\begin{lstlisting}[language=Python, caption=Ausschnitt task assignment c Funktion, label=lst:task_assignment_c]
+After that the result is a dictionary that contains the positional weights
+of all tasks of a respective instance. At this point the list is not yet
+sorted.\fc{F28} In order to obtain the ranked position weight as the name states,
+the list needs to be sorted in a descending way. So it starts with the
+largest positional weight and decreases from there. By the time the 
+tasks are now sorted, the positional weight can be discarded. The only 
+reason the positional weight was calculated was so it could be used to 
+sort the list of tasks by that value.  
+\newpage
+From the ranked list which is stored in "'unassigned"' in this excerpt, the function
+uses greedy logic to open\fc{F29} the first task that still fits in the remaining time
+that is left until the station load surpasses c. Also its predecessors need to be 
+already assigned. After that, it repeats. When the station load reaches (<= c),\fc{F30} the station 
+closes and the next one opens up.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     while unassigned:
         station: list[int] = []
         load = 0
@@ -353,27 +241,15 @@ geschlossen und die nächste geöffnet (siehe Listing~\ref{lst:task_assignment_c
 
         stations.append(station)
 \end{lstlisting}
-% EN: The last step is then to eventually solve SALBP-2 by establishing an
-% EN: interval between the lower and upper bound and then iterating 
-% EN: over the c values within that interval and calculate the list of assignment
-% EN: with each c value and stop once the first list is found, where the lenght
-% EN: is smaller or equal to m, and return that list of assignments together with
-% EN: the c value that was used to set the limit of station loads, within the interval 
-% EN: of the bounds. (reference in theory)
-Der letzte Schritt besteht dann darin, SALBP-2 schließlich zu lösen, indem ein
-Intervall zwischen der unteren und der oberen Schranke aufgestellt wird.
-Die untere Schranke ist
-$LC = \max\left(\max_j t_j,\ \left\lceil \frac{\sum_j t_j}{m} \right\rceil\right)$,
-denn keine Station kann eine kleinere Belegung haben als die längste Aufgabe, und
-die gesamte Bearbeitungszeit muss auf $m$ Stationen verteilt werden. Als obere
-Schranke des Suchintervalls wird $UC = 2 \cdot LC$ verwendet \cite{ritt2018}.
-Anschließend wird über die Werte von $c$ innerhalb dieses Intervalls iteriert und
-für jeden Wert von $c$ die Liste der Zuordnungen berechnet. Abgebrochen wird,
-sobald die erste Liste gefunden ist, deren Länge kleiner oder gleich $m$ ist;
-diese Liste der Zuordnungen wird zusammen mit dem Wert von $c$ zurückgegeben, der
-innerhalb des Intervalls der Schranken als Grenze für die Stationsbelegung
-verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}). Listing~\ref{lst:solve_salbp2} zeigt den zugehörigen Ausschnitt.
-\begin{lstlisting}[language=Python, caption=Ausschnitt solve salbp2 Funktion, label=lst:solve_salbp2]
+(KI-generiert, K06)
+The last step is then to eventually solve SALBP-2 by establishing an
+interval between the lower and upper bound and then iterating 
+over the c values within that interval and calculate the list of assignment
+with each c value and stop once the first list is found, where the lenght
+is smaller or equal to m, and return that list of assignments together with
+the c value that was used to set the limit of station loads, within the interval 
+of the bounds. (reference in theory)
+\begin{lstlisting}[language=Python, caption={Auschnitt task assignment c Funktion\protect\fc{F31}}]
     lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
     uc = 2*lc
 
@@ -385,32 +261,18 @@ verwendet wurde (siehe Abschnitt~\ref{subsec:salbp2}). Listing~\ref{lst:solve_sa
 \end{lstlisting}
 \newpage
 \subsection{Zufallsstart}
-\label{subsec:zufallsstart}
 
-
-% EN: The random solver builds a initial solution that is feasable but compeletly ignores
-% EN: the positional wight of a task. The experiment uses that as the worse 
-% EN: basis for comparison with the RPW initial solution. Claude provided a 
-% EN: general scaffolding of the function (what function did he gave scaffold to ?)
-Der Zufallssolver erzeugt eine Startlösung, die zulässig ist, das
-Positionsgewicht einer Aufgabe jedoch vollständig ignoriert. Das Experiment nutzt sie
-als schlechtere Vergleichsbasis für die RPW-Startlösung. Claude hat ein
-allgemeines Gerüst für die Funktionen \texttt{random\_order} und
-\texttt{random\_solver} vorgegeben, dessen Lücken selbst gefüllt wurden.
-
-% EN: random\_order builds a random topological order. In each iteration, only
-% EN: those tasks are available, that are not yet chosen but all of its predecessors were.
-% EN: Out of these tasks one is beeing picked. In order to calculate lo, a 
-% EN: topological order is needed, so when a task is up, all the predecessors
-% EN: are already assigend to a station.
-\texttt{random\_order} erzeugt eine zufällige topologische Reihenfolge, also eine Reihenfolge, in der
-jede Aufgabe erst nach all ihren Vorgängern kommt. In jeder
-Iteration sind nur die Aufgaben verfügbar, die noch nicht gewählt wurden, deren
-Vorgänger aber alle schon gewählt wurden. Aus diesen Aufgaben wird zufällig eine
-ausgewählt. Um \texttt{lo} zu berechnen, wird eine topologische Reihenfolge
-benötigt, damit, wenn eine Aufgabe an der Reihe ist, alle Vorgänger bereits einer
-Station zugewiesen sind (siehe Listing~\ref{lst:random_order}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt random order Funktion}, label=lst:random_order]
+The random solver builds a initial solution that is feasable but compeletly ignores
+the positional wight of a task. The experiment uses that as the worse 
+basis for comparison with the RPW initial solution. Claude provided a 
+general scaffolding of the function (what function did he gave scaffold to ?)\fc{F32}
+\\\\
+random\_order builds a random topological order. In each iteration, only
+those tasks are available, that are not yet chosen but all of its predecessors were.
+Out of these tasks one is beeing picked. In order to calculate lo, a 
+topological order is needed, so when a task is up, all the predecessors
+are already assigend to a station.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     while len(order) < len(tasks):
         available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
         j = rng.choice(available)           
@@ -418,31 +280,19 @@ Station zugewiesen sind (siehe Listing~\ref{lst:random_order}).
         done.add(j)
 \end{lstlisting}
 
-% EN: assign\_random\_stations makes the tasks one after another
-% EN: assigned with a random station. The function assigns 
-% EN: between lo and hi. lo is the lowest station that a task is assigneble to 
-% EN: and confusingly it is the highest station of its predecessors. 
-% EN: For example, the predecessors of station 1 are station 2 and station 3, 
-% EN: lo is equal to station 3 because its the highest predecessor but the
-% EN: function takes that highest predecessor and offers it as the lowest station that 
-% EN: can be used to assign a task to. 
-% EN: Each task is being assigned to a station starting from lo, since lo
-% EN: is the highest station of its predecessors, therefor the station is never 
-% EN: before a predecessor. hi is the highest station available for assigning to 
-% EN: a task, which is always the last station m - 1 .
-\texttt{assign\_random\_stations} weist den Aufgaben nacheinander eine zufällige
-Station zu. Die Funktion weist dabei eine Station zwischen \texttt{lo} und
-\texttt{hi} zu. \texttt{lo} ist die niedrigste Station, der eine Aufgabe zugewiesen
-werden kann, und ist, etwas verwirrend, die höchste Station ihrer Vorgänger.
-Liegen die Vorgänger einer Aufgabe zum Beispiel auf Station 1, 2 und 3, dann ist
-\texttt{lo} gleich Station 3, weil das die höchste Station eines Vorgängers ist;
-die Funktion nimmt diese höchste Vorgängerstation und bietet sie als niedrigste
-Station an, der die Aufgabe zugewiesen werden kann.
-Jede Aufgabe wird einer Station ab \texttt{lo} zugewiesen; da \texttt{lo} die höchste
-Station ihrer Vorgänger ist, liegt die Station daher nie vor einem Vorgänger.
-\texttt{hi} ist die höchste Station, die für die Zuweisung einer Aufgabe verfügbar
-ist, und das ist immer die letzte Station $m-1$ (siehe Listing~\ref{lst:assign_random_stations}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt assign random stations Funktion}, label=lst:assign_random_stations]
+assign\_random\_stations makes the tasks one after another
+assigned with a random station. The function assigns 
+between lo and hi. lo is the lowest station that a task is assigneble to 
+and confusingly it is the highest station of its predecessors. 
+For example, the predecessors of station 1 are station 2 and station 3,\fc{F33} 
+lo is equal to station 3 because its the highest predecessor but the
+function takes that highest predecessor and offers it as the lowest station that 
+can be used to assign a task to. 
+Each task is being assigned to a station starting from lo, since lo
+is the highest station of its predecessors, therefor the station is never 
+before a predecessor. hi is the highest station available for assigning to 
+a task, which is always the last station m - 1 .
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     solution: dict[int, int] = {}
     for j in order:
         lo = max((solution[p] for p in pred[j]), default=0)      # 
@@ -451,83 +301,47 @@ ist, und das ist immer die letzte Station $m-1$ (siehe Listing~\ref{lst:assign_r
 
     return solution
 \end{lstlisting}
-% EN: The order needs to be established first, because as mentioned above, 
-% EN: lo is based on the highest predecessor, which is only possible to do 
-% EN: if the predecessors are known in the first place. And the reason 
-% EN: for why hi can always be the last station, is because the successors
-% EN: are not yet assigned, they are comming up later. And if one task is up,
-% EN: they themselves get a station, starting from this station. This way 
-% EN: the precedence relations are never violeted, thus the result is feasable.
-% EN: Furthermore there is a distinction to draw later in SA, because 
-% EN: in Random Solver, it is sufficient for hi to always be m - 1, 
-% EN: since the the successors are not yet assigned. But in SA they are
-% EN: already assigned so it is not allowed for a task to move behind a 
-% EN: successor.  
-Die Reihenfolge muss zuerst festgelegt werden, weil, wie oben erwähnt,
-\texttt{lo} auf dem höchsten Vorgänger basiert, was nur möglich ist, wenn die
-Vorgänger überhaupt schon bekannt sind. Der Grund dafür, dass \texttt{hi} immer
-die letzte Station sein kann, ist, dass die Nachfolger noch nicht zugewiesen
-sind; sie kommen erst später. Und wenn eine von ihnen an der Reihe ist, bekommt
-sie selbst eine Station ab dieser Station. Auf diese Weise werden die
-Vorrangbeziehungen nie verletzt, das Ergebnis ist also zulässig.
-Außerdem ist später bei SA ein Unterschied zu beachten: Beim Zufallssolver reicht
-es, dass \texttt{hi} immer $m-1$ ist, da die Nachfolger noch nicht zugewiesen sind.
-Bei SA sind sie jedoch bereits zugewiesen, daher darf eine Aufgabe nicht hinter
-einen Nachfolger verschoben werden.
-
-% EN: Essentially this approach produces an order first and then assigns the stations.
-% EN: if the task would be assigned directly to any random station. In conseqeunce
-% EN: the precedences would almost never match and it would lead to complications
-% EN: during SA.
-Im Kern erzeugt dieser Ansatz zuerst eine Reihenfolge und weist dann die
-Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
-zugewiesen, würden die Vorrangbeziehungen in der Folge fast nie passen, und das
-würde während SA zu Komplikationen führen.
-
-% EN: From that, random\_solver builds the list of stations, calculates c with the
-% EN: objective to the largest station load. 
-Daraus baut \texttt{random\_solver} die Liste der Stationen und berechnet $c$ mit
-der Zielfunktion als größte Stationsbelegung.
-
-% EN: And both RPW and Random use the same output format, in order to be used 
-% EN: interchangebly in SA. Empty stations are not a problem because 
-% EN: an empty station has a load of 0 and does not influence the 
-% EN: the largest station load. SA can also later shift and swap tasks into them.
-% EN: There are also a flaw that could be improved as part of the appendix. 
-% EN: Within the random initial solution c is usually pretty high, this comes
-% EN: from the this paticular way of random picking stations, some stations recieve
-% EN: many tasks others recieve less or none. But the most loaded station is determining 
-% EN: the cycletime value, thats why some of these randomly loaded stations cause 
-% EN: really high c values.
-Sowohl RPW als auch der Zufallssolver verwenden dasselbe Ausgabeformat, damit sie
-in SA austauschbar verwendet werden können. Leere Stationen sind kein Problem, da
-eine leere Station eine Belegung von 0 hat und die größte Stationsbelegung nicht
-beeinflusst. SA kann später auch Aufgaben in sie verschieben.
-Es gibt außerdem eine Schwachstelle, die als Teil des Ausblicks verbessert werden
-könnte. In der zufälligen Startlösung ist $c$ meist ziemlich hoch. Das liegt an
-dieser speziellen Art, Stationen zufällig zu wählen: Manche Stationen erhalten
-viele Aufgaben, andere weniger oder gar keine. Die am stärksten belegte Station
-bestimmt aber den Wert der Taktzeit, deshalb verursachen einige dieser zufällig
-belegten Stationen sehr hohe Werte für $c$.
+The order needs to be established first, because as mentioned above, 
+lo is based on the highest predecessor, which is only possible to do 
+if the predecessors are known in the first place. And the reason 
+for why hi can always be the last station, is because the successors
+are not yet assigned, they are comming up later. And if one task is up,
+they themselves get a station, starting from this station. This way 
+the precedence relations are never violeted, thus the result is feasable.
+Furthermore there is a distinction to draw later in SA, because 
+in Random Solver, it is sufficient for hi to always be m - 1, 
+since the the successors are not yet assigned. But in SA they are
+already assigned so it is not allowed for a task to move behind a 
+successor.  
+\\\\
+Essentially this approach produces an order first and then assigns the stations.
+if the task would be assigned directly to any random station. In conseqeunce
+the precedences would almost never match and it would lead to complications
+during SA.
+\\\\
+From that, random\_solver builds the list of stations, calculates c with the
+objective to the largest station load. 
+\\\\
+And both RPW and Random use the same output format, in order to be used 
+interchangebly in SA. Empty stations are not a problem because 
+an empty station has a load of 0 and does not influence the 
+the largest station load. SA can also later shift and swap tasks into them.\fc{F34}
+There are also a flaw that could be improved as part of the appendix.\fc{F35} 
+Within the random initial solution c is usually pretty high, this comes
+from the this paticular way of random picking stations, some stations recieve
+many tasks others recieve less or none. But the most loaded station is determining 
+the cycletime value, thats why some of these randomly loaded stations cause 
+really high c values.
+\newpage
 \section{Simulated Annealing}
-\label{sec:impl_sa}
 
-% EN: SA is moving a task to another station over and over again, 
-% EN: if the result improved or remained the same, the change gets applied. 
-% EN: Sometimes the change is also applied if the change is worse as well. 
-SA verschiebt immer wieder eine Aufgabe auf eine andere Station. Wenn sich das
-Ergebnis verbessert hat oder gleich geblieben ist, wird die Änderung übernommen.
-Manchmal wird die Änderung auch übernommen, wenn sie schlechter ist.
-Eine so veränderte Lösung wird als Nachbar bezeichnet. Wie oft schlechtere
-Nachbarn angenommen werden, steuert die Temperatur $T$: Eine Verschlechterung um
-$\Delta$ wird mit der Wahrscheinlichkeit $e^{-\Delta/T}$ angenommen \cite{kirkpatrick1983}
-(siehe Abschnitt~\ref{sec:sa}).
-
-% EN: The objective function calculates the station load of every station,
-% EN: with the largest load being c.
-Die Zielfunktion berechnet die Belegung jeder Station, wobei die größte Belegung
-$c$ ist (siehe Listing~\ref{lst:objective}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt objective Funktion}, label=lst:objective]
+SA is moving a task to another station over and over again, 
+if the result improved or remained the same, the change gets applied. 
+Sometimes the change is also applied if the change is worse as well. 
+\\\\
+The objective function calculates the station load of every station,
+with the largest load being c.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 for task, station in solution.items():
         station_loads[station] += tasktimes[task] 
 
@@ -535,38 +349,25 @@ for task, station in solution.items():
 \end{lstlisting}
 
 
-% EN: shift\_neighbor builds a neighbor by randomly picking a task and 
-% EN: calculates to which stations the task is allowed to be assigned at.
-% EN: pretty similar to the random solver using lo and hi with the difference 
-% EN: that hi is not the last station m-1 anymore, but the lowest station 
-% EN: of its successors. As mentioned because the tasks are already fully assigned 
-% EN: via the initial solution, the task cannot move behind a successor. 
-\texttt{shift\_neighbor} erzeugt einen Nachbarn, indem zufällig eine Aufgabe gewählt
-und berechnet wird, welchen Stationen die Aufgabe zugewiesen werden darf. Das ist
-ganz ähnlich wie beim Zufallssolver mit \texttt{lo} und \texttt{hi}, mit dem
-Unterschied, dass \texttt{hi} nicht mehr die letzte Station $m-1$ ist, sondern die
-niedrigste Station ihrer Nachfolger. Wie erwähnt, kann die Aufgabe nicht hinter einen
-Nachfolger verschoben werden, da die Aufgaben über die Startlösung bereits
-vollständig zugewiesen sind.
-
-% EN: For instance, if there is a task that has predecessors on station 1 and 2,
-% EN: and successors on 5 and 6, then the task is allowed to be assigned in 
-% EN: 2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
-% EN: Eventually the function choses a random station out of the allowed stations,
-% EN: except for the current station.
-Hat eine Aufgabe zum Beispiel Vorgänger auf Station 1 und 2 und Nachfolger auf 5
-und 6, dann darf die Aufgabe den Stationen 2, 3, 4 und 5 zugewiesen werden.
-Station 2 und 5 sind erlaubt, weil dieselbe Station erlaubt ist. Schließlich
-wählt die Funktion eine zufällige Station aus den erlaubten Stationen, mit
-Ausnahme der aktuellen Station (siehe Listing~\ref{lst:sa_nachbar}
-und Listing~\ref{lst:shift_neighbor}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Nachbar erzeugen)}, label=lst:sa_nachbar]
+shift\_neighbor builds a neighbor by randomly picking a task and 
+calculates to which stations the task is allowed to be assigned at.
+pretty similar to the random solver using lo and hi with the difference 
+that hi is not the last station m-1 anymore, but the lowest station 
+of its successors. As mentioned because the tasks are already fully assigned 
+via the initial solution, the task cannot move behind a successor. 
+\\\\
+For instance, if there is a task that has predecessors on station 1 and 2,
+and successors on 5 and 6, then the task is allowed to be assigned in 
+2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
+Eventually the function choses a random station out of the allowed stations,
+except for the current station.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
             candidate = shift_neighbor(current, pred, succ, m, rng)
             if candidate is None:
                 continue
             candidate_score = objective(candidate)
 \end{lstlisting}
-\begin{lstlisting}[language=Python, caption={Ausschnitt shift neighbor Funktion}, label=lst:shift_neighbor]
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 for _ in range(max_tries):
         j = rng.choice(tasks)                             # zufälligen Task wählen
         lo, hi = bounds(j, solution, pred, succ, m)       # Bereich mit bounds berechnen
@@ -578,140 +379,85 @@ for _ in range(max_tries):
     
     return None
 \end{lstlisting}
-% EN: After the neighbor is built and the solution is rated, the next step is 
-% EN: to accept the change or not. This depends on wether c became less
-% EN: or stood the same, in which case SA always accepts. If c became 
-% EN: larger, SA accepts sometimes, however this depends on the 
-% EN: Temperature T, how many times will be accepted. This 
-% EN: implementation of SA is capable of accepting worse outcomes
-% EN: in moderation, which is needed in order to not be caught in local 
-% EN: optima.
-Nachdem der Nachbar erzeugt und die Lösung bewertet wurde, ist der nächste
-Schritt, die Änderung anzunehmen oder nicht. Das hängt davon ab, ob $c$ kleiner
-geworden oder gleich geblieben ist; in diesem Fall nimmt SA immer an. Ist $c$
-größer geworden, nimmt SA manchmal an; wie oft angenommen wird, hängt jedoch von
-der Temperatur $T$ ab. Diese Implementierung von SA kann in Maßen schlechtere
-Ergebnisse annehmen, was nötig ist, um nicht in lokalen Optima stecken zu bleiben (siehe Listing~\ref{lst:sa_annahme}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Annahme)}, label=lst:sa_annahme]
+After the neighbor is built and the solution is rated, the next step is 
+to accept the change or not. This depends on wether c became less
+or stood the same, in which case SA always accepts. If c became 
+larger, SA accepts sometimes, however this depends on the 
+Temperature T, how many times will be accepted. This 
+implementation of SA is capable of accepting worse outcomes
+in moderation, which is needed in order to not be caught in local 
+optima.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
             delta = candidate_score - current_score
 
             if delta <= 0 or rng.random() < math.exp(-delta / temperature):
                 current = candidate
                 current_score = candidate_score
 \end{lstlisting}
-% EN: The new best solution that occured so far is being saved to remember.
-% EN: And whatever value was the best score in the end, will be returned.
-Die bisher beste Lösung wird gespeichert, um sie sich zu merken. Und welcher Wert
-am Ende der beste war, wird zurückgegeben (siehe Listing~\ref{lst:sa_beste}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (beste Lösung)}, label=lst:sa_beste]
+\newpage
+The new best solution that occured so far is being saved to remember.
+And whatever value was the best score in the end, will be returned.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
                 if current_score < best_score:
                     best = current.copy()
                     best_score = current_score
 \end{lstlisting}
-% EN: After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
-% EN: Starting with T=100 and ending when T falls beyond 0,001.
-Nach jeweils 100 Iterationen kühlt SA ab: $T$ wird kleiner ($T$ mal der Abkühlrate 0{,}95). Es
-beginnt mit $T=100$ und endet, wenn $T$ unter 0{,}001 fällt (siehe Listing~\ref{lst:sa_abkuehlung}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt simulated annealing Funktion (Abkühlung)}, label=lst:sa_abkuehlung]
+After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
+Starting with T=100 and ending when T falls beyond 0,001.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 temperature *= cooling_rate
 \end{lstlisting}
-% EN: For this particular scenario, the choice of a dictionary was adding 
-% EN: efficiency because, seing where a specific task is, happens instantly. 
-% EN: shifting a task is a single allocation. Chosing a datastructure that
-% EN: that would require iterating over the whole sequence, to find or 
-% EN: change something, would be more expensive then neccessary.
-% EN: Calculating lo and hi first, makes sure that every new station is allowed.
-% EN: Also the best solution so far is being stored seperately apart from the 
-% EN: process because the current solution is allowed to become worse but the 
-% EN: overall solution should not.
-Für dieses konkrete Szenario brachte die Wahl eines Dictionarys Effizienz, weil
-sofort ersichtlich ist, wo sich eine bestimmte Aufgabe befindet. Eine Aufgabe zu
-verschieben ist eine einzelne Zuweisung. Eine Datenstruktur zu wählen, bei der man
-über die gesamte Folge iterieren müsste, um etwas zu finden oder zu ändern, wäre
-aufwendiger als nötig.
-Dass \texttt{lo} und \texttt{hi} zuerst berechnet werden, stellt sicher, dass jede
-neue Station erlaubt ist. Außerdem wird die bisher beste Lösung getrennt vom
-Ablauf gespeichert, da die aktuelle Lösung schlechter werden darf, die
-Gesamtlösung aber nicht.
-
-% EN: An example of a run would be T falling from 100 down to 0,001
-% EN: within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
-% EN: There are a few things too keep in mind, because the implementation 
-% EN: has a similar detail to the random solver. If SA wouldnt first calculate 
-% EN: the available stations between lo and hi, there would be many trials 
-% EN: that go lost, if SA would pick random stations that are unknown for if 
-% EN: there are even valid for a feasable solution or not. 
-% EN: The current implementation only uses shifts to change the distribution. 
-% EN: but SA can also be implemented with shifts and swaps as mentioned (reference in theory).
-% EN: In practice this could add more possabilities to balance loads among stations (could be appendix).
-% EN: Within the experiment, T is set to 100. But if we would be setting T to
-% EN: a samller value like 10 for example, that would mean that SA would 
-% EN: less frequently accept worse steps and it would freeze faster. 
-% EN: Changing the cooling rate also has a significant effect. e.g.
-% EN: if the cooling rate would change from 0.95 to 0.99, thats only
-% EN: a difference of 0.04, that would result in approxemately 
-% EN: 5 times as many steps as before. 
-% EN: Currently SA has the objective to focus on the largest station load,
-% EN: because that is c. If SA would be simultanously taking the other station 
-% EN: loads into account, that would lead to SA finding many steps that
-% EN: deliver equal results, and SA would wander off aimlessly. 
-Ein Beispiel für einen Lauf wäre, dass $T$ in 225 Stufen von 100 auf 0{,}001
-fällt. Multipliziert mit 100 Versuchen ergibt das 22.500 Schritte.
-Einige Dinge sind zu beachten, da die Implementierung ein ähnliches Detail wie
-der Zufallssolver hat. Würde SA nicht zuerst die verfügbaren Stationen zwischen
-\texttt{lo} und \texttt{hi} berechnen, gingen viele Versuche verloren, wenn SA
-zufällige Stationen wählen würde, bei denen unbekannt ist, ob sie überhaupt für
-eine zulässige Lösung gültig sind.
-Die aktuelle Implementierung verwendet nur Verschiebungen (Shifts), um die
-Verteilung zu ändern. SA kann aber, wie erwähnt, auch mit Verschiebungen und
-Vertauschungen (Swaps) implementiert werden (siehe Abschnitt~\ref{sec:sa}).
-In der Praxis könnte das mehr Möglichkeiten bieten, die Belegungen zwischen den
-Stationen auszugleichen (könnte in den Ausblick).
-Im Experiment ist $T$ auf 100 gesetzt. Würde man $T$ aber auf einen kleineren
-Wert wie zum Beispiel 10 setzen, würde SA seltener schlechtere Schritte annehmen
-und schneller einfrieren.
-Auch eine Änderung der Abkühlrate hat eine deutliche Wirkung. Würde die
-Abkühlrate zum Beispiel von 0{,}95 auf 0{,}99 geändert, also nur ein Unterschied
-von 0{,}04, ergäbe das ungefähr fünfmal so viele Schritte wie zuvor.
-Aktuell hat SA das Ziel, sich auf die größte Stationsbelegung zu konzentrieren,
-da diese $c$ ist. Dadurch findet SA viele Schritte, die gleich gute Ergebnisse
-liefern, und SA kann ziellos umherwandern. Würde SA gleichzeitig die übrigen
-Stationsbelegungen berücksichtigen, ließe sich das vermeiden.
+For this particular scenario, the choice of a dictionary was adding 
+efficiency because, seing where a specific task is, happens instantly. 
+shifting a task is a single allocation. Chosing a datastructure that
+that would require iterating over the whole sequence, to find or 
+change something, would be more expensive then neccessary.
+Calculating lo and hi first, makes sure that every new station is allowed.
+Also the best solution so far is being stored seperately apart from the 
+process because the current solution is allowed to become worse but the 
+overall solution should not.
+\\\\
+An example of a run would be T falling from 100 down to 0,001
+within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
+There are a few things too keep in mind, because the implementation 
+has a similar detail to the random solver. If SA wouldnt first calculate 
+the available stations between lo and hi, there would be many trials 
+that go lost, if SA would pick random stations that are unknown for if 
+there are even valid for a feasable solution or not. 
+The current implementation only uses shifts to change the distribution. 
+but SA can also be implemented with shifts and swaps as mentioned (reference in theory).
+In practice this could add more possabilities to balance loads among stations (could be appendix).\fc{F36}
+Within the experiment, T is set to 100. But if we would be setting T to
+a samller value like 10 for example, that would mean that SA would 
+less frequently accept worse steps and it would freeze faster. 
+Changing the cooling rate also has a significant effect. e.g.
+if the cooling rate would change from 0.95 to 0.99, thats only
+a difference of 0.04, that would result in approxemately 
+5 times as many steps as before. 
+Currently SA has the objective to focus on the largest station load,
+because that is c. If SA would be simultanously taking the other station 
+loads into account, that would lead to SA finding many steps that
+deliver equal results, and SA would wander off aimlessly.\fc{F37} 
+\newpage
 \section{Versuchsablauf}
-\label{sec:versuchsablauf}
 \subsection{experiment\_runner}
-% EN: The software uses the experiment\_runner component
-% EN: to actaully conduct the experiment, by having a sequence of calling
-% EN: the solvers and collecting their results. The component is made so 
-% EN: that the pipeline\_controller component can iterate over the benchmark
-% EN: and perform the experiment in a loop. Important to note as a distinction,
-% EN: that the component does not yet make any calculations with the result, 
-% EN: that is happening in the evaluation\_job component. The Experiment runner
-% EN: only runs the experiment and collects the result.
-Die Software verwendet die Komponente \texttt{experiment\_runner}, um das
-Experiment tatsächlich durchzuführen, indem sie die Solver nacheinander aufruft
-und ihre Ergebnisse sammelt. Die Komponente iteriert selbst über den Benchmark
-und führt das Experiment in einer Schleife durch; aufgerufen wird sie von der
-Komponente \texttt{pipeline\_controller}. Wichtig als Abgrenzung ist, dass die
-Komponente noch keine Berechnungen mit dem Ergebnis durchführt; das geschieht in
-der Komponente \texttt{evaluation\_job}. Der Experiment Runner führt nur das
-Experiment aus und sammelt das Ergebnis.
-
-% EN: experiment\_runner starts with building the two initial solutions
-% EN: using the rpw\_solver and the random\_solver. With the resutls that 
-% EN: they return, experiment\_runner executes SA two times in a row,
-% EN: with the two different initial solutions. Then both times the 
-% EN: result of SA is being validated for feasability, and afterwards 
-% EN: the result, if feasable is being appended with its own entry 
-% EN: containing the instance name, variant of SA, etc.
-\texttt{experiment\_runner} beginnt damit, die beiden Startlösungen mit
-\texttt{rpw\_solver} und \texttt{random\_solver} zu erzeugen. Mit den
-zurückgegebenen Ergebnissen führt \texttt{experiment\_runner} SA zweimal
-nacheinander aus, mit den beiden unterschiedlichen Startlösungen. Dann wird das
-Ergebnis von SA beide Male auf Zulässigkeit geprüft; ist es zulässig, wird es
-anschließend als eigener Eintrag angehängt, der den Instanznamen, die Variante
-von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler ab (siehe Listing~\ref{lst:run_experiment_eintrag}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Ergebniseintrag)}, label=lst:run_experiment_eintrag]
+The software uses the experiment\_runner component
+to actaully conduct the experiment, by having a sequence of calling
+the solvers and collecting their results. The component is made so 
+that the pipeline\_controller component can iterate over the benchmark
+and perform the experiment in a loop.\fc{F38} Important to note as a distinction,
+that the component does not yet make any calculations with the result, 
+that is happening in the evaluation\_job component. The Experiment runner
+only runs the experiment and collects the result.
+\\\\
+experiment\_runner starts with building the two initial solutions
+using the rpw\_solver and the random\_solver. With the resutls that 
+they return, experiment\_runner executes SA two times in a row,
+with the two different initial solutions. Then both times the 
+result of SA is being validated for feasability, and afterwards 
+the result, if feasable is being appended with its own entry 
+containing the instance name, variant of SA, etc.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
         results.append({
            "instance": ...,
            "variant": "SA-RPW",
@@ -721,11 +467,9 @@ von SA usw. enthält. Ist es nicht zulässig, bricht der Lauf mit einem Fehler a
            "assignment": ...,
         })
 \end{lstlisting}
-% EN: Finally the whole run returns with 2 entry, which are the exact 
-% EN: configurations and the list of results.
-Am Ende gibt der gesamte Lauf zwei Einträge zurück: die genaue Konfiguration und
-die Liste der Ergebnisse (siehe Listing~\ref{lst:run_experiment_rueckgabe}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt run experiment Funktion (Rückgabe)}, label=lst:run_experiment_rueckgabe]
+Finally the whole run returns with 2 entry, which are the exact 
+configurations and the list of results.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     return {
         "config": {
             "m": m,
@@ -735,20 +479,14 @@ die Liste der Ergebnisse (siehe Listing~\ref{lst:run_experiment_rueckgabe}).
     }
 \end{lstlisting}
 \subsection{evaluation\_job}
-% EN: The research question is being awnsered by the data of the evaluation.
-% EN: It simply looks at how many times is the result better with a pre-optimized
-% EN: initial solution using the rpw method, compared to the random initial solution.
-% EN: And as established before, better means shorter cycletime.
-Die Forschungsfrage wird durch die Daten der Auswertung beantwortet. Sie
-betrachtet einfach, wie oft das Ergebnis mit einer vorab optimierten Startlösung
-nach dem RPW-Verfahren besser ist als mit der zufälligen Startlösung. Und wie
-bereits festgelegt, bedeutet besser eine kürzere Taktzeit.
-
-% EN: In every instance, the results of c are being compared, 
-% EN: from using SA with RPW and Random initial solution, side by side.
-Für jede Instanz werden die Ergebnisse für $c$ aus SA mit RPW-Startlösung und mit
-zufälliger Startlösung nebeneinandergestellt und verglichen (siehe Listing~\ref{lst:per_instance}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt per instance Funktion}, label=lst:per_instance]
+The research question is being awnsered by the data of the evaluation.
+It simply looks at how many times is the result better with a pre-optimized
+initial solution using the rpw method, compared to the random initial solution.
+And as established before, better means shorter cycletime.
+\\\\
+In every instance, the results of c are being compared, 
+from using SA with RPW and Random initial solution, side by side.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     for name in names:
         rows.append({
             "instance": name,
@@ -757,16 +495,12 @@ zufälliger Startlösung nebeneinandergestellt und verglichen (siehe Listing~\re
         })
     return rows
 \end{lstlisting}
-% EN: As mentioned above the evaluation calculates by how many percent the RPW 
-% EN: based solutions was better, equal or worse.
-% EN: For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
-% EN: RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
-Wie oben erwähnt, berechnet die Auswertung, um wie viel Prozent die auf RPW
-basierenden Lösungen besser waren, und zählt, wie oft sie besser, gleich oder
-schlechter waren.
-Zum Beispiel sei $c_{\text{zufall}} = 1100$ und $c_{\text{rpw}} = 1045$. In
-diesem Fall ist RPW um $(1100 - 1045) / 1100 = \underline{5\,\%}$ besser (siehe Listing~\ref{lst:summary}).
-\begin{lstlisting}[language=Python, caption={Ausschnitt summary Funktion}, label=lst:summary]
+\newpage
+As mentioned above the evaluation calculates by how many percent the RPW 
+based solutions was better, equal or worse.\fc{F39}
+For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
+RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
+\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
     for row in rows:
         c_rpw = row["c_rpw"]
         c_random = row["c_random"]
@@ -783,149 +517,97 @@ diesem Fall ist RPW um $(1100 - 1045) / 1100 = \underline{5\,\%}$ besser (siehe 
 
     mean_diff_percent = mean(diffs)
 \end{lstlisting}
-% EN: The lower bound may not be the absolute optimum because 
-% EN: it doesnt take the precedences into account. For example
-% EN: it could be that there is a line that has no combination that would
-% EN: be able to reach the lower bound, hence the actual absolute optimum 
-% EN: would not always be equal to the lower bound which is just the lowest 
-% EN: value that could be reached. That is also the reason that the lower bound 
-% EN: is not included in the experiment.
-Die untere Schranke ist möglicherweise nicht das absolute Optimum, da sie die
-Vorrangbeziehungen nicht berücksichtigt. Es könnte zum Beispiel sein, dass es
-eine Linie gibt, bei der keine Kombination die untere Schranke erreichen kann.
-Daher wäre das tatsächliche absolute Optimum nicht immer gleich der unteren
-Schranke, die nur der niedrigste Wert ist, der erreicht werden könnte. Das ist
-auch der Grund, warum die untere Schranke nicht im Experiment enthalten ist.
+The lower bound may not be the absolute optimum because 
+it doesnt take the precedences into account. For example
+it could be that there is a line that has no combination that would
+be able to reach the lower bound, hence the actual absolute optimum 
+would not always be equal to the lower bound which is just the lowest 
+value that could be reached. That is also the reason that the lower bound 
+is not included in the experiment.
 
 \newpage
 \section{Herausforderungen}
-% EN: Things often failed when understanding a concept, 
-% EN: didnt seamlessly translate into implementation.  
-% EN: Many components were built on top of a ai scaffolding,
-% EN: that claude or gemini produced. As well as some pre-existing 
-% EN: implementations made by GeeksforGeeks or Datacamp, that were then 
-% EN: modified.
-Oft scheiterte es daran, dass sich das Verständnis eines Konzepts nicht nahtlos
-in die Implementierung übertragen ließ.
-Viele Komponenten wurden auf einem KI-Gerüst aufgebaut, das Claude oder Gemini
-erzeugt hatte, sowie auf einigen bereits existierenden Implementierungen von
-GeeksforGeeks oder DataCamp, die anschließend angepasst wurden.
-
-% EN: Within the AI sources, queries repeadetly appeared like
-% EN: making a correct statement about a theoretical outcome but 
-% EN: not writing how that outcome is practically calculated or achieved.
-% EN: Once claude provided a open scaffold or hints, about what the structure 
-% EN: of solving a paticular problem looks like, the underlaying calculations
-% EN: were solved rather quickly.   
-In den KI-Quellen tauchten wiederholt Anfragen auf, in denen eine korrekte
-Aussage über ein theoretisches Ergebnis gemacht, aber nicht beschrieben wurde, wie
-dieses Ergebnis praktisch berechnet oder erreicht wird.
-Sobald Claude ein offenes Gerüst oder Hinweise dazu gab, wie die Struktur zur
-Lösung eines bestimmten Problems aussieht, waren die zugrunde liegenden
-Berechnungen recht schnell gelöst.
-
-% EN: Some examples are about the parser component, Claude provided a scaffold for
-% EN: opening the file and two tasks that were related. The idea of the variable 
-% EN: that stores the current section as well as the entire rest of the parser
-% EN: was discovered with just the aid of hints. Reading multiple files in order,
-% EN: Gemini provided sort\_key to solve the problem that instance 10 was read
-% EN: before instance 2, because for the mashine, 10 contains 1 and 1 is lower
-% EN: than 2 so its being read first. The loop and function was not generated.
-% EN: In order to turn the positional weight into a priority list,
-% EN: it had to be sorted. eventually it was decided to use pythons internal 
-% EN: sorting method but there was a problem in understanding and explaining 
-% EN: how that algorithm actually worked. It was possible to give the 
-% EN: method the correct arguments to sort in a descending order starting 
-% EN: with the largest position first using the "'negative trick"' (-x[1], x[0])
-% EN: stemming from GeeksforGeeks and StackOverflow. But what these arguments actually 
-% EN: meant was not immeately understood. Searching with c caused some problem,    
-Einige Beispiele betreffen die Parser-Komponente: Claude gab ein Gerüst für das
-Öffnen der Datei und zwei damit zusammenhängende Aufgaben vor. Die Idee der
-Variablen, die den aktuellen Abschnitt speichert, sowie der gesamte restliche
-Parser wurden allein mithilfe von Hinweisen erarbeitet. Für das Einlesen mehrerer
-Dateien in der richtigen Reihenfolge lieferte Gemini \texttt{sort\_key}, um das
-Problem zu lösen, dass Instanz 10 vor Instanz 2 eingelesen wurde, weil für die
-Maschine 10 mit 1 beginnt und 1 kleiner als 2 ist, weshalb sie zuerst eingelesen
-wird. Die Schleife und die Funktion wurden nicht generiert.
-Um das Positionsgewicht in eine Prioritätsliste umzuwandeln, musste es sortiert
-werden. Schließlich fiel die Entscheidung auf die interne Sortiermethode von
-Python, es gab jedoch ein Problem damit, zu verstehen und zu erklären, wie dieser
-Algorithmus tatsächlich funktioniert. Es gelang, der Methode mit dem
-"`Negativ-Trick"' \texttt{(-x[1], x[0])} aus GeeksforGeeks~\cite{gfg_sort} und StackOverflow die
-richtigen Argumente zu übergeben, um absteigend zu sortieren, beginnend mit dem
-größten Positionsgewicht. Was diese Argumente tatsächlich bedeuten, wurde jedoch
-nicht sofort verstanden. Auch die Suche über $c$ bereitete einige Probleme (siehe Listing~\ref{lst:pseudocode_c}):
-\begin{lstlisting}[language=Python, caption=Pseudo-code, label=lst:pseudocode_c]
+Things often failed when understanding a concept, 
+didnt seamlessly translate into implementation.  
+Many components were built on top of a ai scaffolding,
+that claude or gemini produced. As well as some pre-existing 
+implementations made by GeeksforGeeks or Datacamp, that were then 
+modified.
+\\\\
+Within the AI sources, queries repeadetly appeared like
+making a correct statement about a theoretical outcome but 
+not writing how that outcome is practically calculated or achieved.
+Once claude provided a open scaffold or hints, about what the structure 
+of solving a paticular problem looks like, the underlaying calculations
+were solved rather quickly.   
+\\\\
+Some examples are about the parser component, Claude provided a scaffold for
+opening the file and two tasks that were related. The idea of the variable 
+that stores the current section as well as the entire rest of the parser
+was discovered with just the aid of hints. Reading multiple files in order,
+Gemini provided sort\_key to solve the problem that instance 10 was read
+before instance 2, because for the mashine, 10 contains 1 and 1 is lower
+than 2 so its being read first. The loop and function was not generated.
+In order to turn the positional weight into a priority list,
+it had to be sorted. eventually it was decided to use pythons internal 
+sorting method but there was a problem in understanding and explaining 
+how that algorithm actually worked. It was possible to give the 
+method the correct arguments to sort in a descending order starting 
+with the largest position first using the "'negative trick"' (-x[1], x[0])
+stemming from GeeksforGeeks and StackOverflow. But what these arguments actually 
+meant was not immeately understood. Searching with c caused some problem,    
+\begin{lstlisting}[language=Python, caption=Pseudo-code]
 for c in range (obere_schranke, untere_schranke):
    ergebnis = task_assignment(...)
    if len(ergebnis) >= m
       return c
 \end{lstlisting}
-% EN: in this pseudocode approach the bounds where switched,
-% EN: that way the list appeared to be empty because range is 
-% EN: only counting up. what actually meant to be there was
-% EN: "'range(LC, UC)"' from lower to upper bound. on top of that
-% EN: UC was actaully never met in this attempt, because range counts 
-% EN: like this [LC, UC) but range stops right before it reaches UC, 
-% EN: which is mathemtically correct but what actually needed to be there
-% EN: was "'range(LC, UC+1)"' which is finally equivilant to [LC, UC],
-% EN: which is what was neccessary for this appraoch. Furthermore 
-% EN: the condition, comparing the length of the list of stations "'ergebnis"' 
-% EN: to the number of stations, had a false larger or equal sign, 
-% EN: len(ergebnis) >= m, would mean that a list could have 9 staions 
-% EN: even though only 7 are available. and the loop would be 
-% EN: finished after the first iteration. What actually needed to be there was
-% EN: len(ergebnis) <= m, because for a list to be 
-% EN: feasable, the list must use less or an equal amount of stations.
-In diesem Pseudocode-Ansatz waren die Schranken vertauscht, wodurch die Liste
-leer erschien, weil \texttt{range} nur aufwärts zählt. Eigentlich gemeint war
-\texttt{range(LC, UC)}, von der unteren zur oberen Schranke. Hinzu kam, dass UC in
-diesem Versuch tatsächlich nie erreicht wurde, weil \texttt{range} so zählt:
-$[LC, UC)$, d.\,h. \texttt{range} stoppt genau bevor UC erreicht wird. Das ist
-mathematisch korrekt, aber eigentlich nötig war \texttt{range(LC, UC+1)}, was
-schließlich $[LC, UC]$ entspricht und für diesen Ansatz notwendig war. Außerdem
-hatte die Bedingung, die die Länge der Stationsliste \texttt{ergebnis} mit der
-Anzahl der Stationen vergleicht, ein falsches Größer-gleich-Zeichen:
-\texttt{len(ergebnis) >= m} würde bedeuten, dass eine Liste 9 Stationen haben
-könnte, obwohl nur 7 verfügbar sind, und die Schleife wäre nach der ersten
-Iteration beendet. Eigentlich nötig war \texttt{len(ergebnis) <= m}, denn damit
-eine Liste zulässig ist, darf sie höchstens so viele Stationen verwenden, wie
-verfügbar sind.
+in this pseudocode approach the bounds where switched,
+that way the list appeared to be empty because range is 
+only counting up. what actually meant to be there was
+"'range(LC, UC)"' from lower to upper bound. on top of that
+UC was actaully never met in this attempt, because range counts 
+like this [LC, UC) but range stops right before it reaches UC, 
+which is mathemtically correct but what actually needed to be there
+was "'range(LC, UC+1)"' which is finally equivilant to [LC, UC],
+which is what was neccessary for this appraoch. Furthermore 
+the condition, comparing the length of the list of stations "'ergebnis"' 
+to the number of stations, had a false larger or equal sign, 
+len(ergebnis) >= m, would mean that a list could have 9 staions 
+even though only 7 are available. and the loop would be 
+finished after the first iteration. What actually needed to be there was
+len(ergebnis) <= m, because for a list to be 
+feasable, the list must use less or an equal amount of stations.
+\\\\
+throughout the implementatoin process, a multitude of such misunderstandings
+and hidden followup mistakes happened, but there are some general patterns
+that can be established when looking at the documented process of 
+comming up with solutions and trying to wrap around theoretical concepts 
+and how the translate into implementation.
+\\\\
+1. most implementations did not come from scratch, they usually had to be
+guided. So there was a notable reaccuring problem with translating concepts.
+2. if something came to mind, the idea was usually correct, but as seen
+in some of the examples there were instances were code produced wron outcomes 
+because of some false implemented sign, order or calculation. 
+3. translating mathematical formulars into python.
+\\\\
+In conclusion, there were a moderate amount of difficulties and 
+challaging parts for the implementation, but also strong 
+learning curves that expanded across the implementation process,
+compared to just looking at the theoretical part of matter. 
 
-% EN: throughout the implementatoin process, a multitude of such misunderstandings
-% EN: and hidden followup mistakes happened, but there are some general patterns
-% EN: that can be established when looking at the documented process of 
-% EN: comming up with solutions and trying to wrap around theoretical concepts 
-% EN: and how the translate into implementation.
-Während des gesamten Implementierungsprozesses traten zahlreiche solcher
-Missverständnisse und versteckter Folgefehler auf. Es lassen sich jedoch einige
-allgemeine Muster feststellen, wenn man den dokumentierten Prozess betrachtet,
-in dem Lösungen gefunden und theoretische Konzepte durchdrungen wurden und wie
-sie sich in die Implementierung übertragen lassen.
-
-% EN: 1. most implementations did not come from scratch, they usually had to be
-% EN: guided. So there was a notable reaccuring problem with translating concepts.
-% EN: 2. if something came to mind, the idea was usually correct, but as seen
-% EN: in some of the examples there were instances were code produced wron outcomes 
-% EN: because of some false implemented sign, order or calculation. 
-% EN: 3. translating mathematical formulars into python.
-\begin{enumerate}
-  \item Die meisten Implementierungen entstanden nicht vom leeren Blatt, sie
-  mussten meist angeleitet werden. Es gab also ein deutlich wiederkehrendes
-  Problem beim Übertragen von Konzepten.
-  \item Wenn eine Idee kam, war sie meist richtig, aber wie in einigen der
-  Beispiele zu sehen, gab es Fälle, in denen der Code wegen eines falsch
-  umgesetzten Vorzeichens, einer falschen Reihenfolge oder Berechnung falsche
-  Ergebnisse lieferte.
-  \item Das Übertragen mathematischer Formeln in Python.
-\end{enumerate}
-% EN: In conclusion, there were a moderate amount of difficulties and 
-% EN: challaging parts for the implementation, but also strong 
-% EN: learning curves that expanded across the implementation process,
-% EN: compared to just looking at the theoretical part of matter. 
-Zusammenfassend gab es eine moderate Anzahl an Schwierigkeiten und
-herausfordernden Stellen bei der Implementierung, aber auch deutliche Lernkurven,
-die sich über den gesamten Implementierungsprozess erstreckten, verglichen damit,
-nur den theoretischen Teil der Sache zu betrachten.
-
-
+% \begin{table}[htbp]
+%   \centering
+%   \caption{KI-Anteil pro Funktion}
+%   \label{tab:notation_salbp}
+%   \begin{tabular}{@{}lllp{6.5cm}@{}}
+%     \toprule
+%     Funktion  & Zeichen & Herkunft       \\
+%     \midrule
+%     simulated\_annealing (Hauptschleife) & Vorlage & GeeksforGeeks (Link im Code). Die Bausteine hast du ersetzt \\
+%     $V$   & Set of tasks; $V = \{1,\dots,n\}$  \\
+%     $m$   & Number of stations; index $k=1,\dots,m$  \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
