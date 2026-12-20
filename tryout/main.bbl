@@ -1,25 +1,19 @@
 \begin{thebibliography}{}
 
 \bibitem[McMullen und Frazier 1998]{mcmullen1998}
-McMullen, P.~R. und Frazier, G.~V., {Using simulated annealing to solve a
-  multiobjective assembly line balancing problem with parallel workstations}.
-\newblock {\em International Journal of Production Research},
-  36(10):2717--2741.
+McMullen, P.~R. und Frazier, G.~V., {Using simulated annealing to solve a multiobjective assembly line balancing problem with parallel workstations}.
+\newblock {\em International Journal of Production Research}, 36(10):2717--2741.
 
 \bibitem[Otto et~al. 2013]{otto2013}
-Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design
-  for solution algorithms on the example of SALBPGen for assembly line
-  balancing}.
+Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design for solution algorithms on the example of SALBPGen for assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 228(1):33--45.
 
 \bibitem[Scholl und Becker 2006]{scholl2006}
-Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution
-  procedures for simple assembly line balancing}.
+Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution procedures for simple assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 168(3):666--693.
 
 \bibitem[Suresh und Sahu 1994]{suresh1994}
-Suresh, G. und Sahu, S., {Stochastic assembly line balancing using simulated
-  annealing}.
+Suresh, G. und Sahu, S., {Stochastic assembly line balancing using simulated annealing}.
 \newblock {\em International Journal of Production Research}, 32(8):1801--1810.
 
 \end{thebibliography}

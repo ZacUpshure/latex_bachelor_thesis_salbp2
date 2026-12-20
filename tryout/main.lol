@@ -22,7 +22,6 @@
 \contentsline {lstlisting}{\numberline {4.21}{\ignorespaces Auschnitt task assignment c Funktion}}{26}{lstlisting.4.21}%
 \contentsline {lstlisting}{\numberline {4.22}{\ignorespaces Auschnitt task assignment c Funktion}}{27}{lstlisting.4.22}%
 \contentsline {lstlisting}{\numberline {4.23}{\ignorespaces Pseudo-code}}{28}{lstlisting.4.23}%
-\contentsline {lstlisting}{\numberline {5.1}{\ignorespaces summary\_json}}{31}{lstlisting.5.1}%
+\contentsline {lstlisting}{\numberline {5.1}{\ignorespaces Ausschnitt run log}}{31}{lstlisting.5.1}%
 \contentsline {lstlisting}{\numberline {5.2}{\ignorespaces Ausschnitt run log}}{32}{lstlisting.5.2}%
 \contentsline {lstlisting}{\numberline {5.3}{\ignorespaces Ausschnitt run log}}{32}{lstlisting.5.3}%
-\contentsline {lstlisting}{\numberline {5.4}{\ignorespaces Ausschnitt run log}}{33}{lstlisting.5.4}%

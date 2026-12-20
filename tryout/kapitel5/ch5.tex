@@ -63,23 +63,9 @@ Structure of the experiment:
 \newpage
 \section{Ergebnisse}
 \label{sec:result}
-\begin{lstlisting}[language=python, caption=summary\_json]
-{
-  "config": {
-    "m": 7,
-    "seed": 42,
-  },
-  "summary": {
-    "rpw_better": 325,
-    "rpw_worse": 164,
-    "equal": 36,
-    "mean_diff_percent": 0.33148104837923836
-  }
-}
-\end{lstlisting}
 The result reveals that within the experiment the rpw initial solution
 delivered a shorter cycletime a lot more often then random did, 
-but the difference of the projection is rather small.
+but the difference of the projection is rather small.\\
 \begin{table}[htbp]
   \centering
   \caption{Konfiguration}
@@ -119,14 +105,14 @@ der die Zufällige Lösung erstellt, nicht optimal verlaufen.
 selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
 durch das komplette experiement. 
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_71 | (*@\colorbox{yellow}{SA-Zufall | Start c=9258}@*) -> SA c=1818
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | SA-RPW    | Start c=1481 -> SA c=1481
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_72 | (*@\colorbox{yellow}{SA-Zufall | Start c=6474}@*) -> SA c=1488
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
-    2026-12-14 01:07:24 | INFO    | salbp2 | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
+... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
+... | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
+... | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
+... | instance_n=50_71 | (*@\colorbox{yellow}{SA-Zufall | Start c=9258}@*) -> SA c=1818
+... | instance_n=50_72 | SA-RPW    | Start c=1481 -> SA c=1481
+... | instance_n=50_72 | (*@\colorbox{yellow}{SA-Zufall | Start c=6474}@*) -> SA c=1488
+... | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
+... | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
 Die Startwerte die zufällig generiert wurden, sind übermäßig groß im vergleich zu 
 den RPW Startwerten, das liegt daran wie bereits angesprochen im implementierungs 
@@ -176,15 +162,13 @@ nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
   ...
 }
 \end{lstlisting} 
-Daraus zeigt sich auch dass nach der SA optimierung, dieser Vorsprung 
-aufgeholt wird, was sich auch
-% (Satz unvollständig: der Rest war Claudes Übersetzung, siehe main)
+From that it becomes visable that the large projection from the RPW start 
+(Listing 5.1) is catching up in SA for the most part, which 
+in regards to the claims made in [Scholl und Becker 2006, Abschn. 5.3.2–5.3.3]
+seems to be affirming. They report about this behavior using the Tabu-search
+that the initial solution when solving SALBP-2 does not hold a significant 
+impact on the result. At least in this specific setting, this turned out to 
+be the case with SA as well, which awnsers the first part of the 
+research question. The question about how this varies depending on the 
+instance size remains open.
 
-\section{Misserfolge und Grenzen}
-\label{sec:failed_lim}
-
-\section{Diskussion}
-\label{sec:discuss}
-
-\section{Vergleich mit bestehenden Lösungen}
-\label{sec:compair}
