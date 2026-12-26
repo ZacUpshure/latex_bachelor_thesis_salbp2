@@ -1,5 +1,38 @@
 \chapter{Implementierung}
 
+\section{Pseudocode}
+\begin{table}[htbp]
+  \centering
+  \caption{pseudo code overview}
+  \label{tab:exp_config}
+  \begin{tabular}{@{}lllp{6.5cm}@{}}
+    \toprule
+    Inhalt  & Pseudocode       \\
+    \midrule
+    Klassen                 & CLASS, THIS \\
+    Funktionskopf           & FUNCTION \\
+    Ein- und Ausgabe        & INPUT, OUTPUT   \\
+    Zuweisung               & ←   \\
+    if, else                & IF, ELSE   \\
+    Schleife                &  FOR, IN, WHILE  \\
+    Und, Oder               &  AND, OR  \\
+    Rückgabe                & RETURN   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{lstlisting}[language=Pseudocode, caption=Example Pseudocode]
+FUNCTION LARGEST_VALUE(L)
+INPUT: non emtpy list of number L
+OUTPUT: largest number within L
+Max ← L[0]
+FOR every x IN L
+    IF x > Max
+    Max ← x
+RETURN Max
+\end{lstlisting}
+
+
 \section{Übersicht der technischen Realisierung}
 
 The Software is written in Python 3.13. and needs at least version 3.13
@@ -56,13 +89,14 @@ station can have many relations to other stations.\fc{F25} for that reason,
 there is another type that suits this structure better. In this case 
 a list of tuples gave a flexable ground to later perform algorithms and 
 operations.
-\begin{lstlisting}[language=Python, caption=Instanz Klasse]
-class Instance:
-    def __init__(self, name: str, n: int, task_time: dict[int, int], precedence: list[tuple[int, int]]):
-        self.name = name
-        self.n = n
-        self.task_time = task_time
-        self.precedence = precedence
+\begin{lstlisting}[language=Pseudocode, caption=Instanz Klasse]
+CLASS Instance:
+    FUNCTION CONSTRUCTOR(name, n, task_time, precedence)
+    INPUT: the name of the instance: name, number of tasks: n, tasktimes that the tasks need to process: tasktime, the relations between the tasks: precedences.  
+        THIS name ← name
+        THIS n ← n
+        THIS task_time ← task_time
+        THIS precedence ← precedence
 \end{lstlisting}
 
 
@@ -104,40 +138,44 @@ line stars and ends with the less than / greater than signs. And than there
 is a case distinction, in which section we are which controlls how and where 
 the data is stored. The .strip() method removes the $\setminus n$ hence there 
 is only the contents of clean line left.
-\begin{lstlisting}[language=Python, caption=Parse Funktion]
-    instance_name = Path(filepath).stem
 
-    with open(filepath, encoding="utf-8") as f:
-        for line in f:
-            clean_line = line.strip()
-            if not clean_line:
-                continue
+\begin{lstlisting}[language=Pseudocode, caption=Parse Funktion]
 
-            if clean_line.startswith("<") and clean_line.endswith(">"):
-                section = clean_line
-                continue
+FUNCTION PARSE(file)
+INPUT:  path to the individual file: filepath.
+OUTPUT: instance
+    instance ← file name
+    open file as iterable foo
+    section ← "<number of tasks>"
 
-            if section == "<number of tasks>":
-                n = int(clean_line)
-            elif section == "<task times>":
-                task, time = clean_line.split()
-                task_time[int(task)] = int(time)
-            elif section == "<precedence relations>":
-                pred, succ = clean_line.split(",")
-                precedence.append((int(pred), int(succ)))
+    FOR every line bar IN foo
+        IF bar starts with "<"
+            read bar 
+            sections ← bar
+        IF section is eqal to "<number of tasks>"
+            instance.n ← bar
+        IF section is eqal to "<task times>"
+            instance.task_time ← bar
+        IF section is eqal to "<precedence relations>"
+            instance.precedence ← bar
+
+    RETURN instance
+
 \end{lstlisting}
 To parse every file in the folder, the second function iteratively calls
 the parse function on every file within the directory. And also appends the
 instance that is returned each iteration to the list of instances,
 that is later being returned after the loop ends.
 
-\begin{lstlisting}[language=Python, caption=Parse Folder Funktion]
-    instances: list[Instance] = []
+\begin{lstlisting}[language=Pseudocode, caption=Parse Folder Funktion]
+    folder ← path of folder
+    instances: list of instances
 
-    for file_path in files:
-        instances.append(parse(file_path))
-        
-    return instances
+    FUNCTION PARSE_FOLDER(folder, instances)
+        FOR file IN folder
+            instance ← PARSE(filepath)
+            append instance to instances
+        RETURN instances
 \end{lstlisting}
 
 Because SA needs both predecessors and successors and the RPW 
@@ -152,16 +190,7 @@ automatically sets `succ[i] = []` and then appends `j` at that position.
 In the function for the predecessor, `i` and `j` are swapped; when we 
 write `pred[j].append[i]`,\fc{F27} we get exactly the predecessor.
 
-\begin{lstlisting}[language=Python, caption=convert successors Funktion]
-# convert tuple list into dictionary adjacancy list for successors
-def convert_successors(precedence_list: list[tuple[int, int]]) -> defaultdict[int, list[int]]:
-    succ: defaultdict[int, list[int]] = defaultdict(list)
-    
-    for i, j in precedence_list:
-        succ[i].append(j)
 
-    return succ
-\end{lstlisting}
 \newpage
 \section{Startlösungen} 
 \subsection{RPW Solver mit suche über c}
@@ -170,95 +199,139 @@ the sum of its own task time and the sum of all task times of its direct
 and indirect successors. (reference in theory).
 So iterative dfs is usefull here because it uses a stack to collect tasks 
 that are in reach from the start, which includes direct and indirect successors. 
-
-\begin{lstlisting}[language=Python, caption=iterative dfs Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=iterative dfs Funktion]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
-def iterative_dfs(precedence_list: defaultdict[int, list[int]], start: int) -> set[int]:
-    gefunden: set[int] = set()  # Track visited nodes
-    offen: list[int] = [start]  # Stack for DFS
+FUNCTION ITERATIVE_DFS(successors, start)
+INPUT: list of tasks to traverse: successors, starting point task: start
+OUTPUT: set of all direct and indirect successors
 
-    while offen:                        # Continue until stack is empty
-        aktuell = offen.pop()           # Pop a node from the stack
-        for j in precedence_list[aktuell]:
-            if j not in gefunden:       
-                gefunden.add(j)         # Mark node as visited
-                offen.append(j)         # add node to stack
-
-    return gefunden
+    visited ← set()
+    stack ← [start] 
+    WHILE stack:
+        node ← pop a node from stack
+        FOR every successor IN successors[node]
+            IF successor NOT IN visited 
+                add successor to visited 
+                add successor to stack
+    RETURN visited
+    
 \end{lstlisting}
-the rpw function takes a task, collects their successors and than 
-adds the tasktimes of all successors onto the tasktime of that task.
-\begin{lstlisting}[language=Python, caption=rpw Funktion]
-def rpw(task: int, tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> int:
-    nachfolger = iterative_dfs(adj, task)
-    gesamtzeit = tasktimes[task] 
-    for t in nachfolger:
-        gesamtzeit = gesamtzeit + tasktimes[t]
-    return gesamtzeit
+
+\begin{lstlisting}[language=Pseudocode, caption=TASK\_ASSIGNMENT\_C Funktion]
+FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
+INPUT: cycletime: c, priority_list, tasktimes, predecessors
+OUTPUT: assignment of tasks to stations
+
+    unassigned ← copy of priority_list
+    assigned ← []
+    stations ← []
+    
+    WHILE unassigned NOT empty
+
+        station ← []
+        task_found ← TRUE
+        load ← 0
+
+        WHILE task_found IS TRUE 
+            task_found ← FALSE
+
+            FOR task IN unassigned
+                tasktime ← tasktimes[task]
+                IF all predecessors[task] IN assigned AND load + tasktime <= c
+                    add task to assigned
+                    add task to station
+                    remove task from unassigned
+                    load ← load + tasktime 
+                    task_found ← TRUE
+                    BREAK
+        add station to stations
+    RETURN stations
 \end{lstlisting}
-rpw all uses the rpw function to repeat that process for all tasks.
-\begin{lstlisting}[language=Python, caption=rpw all Funktion]
-def rpw_all(tasktimes: dict[int, int], adj: defaultdict[int, list[int]]) -> dict[int, int]:
-    ergebnis: dict[int, int] = {}
-    for task in tasktimes:                          
-        ergebnis[task] = rpw(task, tasktimes, adj)
-    return ergebnis
+% list of positional weights sorted descending, starting from the largest position.
+
+\begin{lstlisting}[language=Pseudocode, caption=Positional weight Funktion]
+    FUNCTION POSITIONAL_WEIGHT(current_task, tasktimes, successors)
+    INPUT: current_task, dictionary for the tasktimes, dictionary of successors.
+    OUTPUT: the positional weight of the current task.
+        positional_weight ← tasktimes[current_task]
+        dfs_list ← ITERATIVE_DFS(successors, current_task) 
+        
+        FOR every task IN dfs_list 
+            positional_weight ← positional_weight + tasktimes[task]
+            
+        RETURN positional_weight
 \end{lstlisting}
-After that the result is a dictionary that contains the positional weights
-of all tasks of a respective instance. At this point the list is not yet
-sorted.\fc{F28} In order to obtain the ranked position weight as the name states,
-the list needs to be sorted in a descending way. So it starts with the
-largest positional weight and decreases from there. By the time the 
-tasks are now sorted, the positional weight can be discarded. The only 
-reason the positional weight was calculated was so it could be used to 
-sort the list of tasks by that value.  
-\newpage
-From the ranked list which is stored in "'unassigned"' in this excerpt, the function
-uses greedy logic to open\fc{F29} the first task that still fits in the remaining time
-that is left until the station load surpasses c. Also its predecessors need to be 
-already assigned. After that, it repeats. When the station load reaches (<= c),\fc{F30} the station 
-closes and the next one opens up.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    while unassigned:
-        station: list[int] = []
-        load = 0
 
-        while True:
-            for t in unassigned:                  # immer wieder von vorn
-                fits = load + tasktimes[t] <= c
-                available = all(p in assigned for p in predecessors[t])
-                if fits and available:
-                    station.append(t)
-                    assigned.add(t)
-                    unassigned.remove(t)
-                    load += tasktimes[t]
-                    break                         # suche wieder oben beginnen
-            else:                                 # for-Schleife ohne break: nichts passt mehr
-                break
+POSITIONAL\_WEIGHT
+1. each task utlize the successors of a current task and sum their tasktimes
+2. take the tasktime of the current task and add that to the sum of tasktimes of its successors
+3. return the positional weight. 
 
-        if not station:                           # schutz gegen endlosschleife
-            raise ValueError(f"Keine Aufgabe zuordenbar (t_max > c?): {unassigned}")
 
-        stations.append(station)
+\begin{lstlisting}[language=Pseudocode, caption=Positional Weight List Funktion]
+    FUNCTION POSITIONAL_WEIGHT_LIST(tasktimes, successors)
+    INPUT: dictionary for the tasktimes, dictionary of successors.
+    OUTPUT: dictionary of positional weights of the instance.
+        positional_weight_list ← {} 
+        
+        FOR every dictionary key IN tasktimes
+            positional_weight ← POSITIONAL_WEIGHT(key, tasktimes, successors)
+            positional_weight_list[key] ← positional_weight           
+        RETURN positional_weight_list
 \end{lstlisting}
-(KI-generiert, K06)
-The last step is then to eventually solve SALBP-2 by establishing an
-interval between the lower and upper bound and then iterating 
-over the c values within that interval and calculate the list of assignment
-with each c value and stop once the first list is found, where the lenght
-is smaller or equal to m, and return that list of assignments together with
-the c value that was used to set the limit of station loads, within the interval 
-of the bounds. (reference in theory)
-\begin{lstlisting}[language=Python, caption={Auschnitt task assignment c Funktion\protect\fc{F31}}]
-    lc = max(max(tasktimes.values()), -(-sum(tasktimes.values()) // m))
-    uc = 2*lc
 
-    for c in range(lc, uc+1):
-        result: list[list[int]] = task_assignment_c(priority_list, tasktimes, predecessors, c)
+POSITIONAL\_WEIGHT\_LIST 
+1. traverse the list of tasks   
+2. each task do RPW
+3. append to the list of positional weights   
+4. return list of positional weights 
 
-        if len(result) <= m: 
-            return c, result
+\begin{lstlisting}[language=Pseudocode, caption=Solve Salbp2 Funktion]
+    FUNCTION SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
+    INPUT: number of stations: m, list of positional weight descending: priority_list, tasktimes, predecessors.
+    OUTPUT: feasable solution (c, assignments).
+        lc ← lower bound
+        uc ← upper bound
+
+        FOR every c FROM lc TO uc
+            assignment ← TASK_ASSIGNMENT_C(c, tasktimes, priority_list, predecessors)
+
+            IF items of assignment <= m 
+                RETURN c, assignment  
+
+
 \end{lstlisting}
+
+SOLVE\_SALBP2
+1. calculate lower bound and upper bound
+2. iterate over c inside the intervall of bounds and produce assignments of tasks with that given c
+3. return the first assignment of tasks that does not surpass the number of stations available m. 
+
+\begin{lstlisting}[language=Pseudocode, caption=RPW Solver Funktion]
+    FUNCTION RPW_SOLVER(instance, m)
+    INPUT:  Instance object: instance, number of stations m.
+    OUTPUT: initial solution (c, assignments)
+    
+        tasktimes ← instance.tasktimes
+        precedences ← instance.precedence
+        
+        # vorränge in vorgänger und nachfolger umwandeln
+        successors ← convert precedences to successors
+        predecessors ← convert precedences to predecessors
+        
+        # 1. create list of positional weights    
+        positional_weight_list ← POSITIONAL_WEIGHT_LIST(tasktimes, successors)
+        
+        # 2. sort the list to create the Rank
+        priority_list ← sort positional_weight_list tasks descending by positional weight
+        
+        # 3. solve salb-2 with the priority list created by RPW
+        c, assignment ← SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
+        
+        # 4. return result as initial solution 
+        RETURN c, assignment
+\end{lstlisting}
+
 \newpage
 \subsection{Zufallsstart}
 
@@ -272,12 +345,81 @@ those tasks are available, that are not yet chosen but all of its predecessors w
 Out of these tasks one is beeing picked. In order to calculate lo, a 
 topological order is needed, so when a task is up, all the predecessors
 are already assigend to a station.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    while len(order) < len(tasks):
-        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
-        j = rng.choice(available)           
-        order.append(j)                     
-        done.add(j)
+%\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
+%    while len(order) < len(tasks):
+%        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
+%        j = rng.choice(available)           
+%        order.append(j)                     
+%        done.add(j)
+%\end{lstlisting}
+
+\begin{lstlisting}[language=Pseudocode, caption=Random order Funktion]
+    FUNCTION RANDOM_ORDER(tasks, predecessors)
+    INPUT: list of tasks, dictionary of predecessors.
+    OUTPUT: sequence of tasks as a list.
+
+        sequence ← []
+        assigned ← set()
+
+        WHILE sequence does NOT include all tasks
+            qualified_to_draw ← [] 
+            FOR task IN tasks 
+                IF task NOT IN assigned AND all predecessors[task] IN assigned
+                    add task to qualified_to_draw 
+            
+            random_pick ← random task of qualified_to_draw
+
+            add random_pick to sequence 
+            add random_pick to assigned
+
+        RETURN sequence
+
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=ASSIGN\_RANDOM\_STATION Funktion]
+    FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
+    INPUT: randomly sorted sequence of tasks, dictionary of predecessors, number of stations: m.
+    OUTPUT: dictionary of assignments between, task and station.
+
+        assignment ← {}
+
+        FOR every task IN sequence
+            lm ← max station of tasks predecessors (first station if there are no predecessors)
+            um ← m - 1
+
+            random_station ← one random station FROM lm TO um
+            assignment[task] ← random_station
+            
+        RETURN assignment
+
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=RANDOM\_SOLVER Funktion]
+    FUNCTION RANDOM_SOLVER(predecessors, tasktimes, m)
+    INPUT: predecessors, tasktimes, m 
+    OUTPUT: c, stations
+
+    tasks ← all key elements of tasktimes
+    sequence ← RANDOM_ORDER(tasks, predecessors)
+
+    assignment ← ASSIGN_RANDOM_STATION(
+        sequence,
+        predecessors,
+        m)
+        
+    stations ← []
+
+    FOR every station FROM 0 TO m - 1
+        create empty list []
+        add list to stations
+
+    FOR every task IN sequence
+        assigned_station ← assignment[task]
+        list_of_assigned_station ← stations[assigned_station]
+
+        append task to list_of_assigned_station
+
+    c ← objective(assignment, tasktimes)
+
+    RETURN c, stations
 \end{lstlisting}
 
 assign\_random\_stations makes the tasks one after another
@@ -292,15 +434,7 @@ Each task is being assigned to a station starting from lo, since lo
 is the highest station of its predecessors, therefor the station is never 
 before a predecessor. hi is the highest station available for assigning to 
 a task, which is always the last station m - 1 .
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    solution: dict[int, int] = {}
-    for j in order:
-        lo = max((solution[p] for p in pred[j]), default=0)      # 
-        hi = m - 1                                               # 
-        solution[j] = rng.randint(lo, hi)
 
-    return solution
-\end{lstlisting}
 The order needs to be established first, because as mentioned above, 
 lo is based on the highest predecessor, which is only possible to do 
 if the predecessors are known in the first place. And the reason 
@@ -341,12 +475,123 @@ Sometimes the change is also applied if the change is worse as well.
 \\\\
 The objective function calculates the station load of every station,
 with the largest load being c.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-for task, station in solution.items():
-        station_loads[station] += tasktimes[task] 
-
-    max_time = max(station_loads.values())
+\begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion]
+FUNCTION LIST_TO_DICT(assignment)
+INPUT: list of stations, each a list of tasks
+OUTPUT: dictionary of tasks, where each task has exactly one station
+    assignment_dict ← {}
+    FOR every station FROM 0 TO number of stations - 1
+        FOR every task IN assignment[station]
+            assignment_dict[task] ← station
+    RETURN assignment_dict
 \end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=IS\_FEASIBLE Funktion]
+FUNCTION IS_FEASIBLE(assignment, successors)
+INPUT: dictionary of assignment, dictionary of successors 
+OUTPUT: boolean of feasibility 
+    FOR every task IN assignment
+        FOR every successor IN successors[task]
+            IF assignment[task] > assignment[successor]
+                RETURN FALSE
+    RETURN TRUE
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=BOUNDS Funktion]
+FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
+INPUT: task, assignment, successors, predecessors ,m
+OUTPUT: low, high
+
+    predecessors_list ← []
+    successors_list ← []
+
+    IF predecessors[task] is empty
+        low ← 0 
+    ELSE
+        FOR every predecessor IN predecessors[task]
+            pred_station ← assignment[predecessor]
+            append pred_station to predecessors_list
+        low ← max(items of predecessors_list)
+    IF successors[task] is empty
+        high ← m-1 
+    ELSE
+        FOR every successor IN successors[task]
+            succ_station ← assignment[successor]
+            append succ_station to successors_list
+        high ← min(items of successors_list)
+
+    RETURN low, high
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=SHIFT\_NEIGHBOR Funktion]
+FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
+INPUT: assignment, predecessors, successors, m, max_tries
+OUTPUT: neighbor or none
+
+    FOR run FROM 1 TO max_tries
+        random_task ← Choose a random key FROM assignment
+        low, high ← BOUNDS(random_task, assignment, successors,  predecessors ,m)
+    
+        list_of_stations ← []
+        FOR every station FROM low TO high
+            append station to list_of_stations
+    
+        remove assignment[random_task] FROM list_of_stations
+        IF list_of_stations IS NOT empty
+            neighbor ← copy of assignment
+            random_station ← Choose a random station FROM list_of_stations
+            neighbor[random_task] ← random_station
+            RETURN neighbor
+    
+    RETURN none
+            
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=OBJECTIVE Funktion]
+FUNCTION OBJECTIVE(assignment, tasktimes)
+INPUT: assignment, tasktimes
+OUTPUT: max load
+    load ← {}
+    
+    FOR every task IN assignment
+        station ← assignment[task]
+
+        IF station IS NOT IN load
+           load[station] ← 0 
+        
+        load[station] ← load[station] + tasktimes[task]
+
+    max_load ← max(values of load)
+    
+    RETURN max_load
+\end{lstlisting}
+\begin{lstlisting}[language=Pseudocode, caption=SIMULATED\_ANNEALING Funktion]
+FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, cooling_rate, min_temp, iterations_per_temp, tasktimes, max_tries)
+    #1 prepare
+    current ← LIST_TO_DICT(start)
+    best ← copy of current
+    current_score ← OBJECTIVE(current, tasktimes)
+    best_score ← copy of current_score
+    #2 set the temp
+    temp ← initial_temp
+
+    #3 outer loop
+    WHILE temp > min_temp
+        #4 inner loop
+        FOR every step FROM 1 TO iterations_per_temp
+            neighbor ← SHIFT_NEIGHBOR(current, predecessors, successors, m, max_tries)
+            IF neighbor IS none 
+                continue
+            neighbor_score ← OBJECTIVE(neighbor, tasktimes)
+            delta ← neighbor_score - current_score
+            IF delta <= 0 OR random number FROM 0 TO 1 that is < e^(-delta / temp)
+                current ← neighbor
+                current_score ← neighbor_score
+                IF current_score < best_score
+                    best ← copy of current
+                    best_score ← copy of current_score
+        #5 cool        
+        temp ← temp * cooling_rate
+    #6 return    
+    RETURN best, best_score
+\end{lstlisting}
+
 
 
 shift\_neighbor builds a neighbor by randomly picking a task and 
@@ -361,24 +606,7 @@ and successors on 5 and 6, then the task is allowed to be assigned in
 2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
 Eventually the function choses a random station out of the allowed stations,
 except for the current station.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-            candidate = shift_neighbor(current, pred, succ, m, rng)
-            if candidate is None:
-                continue
-            candidate_score = objective(candidate)
-\end{lstlisting}
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-for _ in range(max_tries):
-        j = rng.choice(tasks)                             # zufälligen Task wählen
-        lo, hi = bounds(j, solution, pred, succ, m)       # Bereich mit bounds berechnen
-        moeglich = [s for s in range(lo, hi + 1) if s != solution[j]]  # Stationen ohne die aktuelle
-        if moeglich:
-            neu = solution.copy()                # Kopie der Lösung
-            neu[j] = rng.choice(moeglich)        # zufällige Station aus moeglich
-            return neu
-    
-    return None
-\end{lstlisting}
+
 After the neighbor is built and the solution is rated, the next step is 
 to accept the change or not. This depends on wether c became less
 or stood the same, in which case SA always accepts. If c became 
@@ -387,26 +615,14 @@ Temperature T, how many times will be accepted. This
 implementation of SA is capable of accepting worse outcomes
 in moderation, which is needed in order to not be caught in local 
 optima.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-            delta = candidate_score - current_score
 
-            if delta <= 0 or rng.random() < math.exp(-delta / temperature):
-                current = candidate
-                current_score = candidate_score
-\end{lstlisting}
 \newpage
 The new best solution that occured so far is being saved to remember.
 And whatever value was the best score in the end, will be returned.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-                if current_score < best_score:
-                    best = current.copy()
-                    best_score = current_score
-\end{lstlisting}
+
 After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
 Starting with T=100 and ending when T falls beyond 0,001.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-temperature *= cooling_rate
-\end{lstlisting}
+
 For this particular scenario, the choice of a dictionary was adding 
 efficiency because, seing where a specific task is, happens instantly. 
 shifting a task is a single allocation. Chosing a datastructure that
@@ -458,25 +674,12 @@ result of SA is being validated for feasability, and afterwards
 the result, if feasable is being appended with its own entry 
 containing the instance name, variant of SA, etc.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-        results.append({
-           "instance": ...,
-           "variant": "SA-RPW",
-           "initial_solution_c": ...,
-           "initial_solution_a": ...,
-           "c": ...,
-           "assignment": ...,
-        })
+
 \end{lstlisting}
 Finally the whole run returns with 2 entry, which are the exact 
 configurations and the list of results.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    return {
-        "config": {
-            "m": m,
-            "seed": seed,
-        },
-        "results": results,
-    }
+
 \end{lstlisting}
 \subsection{evaluation\_job}
 The research question is being awnsered by the data of the evaluation.
@@ -487,13 +690,7 @@ And as established before, better means shorter cycletime.
 In every instance, the results of c are being compared, 
 from using SA with RPW and Random initial solution, side by side.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    for name in names:
-        rows.append({
-            "instance": name,
-            "c_rpw":    mean(werte[(name, "SA-RPW")]),   # Mittelwert von werte[(name, "SA-RPW")]
-            "c_random": mean(werte[(name, "SA-Zufall")]),   # Mittelwert von werte[(name, "SA-Zufall")]
-        })
-    return rows
+
 \end{lstlisting}
 \newpage
 As mentioned above the evaluation calculates by how many percent the RPW 
@@ -501,21 +698,7 @@ based solutions was better, equal or worse.\fc{F39}
 For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
 RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
 \begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-    for row in rows:
-        c_rpw = row["c_rpw"]
-        c_random = row["c_random"]
-        # 1. diff ausrechnen und an diffs anhängen
-        diff = (c_random - c_rpw) / c_random * 100
-        diffs.append(diff)
-        # 2. passenden Zähler erhöhen
-        if c_rpw < c_random:          # RPW hat die kleinere Taktzeit
-            better += 1
-        elif c_rpw == c_random:        # beide gleich
-            equal += 1
-        else:
-            worse += 1
 
-    mean_diff_percent = mean(diffs)
 \end{lstlisting}
 The lower bound may not be the absolute optimum because 
 it doesnt take the precedences into account. For example

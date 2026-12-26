@@ -59,7 +59,16 @@
     aboveskip=1.2em,
     belowskip=0.8em,
     % Umlaute in Kommentaren erlauben
-    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1 {←}{{$\leftarrow$}}2
+}
+
+% Eigene Sprache für Pseudocode
+\lstdefinelanguage{Pseudocode}{
+    sensitive=true,
+    morekeywords={IF,ELSE,FOR,WHILE,RETURN,IN,TO,FROM,AND,OR,NOT,CLASS,THIS,FUNCTION},
+    morekeywords=[2]{INPUT,OUTPUT},
+    morecomment=[l]{//},
+    literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1 {←}{{$\leftarrow$}}2
 }
 
 % Klassischer, akademisch-konservativer Stil (schwarz-weiß, druckfreundlich)
