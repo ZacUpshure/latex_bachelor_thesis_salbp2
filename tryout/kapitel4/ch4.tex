@@ -217,6 +217,20 @@ OUTPUT: set of all direct and indirect successors
     
 \end{lstlisting}
 
+Task assignment C is given a fixed cycle time, which it uses to fill stations
+with tasks as long as the station load does not surpass or exceed this value.
+In order for a task to be assignable, it needs all its predecessors to be
+assigned beforehand. Once another task would be about to exceed the C value
+when adding the task time onto the station load, the task would be skipped, and
+the function is searching through the remaining tasks in order to look if the
+tasks that come afterwards would still fit into this current station that is
+being assigned right now. And only if all other remaining tasks would not fit,
+then the station would close down and open another one. The tasks are being
+checked in order of priority, ranging from highest to lowest. Before a task
+will be added to the station, there will be a check that restarts at the top,
+although this is simply a safeguard, because predecessors already rank higher
+in RPW.
+
 \begin{lstlisting}[language=Pseudocode, caption=TASK\_ASSIGNMENT\_C Funktion]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
 INPUT: cycletime: c, priority_list, tasktimes, predecessors
