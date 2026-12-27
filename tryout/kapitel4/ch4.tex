@@ -50,36 +50,29 @@ minimum temperature. In the final version the
 code for the MIP solver is commented out, the reason being that the time
 that the software needs would increase so much that it would take too long 
 to conduct the experiments of the instances in a loop. Therefore the 
-commented code is part of the code repository. The first step of everything 
-was to have a data structure that can be used to create objects that hold
-the actual content of the instances. And in order to create instances from
-the benchmark, a parser is necessary as well. Since the benchmark uses its
-own data format "'.alb"', there wasn't a pre-existing parser to do it;
-this was part of the personal contribution together with the instance class.
-After this, the individual solvers and the experiment runner component followed.
-The idea was to go through the procedure step by step; when the data 
-is available for processing, the two methods that the research question 
-is inspecting here, are the RPW algorithm and another algorithm to build
-a random but feasible solution, which are the initial solutions for the
-main Solver. Because in this scenario, the Simulated Annealing method is 
-utilizing an initial solution to perform its optimization on. After testing 
-the two solvers individually the experiment runner came to be, since it is
-running each component or solver after another and uses the result of a 
-function as argument for the next. That started as a sort of sandbox of
-testing the components to later turning the sequence of function calls into 
-a function itself that can be used in a loop. The SA solver uses the 
-implementation of geeksforgeeks.org as referenced in the source code
-for the main loop, but uses different parameters and partially different 
-parameters and some of the content differs as well. 
-Finally there was the last layer which was the pipeline controller,
-although it is noted that this part is entirely AI-generated and is
-not part of the personal contribution among a few other things that 
-were not finished in time. The component is inspired by the way 
-a data pipeline is built, because a pipeline is often just a sequence of 
-tasks that are executed, which is exactly what this is.
-Generally the development process happened 
-from bottom to top, starting with the individual components and then 
-building up to the orchestration layer. 
+commented code is part of the code repository.
+
+The software consists of the following parts, which are firstly the parser and
+the data structure that holds the instances once they are read from the files,
+as well as a pipeline controller that controls the sequence of processes
+happening one after another. It calls the experiment runner, which then calls
+each of the solvers and collects the data from the results. The pipeline
+controller then passes them on to the evaluation job, and finally exports the
+results all together.
+
+The design of this architecture is the author's contribution. That includes the
+idea of the pipeline mechanism, what solvers to implement, how the experiment
+should be structured, and what algorithms to implement. The code of the
+pipeline controller is AI-generated, but the idea behind the design comes from
+the author. The design is a pipeline construct that runs the experiment, the
+solvers and the evaluation like a sequence of tasks, just like a data pipeline.
+The parser and the instance class are the author's contribution as well. Much
+of the code that is used to conduct the actual experiment is partially
+AI-generated and partially borrowed from online websites that contain
+instructions on how to implement certain algorithms, like the SA algorithm or
+the depth first search. The pseudocode is implemented by the author. It is a
+simplified depiction of an implementation that intentionally omits some
+technical details; it shows a conceptual implementation of the code. 
 \newpage
 \section{Parser \& Instanz Klasse}  
 most of the decisions were pretty straightforward when it comes to choosing 
