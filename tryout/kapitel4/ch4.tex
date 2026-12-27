@@ -412,10 +412,10 @@ are already assigend to a station.
         assignment ← {}
 
         FOR every task IN sequence
-            lm ← max station of tasks predecessors (first station if there are no predecessors)
-            um ← m - 1
+            lo ← max station of tasks predecessors (first station if there are no predecessors)
+            hi ← m - 1
 
-            random_station ← one random station FROM lm TO um
+            random_station ← one random station FROM lo TO hi
             assignment[task] ← random_station
             
         RETURN assignment
