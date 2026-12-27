@@ -3,7 +3,7 @@
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
 The experiment is specifically made for the instances 
-of the otto-benchmark specifically the ones with n=50 tasks.\fc{F40} 
+of the otto-benchmark specifically the ones with n=50 tasks. 
 That number of stations is chosen because of the weighing the 
 worload that the mashine has to perform since the expense grows with 
 larger instances but also not having them too small since most optimizations
@@ -35,7 +35,7 @@ The objective of SALBP-2 as discussed throughout the entire thesis,
 is to minimize the cycletime. From that it can be concluded that a smaller cycle time
 means a better solution. This way, a simple way of looking at the 
 results is to look at wether the optimized solution using the SA algorithm
-is better, equal or worse in comparison to the random solution.\fc{F41} In addition,
+is better, equal or worse in comparison to the random solution. In addition,
 calculating a mean difference, to see what the average case would be.
 \\\\
 Structure of the experiment:
@@ -55,7 +55,7 @@ Structure of the experiment:
         Evaluating:
         \begin{enumerate}
             \item comparing c values with and without rpw-start
-            \item calculating by how many percent is RPW better then, equal or worse\fc{F42}
+            \item calculating by how many percent is RPW better then, equal or worse
         \end{enumerate}
     \end{minipage}
 \end{table}
@@ -88,12 +88,12 @@ random start. In this setting the RPW initial solution is leading in about three
 \\\\
 So in relation to the literature, the results seem to affirm the statements of
 Scholl and Becker that the initial solution does not have a significant impact
-in solving SALBP-2.\fc{F43} At least in this specific setting, it 
-does not seem to be the case.\fc{F44} Which also awnsers the research question conclusively.\fc{F45}
+in solving SALBP-2. At least in this specific setting, it 
+does not seem to be the case. Which also awnsers the research question conclusively.
 \\\\   
 Some important limits to keep in mind: within the entire experiment there is only
 one seed used across all components during one run at a time. This can limit 
-the flexability of how the results are reproducable,\fc{F46} and there is als not a
+the flexability of how the results are reproducable, and there is als not a
 known variation to it. The experiment also only looks at instances that 
 have exactly n=50 tasks, which means that in what way a behavior would change 
 if instances become larger or smaller, are not taken into account. The lower
@@ -117,10 +117,10 @@ The randomly generated start values are excessively large compared to the RPW
 start values. As discussed in the implementation chapter, the reason is the
 way the algorithm assigns the tasks. The cycle time is based on the station
 with the highest load. Some stations receive far more tasks than others,
-because the random assignment does not pay attention to balancing.\fc{F47}
+because the random assignment does not pay attention to balancing.
 This is intended for the experiment, since the random solution must not be
 pre-optimized. However, some distributions are so disproportionate that one
-could argue the comparison is unfair.\fc{F48}
+could argue the comparison is unfair.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_random]
 ...  
 {  
