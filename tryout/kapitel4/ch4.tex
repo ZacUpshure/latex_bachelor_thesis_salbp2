@@ -330,7 +330,7 @@ value that is used to produce the assignment.
         uc ← upper bound
 
         FOR every c FROM lc TO uc
-            assignment ← TASK_ASSIGNMENT_C(c, tasktimes, priority_list, predecessors)
+            assignment ← TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
 
             IF items of assignment <= m 
                 RETURN c, assignment  
