@@ -526,6 +526,8 @@ OUTPUT: dictionary of tasks, where each task has exactly one station
 The is feasible function takes the assignments of tasks to stations, as well
 as a dictionary of successors, and returns a Boolean value, true or false,
 depending on whether or not the solution is feasible.
+The simulated annealing function is calling the is feasible function once at
+the top to check the feasibility of the start solution.
 
 \begin{lstlisting}[language=Pseudocode, caption=IS\_FEASIBLE Funktion]
 FUNCTION IS_FEASIBLE(assignment, successors)
