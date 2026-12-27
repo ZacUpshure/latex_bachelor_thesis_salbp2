@@ -16,7 +16,7 @@ Hilfreiche Quellen: Code-Repo (`SALBP-2_Bachelorarbeit`), Scholl & Becker 2006, 
 |---|---|---|---|
 | F1 | "As well as using a MIP Solver …" | Wird der MIP-Solver im Experiment benutzt? | d8caa58 |
 | F2 | "given the same time budget" | Hat SA im Code ein Zeitbudget oder eine feste Zahl an Schritten? | d8caa58 |
-| F3 | "at what instance size …" | Untersucht das Experiment verschiedene Instanzgrößen? | offen (Entscheidung von dir) |
+| F3 | "at what instance size …" | Untersucht das Experiment verschiedene Instanzgrößen? | erledigt (Frageteil gestrichen) |
 | F4 | "SALBP are integer linear programming problems." | Ist SALBP ein ILP oder lässt es sich als ILP formulieren? | d8caa58 |
 
 ## Kapitel 2: Theoretischer Hintergrund
