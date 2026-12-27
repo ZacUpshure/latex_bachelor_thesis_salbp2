@@ -70,9 +70,7 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
     % Solver
     \node[leaf, below=1.4cm of exp]           (sa)  {SA\\Solver};
     \node[leaf, left=0.4cm of sa]             (rpw) {RPW\\Solver};
-    \node[leaf, right=0.4cm of sa]            (mip) {MIP\\Solver};
-    \node[draw, dashed, rounded corners, inner sep=4pt, fit=(rpw)(sa)(mip),
-          label={[note]below:Solver interface}] {};                           % NEU
+    \node[leaf, right=0.4cm of sa, draw=gray, text=gray, dashed] (mip) {MIP\\Solver};
 
     % Kanten
     \draw[flow] (data)   -- (parser);
@@ -85,7 +83,8 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
     \draw[flow] (ctrl.south) ++(1.2,0) -- (export.north)          node[stepno, midway] {4};
 
                              % jetzt Pfeil
-    \foreach \n in {rpw, sa, mip} \draw[flow] (exp.south) -- (\n.north);      % jetzt Pfeile
+    \foreach \n in {rpw, sa} \draw[flow] (exp.south) -- (\n.north);
+    \draw[flow, gray, dashed] (exp.south) -- (mip.north);      % jetzt Pfeile
 
 \end{tikzpicture}
 \end{center}
