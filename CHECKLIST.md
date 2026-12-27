@@ -1,7 +1,9 @@
 # Open writing tasks
 
 ## Listings
-- [x] Every listing names the source file of the code it describes, so pseudocode can be traced to the original code. (Chapter 4 done.)
+- [ ] Every listing names the source file of the code it describes, so pseudocode can be traced to the original code.
+  - [x] Chapter 4 pseudocode listings
+  - [ ] Listings in chapters 3 and 5
 
 ## Tables
 - [ ] Every table is introduced and explained in the running text.
