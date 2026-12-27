@@ -275,6 +275,9 @@ which is there to prevent a successor from being added multiple times to the
 positional weight, even if several paths lead up to it. It also lets DFS
 recognize a successor it has already visited and skip exploring its successors
 again, which helps to prevent redundancy.
+The positional weight list function calls the positional weight function with
+one task, the task times and the successors. The positional weight function
+calls iterative DFS with the successors and the start task.
 
 \begin{lstlisting}[language=Pseudocode, caption=Positional weight Funktion (rpw in rpw\_solver.py)]
     FUNCTION POSITIONAL_WEIGHT(current_task, tasktimes, successors)
