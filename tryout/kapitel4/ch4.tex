@@ -41,7 +41,9 @@ intended to be a Python package that runs and is being called
 in the terminal and does not come with a graphical user interface. 
 The "'experiment.toml"' configures the parameters by which the 
 experiment is run. This includes the data path, number of stations, 
-random seed, time budget\fc{F22} and export location. In the final version the 
+random seed and export location. The config file also contains a time
+budget, but SA does not use it; SA stops once the temperature falls below the
+minimum temperature. In the final version the 
 code for the MIP solver is commented out, the reason being that the time
 that the software needs would increase so much that it would take too long 
 to conduct the experiments of the instances in a loop. Therefore the 
