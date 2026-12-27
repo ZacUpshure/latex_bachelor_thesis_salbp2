@@ -94,7 +94,7 @@ task can have many relations to other tasks. For that reason,
 there is another type that suits this structure better. In this case 
 a list of tuples gave a flexible ground to later perform algorithms and 
 operations.
-\begin{lstlisting}[language=Pseudocode, caption=Instanz Klasse]
+\begin{lstlisting}[language=Pseudocode, caption=Instanz Klasse (instance\_class.py)]
 CLASS Instance:
     FUNCTION CONSTRUCTOR(name, n, task_time, precedence)
     INPUT: the name of the instance: name, number of tasks: n, tasktimes that the tasks need to process: tasktime, the relations between the tasks: precedences.  
@@ -144,7 +144,7 @@ is a case distinction, in which section we are which controls how and where
 the data is stored. The .strip() method removes the $\setminus n$ hence there 
 are only the contents of the clean line left.
 
-\begin{lstlisting}[language=Pseudocode, caption=Parse Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Parse Funktion (parser.py)]
 
 FUNCTION PARSE(file)
 INPUT:  path to the individual file: filepath.
@@ -172,7 +172,7 @@ the parse function on every file within the directory. And also appends the
 instance that is returned each iteration to the list of instances,
 that is later being returned after the loop ends.
 
-\begin{lstlisting}[language=Pseudocode, caption=Parse Folder Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Parse Folder Funktion (parser.py)]
     folder ← path of folder
     instances: list of instances
 
@@ -204,7 +204,7 @@ the sum of its own task time and the sum of all task times of its direct
 and indirect successors. (reference in theory).
 So iterative dfs is usefull here because it uses a stack to collect tasks 
 that are in reach from the start, which includes direct and indirect successors. 
-\begin{lstlisting}[language=Pseudocode, caption=iterative dfs Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=iterative dfs Funktion (rpw\_solver.py)]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
 FUNCTION ITERATIVE_DFS(successors, start)
 INPUT: list of tasks to traverse: successors, starting point task: start
@@ -236,7 +236,7 @@ will be added to the station, there will be a check that restarts at the top,
 although this is simply a safeguard, because predecessors already rank higher
 in RPW.
 
-\begin{lstlisting}[language=Pseudocode, caption=TASK\_ASSIGNMENT\_C Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=TASK\_ASSIGNMENT\_C Funktion (rpw\_solver.py)]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
 INPUT: cycletime: c, priority_list, tasktimes, predecessors
 OUTPUT: assignment of tasks to stations
@@ -278,7 +278,7 @@ positional weight, even if several paths lead up to it. It also lets DFS
 recognize a successor it has already visited and skip exploring its successors
 again, which helps to prevent redundancy.
 
-\begin{lstlisting}[language=Pseudocode, caption=Positional weight Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Positional weight Funktion (rpw in rpw\_solver.py)]
     FUNCTION POSITIONAL_WEIGHT(current_task, tasktimes, successors)
     INPUT: current_task, dictionary for the tasktimes, dictionary of successors.
     OUTPUT: the positional weight of the current task.
@@ -297,7 +297,7 @@ the positional weight function on each task to calculate the positional weight
 of that task and stores it under that task in the dictionary of positional
 weights, which is then being returned.
 
-\begin{lstlisting}[language=Pseudocode, caption=Positional Weight List Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Positional Weight List Funktion (rpw\_all in rpw\_solver.py)]
     FUNCTION POSITIONAL_WEIGHT_LIST(tasktimes, successors)
     INPUT: dictionary for the tasktimes, dictionary of successors.
     OUTPUT: dictionary of positional weights of the instance.
@@ -318,7 +318,7 @@ value as input to produce a list of stations. The first assignment that doesn't
 exceed the number of available stations is being returned together with the c
 value that was used to produce the assignment.
 
-\begin{lstlisting}[language=Pseudocode, caption=Solve Salbp2 Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Solve Salbp2 Funktion (rpw\_solver.py)]
     FUNCTION SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
     INPUT: number of stations: m, list of positional weight descending: priority_list, tasktimes, predecessors.
     OUTPUT: feasable solution (c, assignments).
@@ -341,7 +341,7 @@ positional weights and sorts them in descending order in order to create a
 ranking. It then calls Solve SALBP-2 with the priority list, which returns the
 pre-optimized solution, which then will be returned as the initial solution.
 
-\begin{lstlisting}[language=Pseudocode, caption=RPW Solver Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=RPW Solver Funktion (rpw\_solver.py)]
     FUNCTION RPW_SOLVER(instance, m)
     INPUT:  Instance object: instance, number of stations m.
     OUTPUT: initial solution (c, assignments)
@@ -387,7 +387,7 @@ are already assigned to a station.
 %        done.add(j)
 %\end{lstlisting}
 
-\begin{lstlisting}[language=Pseudocode, caption=Random order Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=Random order Funktion (random\_solver.py)]
     FUNCTION RANDOM_ORDER(tasks, predecessors)
     INPUT: list of tasks, dictionary of predecessors.
     OUTPUT: sequence of tasks as a list.
@@ -409,7 +409,7 @@ are already assigned to a station.
         RETURN sequence
 
 \end{lstlisting}
-\begin{lstlisting}[language=Pseudocode, caption=ASSIGN\_RANDOM\_STATION Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=ASSIGN\_RANDOM\_STATION Funktion (assign\_random\_stations in random\_solver.py)]
     FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
     INPUT: randomly sorted sequence of tasks, dictionary of predecessors, number of stations: m.
     OUTPUT: dictionary of assignments between, task and station.
@@ -426,7 +426,7 @@ are already assigned to a station.
         RETURN assignment
 
 \end{lstlisting}
-\begin{lstlisting}[language=Pseudocode, caption=RANDOM\_SOLVER Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=RANDOM\_SOLVER Funktion (random\_solver.py)]
     FUNCTION RANDOM_SOLVER(predecessors, tasktimes, m)
     INPUT: predecessors, tasktimes, m 
     OUTPUT: c, stations
@@ -517,7 +517,7 @@ this very efficient, with a big O notation of $O(1)$ on average, which helps
 reduce the expenses when checking for neighbors, potentially thousands of times
 in a loop.
 
-\begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion (sa\_solver.py)]
 FUNCTION LIST_TO_DICT(assignment)
 INPUT: list of stations, each a list of tasks
 OUTPUT: dictionary of tasks, where each task has exactly one station
@@ -534,7 +534,7 @@ depending on whether or not the solution is feasible.
 The simulated annealing function is calling the is feasible function once at
 the top to check the feasibility of the start solution.
 
-\begin{lstlisting}[language=Pseudocode, caption=IS\_FEASIBLE Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=IS\_FEASIBLE Funktion (sa\_solver.py)]
 FUNCTION IS_FEASIBLE(assignment, successors)
 INPUT: dictionary of assignment, dictionary of successors
 OUTPUT: boolean of feasibility
@@ -553,7 +553,7 @@ tasks already have a station. Shift neighbor then removes the task's own station
 from the stations from lo to hi. The shift neighbor function calls the bounds
 function.
 
-\begin{lstlisting}[language=Pseudocode, caption=BOUNDS Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=BOUNDS Funktion (sa\_solver.py)]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
 INPUT: task, assignment, successors, predecessors ,m
 OUTPUT: lo, hi
@@ -590,7 +590,7 @@ If nothing is left, it tries again with another random task. After the maximum
 amount of tries, it fails and returns nothing. The simulated annealing function
 calls this function.
 
-\begin{lstlisting}[language=Pseudocode, caption=SHIFT\_NEIGHBOR Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=SHIFT\_NEIGHBOR Funktion (sa\_solver.py)]
 FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
 INPUT: assignment, predecessors, successors, m, max_tries
 OUTPUT: neighbor or none
@@ -615,7 +615,7 @@ OUTPUT: neighbor or none
 \end{lstlisting}
 The objective function calculates the station load of every station,
 with the largest load being c.
-\begin{lstlisting}[language=Pseudocode, caption=OBJECTIVE Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=OBJECTIVE Funktion (sa\_solver.py)]
 FUNCTION OBJECTIVE(assignment, tasktimes)
 INPUT: assignment, tasktimes
 OUTPUT: max load
@@ -633,7 +633,7 @@ OUTPUT: max load
 
     RETURN max_load
 \end{lstlisting}
-\begin{lstlisting}[language=Pseudocode, caption=SIMULATED\_ANNEALING Funktion]
+\begin{lstlisting}[language=Pseudocode, caption=SIMULATED\_ANNEALING Funktion (sa\_solver.py)]
 FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, cooling_rate, min_temp, iterations_per_temp, tasktimes, max_tries)
     #1 prepare
     current ← LIST_TO_DICT(start)
