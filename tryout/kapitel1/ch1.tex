@@ -7,42 +7,41 @@
 
 \chapter{Einleitung}
 
-In a paced assembly line, the tasks of a product are distributed among
-stations, and the station with the highest load determines the cycle time.
-The problem is to find an assignment of the tasks to a fixed number of
-stations that respects the precedence relations and keeps the cycle time as
-short as possible.
-This paper focuses on combining two different procedures 
-including a construction heuristic (RPW) to create a
-pre-optimized solution and a meta-heuristic procedure (SA) that is supposed to 
-transform this given solution to proceed optimization. A MIP solver that provides an exact solution as a reference is implemented as
-well, but it is not used in the experiment because of its runtime. 
-In this arrangement, a lower bound can be used to see how far the solution is
-away from the shortest possible cycletime in a respective configuration.
-Essentially the research question of the thesis is examining to what extent an 
-RPW initial solution improves the outcome of SA compared to a random initial 
-solution, given the same number of steps. In SALBP-2 tasks are to be distributed under precedence constraints,
-among a fixed number of stations in order to minimize the cycle time.
-Now this effect of the initial solution for salbp-2
-according to scholl \& becker is not definite. scholl \& becker (2006, Abschn. 5.3.2–5.3.3) 
-report for Tabu search, that the quality of the initial solution in salbp-2
-barely makes a difference. but it does seems to be important for salbp-1.
-To the author’s knowledge, this has not been examined systematically 
-for Simulated Annealing. 
-So this paper examines this effect for salbp-2, comparing an initial 
-solution produced by an construction heuristic to a feasable random one.  
-\\
-\\
-SALBP are integer linear programming problems.\fc{F4}
-SALBP-2 is a NP-hard problem, so for large instances, 
-exact methods cannot be applied within a reasonable amount of time.
-State-of-the-art comprises different heuristic procedures as well as exact procedures
-for this subclass of ALB problems. In SALBP, a paced assembly line is made of
-a chain of stations in which each station has a subset of tasks.
-So in SALBP-2 tasks are to be distributed under precedence constraints,
-among a fixed number of stations in order to minimize the cycle time.
-\\
-\\
+In a paced assembly line, a product passes through a chain of stations. Each
+station performs a subset of the tasks that are needed to build the product.
+Some tasks can only start after other tasks are finished. These rules are called
+precedence relations. The cycle time is the time that each station has for its
+tasks. The station with the highest load therefore determines the cycle time.
+
+A shorter cycle time means that more products can be finished in the same time.
+This matters in practice when an existing line is balanced again to raise its
+production rate (Scholl \& Becker, 2006).
+
+The Simple Assembly Line Balancing Problem (SALBP) describes this kind of task.
+In the variant SALBP-2, the tasks are distributed among a fixed number of
+stations under precedence constraints, in order to minimize the cycle time.
+
+SALBP-2 is an NP-hard problem, so for large instances, exact methods cannot be
+applied within a reasonable amount of time. The state of the art comprises
+different heuristic procedures as well as exact procedures for this class of
+problems.
+
+According to Scholl and Becker (2006, Abschn. 5.3.2--5.3.3), the effect of the
+initial solution is not definite. For Tabu search, they report that the quality
+of the initial solution barely makes a difference in SALBP-2, but it seems to be
+important for SALBP-1. To the author's knowledge, this has not been examined
+systematically for Simulated Annealing.
+
+The research question of the thesis is therefore: to what extent does an initial
+solution from the Ranked Positional Weight method (RPW) improve the outcome of
+Simulated Annealing (SA), compared to a random initial solution, given the same
+number of steps?
+
+RPW is a construction heuristic that builds a good starting solution. SA is a
+meta-heuristic that changes a given solution step by step to improve it. A Mixed
+Integer Programming (MIP) solver is implemented as an exact reference, but it is
+not used in the experiment because of its runtime.
+
 Die Gliederung lehnt sich an den Leitpfaden für Abschlussarbeiten 
 (Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit, Stand 
 10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß). Wesentlichen Bestandteile sind 
