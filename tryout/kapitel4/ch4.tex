@@ -364,16 +364,16 @@ pre-optimized solution, which then will be returned as the initial solution.
 \newpage
 \subsection{Zufallsstart}
 
-The random solver builds a initial solution that is feasable but compeletly ignores
-the positional wight of a task. The experiment uses that as the worse 
+The random solver builds an initial solution that is feasible but completely ignores
+the positional weight of a task. The experiment uses that as the worse 
 basis for comparison with the RPW initial solution. Claude provided a 
 general scaffolding of the function.
 \\\\
 random\_order builds a random topological order. In each iteration, only
-those tasks are available, that are not yet chosen but all of its predecessors were.
-Out of these tasks one is beeing picked. In order to calculate lo, a 
+those tasks are available that are not yet chosen but all of their predecessors were.
+Out of these tasks one is being picked. In order to calculate lo, a 
 topological order is needed, so when a task is up, all the predecessors
-are already assigend to a station.
+are already assigned to a station.
 %\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 %    while len(order) < len(tasks):
 %        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
@@ -451,34 +451,34 @@ are already assigend to a station.
     RETURN c, stations
 \end{lstlisting}
 
-assign\_random\_station makes the tasks one after another
-assigned with a random station. The function assigns 
-between lo and hi. lo is the lowest station that a task is assigneble to 
+assign\_random\_station gets the tasks one after another
+assigned to a random station. The function assigns 
+between lo and hi. lo is the lowest station that a task is assignable to 
 and confusingly it is the highest station of its predecessors. 
 For example, the predecessors of a task are on station 2 and station 3,
-lo is equal to station 3 because its the highest predecessor but the
+lo is equal to station 3 because it's the highest predecessor but the
 function takes that highest predecessor and offers it as the lowest station that 
 can be used to assign a task to. 
 Each task is being assigned to a station starting from lo, since lo
-is the highest station of its predecessors, therefor the station is never 
+is the highest station of its predecessors, the station is never 
 before a predecessor. hi is the highest station available for assigning to 
-a task, which is always the last station m - 1 .
+a task, which is always the last station m - 1.
 
 The order needs to be established first, because as mentioned above, 
 lo is based on the highest predecessor, which is only possible to do 
 if the predecessors are known in the first place. And the reason 
-for why hi can always be the last station, is because the successors
-are not yet assigned, they are comming up later. And if one task is up,
-they themselves get a station, starting from this station. This way 
-the precedence relations are never violeted, thus the result is feasable.
-Furthermore there is a distinction to draw later in SA, because 
-in Random Solver, it is sufficient for hi to always be m - 1, 
-since the the successors are not yet assigned. But in SA they are
-already assigned so it is not allowed for a task to move behind a 
+why hi can always be the last station is because the successors
+are not yet assigned, they are coming up later. And if one task is up,
+they themselves get a station, starting from this station. This way, 
+the precedence relations are never violated, thus the result is feasible.
+Furthermore, there is a distinction to draw later in SA, because 
+in the Random Solver, it is sufficient for hi to always be m - 1, 
+since the successors are not yet assigned. But in SA they are
+already assigned, so it is not allowed for a task to move behind a 
 successor.  
 \\\\
-Essentially this approach produces an order first and then assigns the stations.
-if the task would be assigned directly to any random station. In conseqeunce
+Essentially, this approach produces an order first and then assigns the stations.
+If the task were assigned directly to any random station, in consequence
 the precedences would almost never match and it would lead to complications
 during SA.
 \\\\
@@ -487,14 +487,14 @@ the stations. Each task is put into the list of its assigned station. It then
 calls the objective function and returns the largest station load as the c value. 
 \\\\
 And both RPW and Random use the same output format, in order to be used 
-interchangebly in SA. Empty stations are not a problem because 
+interchangeably in SA. Empty stations are not a problem because 
 an empty station has a load of 0 and does not influence the 
-the largest station load. SA can also later shift tasks into them.
+largest station load. SA can also later shift tasks into them.
 There is also a flaw that could be improved as part of the outlook. 
-Within the random initial solution c is usually pretty high, this comes
-from the this paticular way of random picking stations, some stations recieve
-many tasks others recieve less or none. But the most loaded station is determining 
-the cycletime value, thats why some of these randomly loaded stations cause 
+Within the random initial solution c is usually pretty high; this comes
+from this particular way of randomly picking stations: some stations receive
+many tasks, others receive fewer or none. But the most loaded station is determining 
+the cycle time value; that's why some of these randomly loaded stations cause 
 really high c values.
 \newpage
 \section{Simulated Annealing}
