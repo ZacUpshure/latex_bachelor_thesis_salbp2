@@ -539,6 +539,15 @@ OUTPUT: boolean of feasibility
                 RETURN FALSE
     RETURN TRUE
 \end{lstlisting}
+
+Lo is the station of the latest predecessor, or the first station if there are
+no predecessors, as well as hi being the station of the earliest successor or
+the last station, $m-1$, if there are none. Shift neighbor and bounds work the
+same in this regard. Bounds is getting the current assignment, so all the other
+tasks already have a station. Shift neighbor then removes the task's own station
+from the stations from lo to hi. The shift neighbor function calls the bounds
+function.
+
 \begin{lstlisting}[language=Pseudocode, caption=BOUNDS Funktion]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
 INPUT: task, assignment, successors, predecessors ,m
