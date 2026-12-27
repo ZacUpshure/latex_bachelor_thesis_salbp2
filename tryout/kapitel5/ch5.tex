@@ -99,12 +99,10 @@ have exactly n=50 tasks, which means that in what way a behavior would change
 if instances become larger or smaller, are not taken into account. The lower
 bound and the MIP solver are not used in the experiment, as a referencepoint.
   
-% --- Eigener Text auf Deutsch (Commit c4e6260, 19.12.), noch nicht übersetzt ---
-Auch wenn vermutlich der unterschied unter den gegebenen Eigenschaften sich
-nicht großartig ändern würde, ist die implementierung von dem Algorithmus,
-der die Zufällige Lösung erstellt, nicht optimal. 
-selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
-durch das komplette experiement. 
+Although the difference under the given conditions presumably would not change
+much, the implementation of the algorithm that creates the random solution is
+not optimal. Only an excerpt is shown here, but this behavior appears
+throughout the whole experiment.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
 ... | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
@@ -115,16 +113,14 @@ durch das komplette experiement.
 ... | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
 ... | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
-Die Startwerte die zufällig generiert werden, sind übermäßig groß im vergleich zu 
-den RPW Startwerten, das liegt daran wie bereits angesprochen im implementierungs 
-Kapitel, an der Weise wie der Algorithmus die Aufgaben zuweist und die 
-Taktzeit auf basis der meist belastetesten Station berechnet, selbst wenn die 
-Station viel höher bestückt ist als manche andere stationen, die dann 
-nicht mehr beachtet werden, weil random auch nicht auf das balancing achtet.\fc{F47}
-Das ist im grunde auch gut so, das ist das was für das Experiment gewollte ist, 
-es soll nicht voroptimiert sein, darum geht es in dem Vergleich. Aber 
-manche verteilungen sind ziemlich disproportional, sodass man behaubten 
-könnte dass der Vergleich unfair ist.\fc{F48}
+The randomly generated start values are excessively large compared to the RPW
+start values. As discussed in the implementation chapter, the reason is the
+way the algorithm assigns the tasks. The cycle time is based on the station
+with the highest load. Some stations receive far more tasks than others,
+because the random assignment does not pay attention to balancing.\fc{F47}
+This is intended for the experiment, since the random solution must not be
+pre-optimized. However, some distributions are so disproportionate that one
+could argue the comparison is unfair.\fc{F48}
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_random]
 ...  
 {  
@@ -138,14 +134,14 @@ könnte dass der Vergleich unfair ist.\fc{F48}
   ...
 }
 \end{lstlisting} 
-Vorne ist die liste sichtbar schmall besetzt, manchmal sogar mit 0 Aufgaben pro station,
-aber meist mit 1 bis 2 Aufgaben. Danach landen ein Großteil der Aufgaben in der letzen
-und vorletzten Station. Und aus diesen disproportional beladenen Stationen wird dann
-die Taktzeit berechnet, die dann entsprächend hoch ausfällt.
+The first stations are visibly sparsely filled, with mostly one or two tasks
+and sometimes none. Most of the tasks end up in the last two stations. The
+cycle time is calculated from these overloaded stations and is therefore very
+high.
 \\\\
-Die RPW Startwerte sind im Vergleich mehr ausgeglichen was zu erwarten ist, weil
-in dem Algorithmus, trotzdem darauf geachtet wird dass die Stationen 
-nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
+In comparison, the RPW start solutions are more balanced. This is expected,
+because the algorithm keeps the stations balanced according to a given target
+value for the cycle time.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_rpw]
 ...  
 {
