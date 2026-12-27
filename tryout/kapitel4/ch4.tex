@@ -482,8 +482,9 @@ if the task would be assigned directly to any random station. In conseqeunce
 the precedences would almost never match and it would lead to complications
 during SA.
 \\\\
-From that, random\_solver builds the list of stations, calculates c with the
-objective to the largest station load. 
+For every station, the random solver creates an empty list and adds the list to
+the stations. Each task is put into the list of its assigned station. It then
+calls the objective function and returns the largest station load as the c value. 
 \\\\
 And both RPW and Random use the same output format, in order to be used 
 interchangebly in SA. Empty stations are not a problem because 
