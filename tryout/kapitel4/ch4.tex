@@ -733,14 +733,8 @@ with the two different initial solutions. Then both times the
 result of SA is being validated for feasability, and afterwards 
 the result, if feasable is being appended with its own entry 
 containing the instance name, variant of SA, etc.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-
-\end{lstlisting}
 Finally the whole run returns with 2 entry, which are the exact 
 configurations and the list of results.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-
-\end{lstlisting}
 \subsection{evaluation\_job}
 The research question is being awnsered by the data of the evaluation.
 It simply looks at how many times is the result better with a pre-optimized
@@ -749,17 +743,11 @@ And as established before, better means shorter cycletime.
 \\\\
 In every instance, the results of c are being compared, 
 from using SA with RPW and Random initial solution, side by side.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-
-\end{lstlisting}
 \newpage
 As mentioned above the evaluation calculates by how many percent the RPW 
 based solutions was better, equal or worse.\fc{F39}
 For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
 RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
-\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
-
-\end{lstlisting}
 The lower bound may not be the absolute optimum because 
 it doesnt take the precedences into account. For example
 it could be that there is a line that has no combination that would
