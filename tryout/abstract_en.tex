@@ -5,16 +5,16 @@
 
 
 \section*{Abstract}
-The pourpuse of this thesis, is to realize an experiment 
-that is based on \cite[Abschn.~5.3.2--5.3.3]{scholl2006} claim that there
-is no significant difference when solving the SALBP-2 problem, using 
-tabu search algorithm between a preoptimized initial solution using 
-a construction heuristic algorithm like RPW and a random feasable
-initial solution that has no prior optimization. The thesis covers 
-the basic theory of SALBP and go over the implementation of an experiment
-that uses a python package that contains several tools to parse and 
-perform the algorithms needed in the specific sequence and also deliver the 
-data as a result, going over 525 instances within the \cite{otto2013} benchmark.
-For which the package is specificly built for.  
+The purpose of this thesis is to examine how much the initial solution
+influences the result of Simulated Annealing (SA) for the SALBP-2 problem. It
+is based on the claim of \cite[Abschn.~5.3.2--5.3.3]{scholl2006} that for Tabu
+search, the initial solution has little impact. A solution from the Ranked
+Positional Weight method (RPW) is compared with a random feasible solution.
+The thesis covers the basic theory of SALBP and the implementation of a Python
+package for the experiment. The experiment uses 525 instances of the Otto
+benchmark~\cite{otto2013} with 50 tasks and seven stations. The RPW start
+leads to a better result in 325 cases, a worse result in 164 cases and an
+equal result in 36 cases. The mean difference is 0.33\,\% in favor of RPW. The
+initial solution therefore has only a small influence in this setting.
 
 %% eof

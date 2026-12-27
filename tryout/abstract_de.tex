@@ -5,20 +5,17 @@
 
 
 \section*{Kurzfassung}
-
-Das Ziel dieser Arbeit ist es, ein Experiment durchzuführen,
-das auf \cite [Abschn.~5.3.2–5.3.3]{scholl2006} beruht und besagt, dass es
-keinen signifikanten Unterschied bei der Lösung des SALBP-2-Problems unter Verwendung
-des Tabu-Suchalgorithmus zwischen einer voroptimierten Anfangslösung unter Einsatz
-eines konstruktiven heuristischen Algorithmus wie RPW und einer zufälligen, realisierbaren
-Anfangslösung ohne vorherige Optimierung gibt. Die Arbeit behandelt
-die grundlegende Theorie von SALBP und beschreibt die Durchführung eines Experiments,
-bei dem ein Python-Paket zum Einsatz kommt, das verschiedene Werkzeuge zum Parsen und
-Ausführen der in der jeweiligen Sequenz benötigten Algorithmen enthält und zudem die
-Ergebnisdaten liefert, wobei 525 Instanzen des \cite{otto2013}-Benchmarks durchlaufen werden.
-Für diesen Zweck wird das Paket speziell entwickelt.
-
-
-
+Ziel dieser Arbeit ist es zu untersuchen, wie stark die Startlösung das
+Ergebnis von Simulated Annealing (SA) beim SALBP-2 beeinflusst. Grundlage ist
+die Aussage von \cite[Abschn.~5.3.2--5.3.3]{scholl2006}, dass die Startlösung
+bei der Tabu-Suche nur einen geringen Einfluss hat. Eine Lösung des
+Ranked-Positional-Weight-Verfahrens (RPW) wird mit einer zufälligen zulässigen
+Lösung verglichen. Die Arbeit behandelt die Grundlagen von SALBP und die
+Implementierung eines Python-Pakets für das Experiment. Das Experiment
+verwendet 525 Instanzen des Otto-Benchmarks~\cite{otto2013} mit 50 Aufgaben
+und sieben Stationen. Der RPW-Start führt in 325 Fällen zu einem besseren, in
+164 Fällen zu einem schlechteren und in 36 Fällen zu einem gleichen Ergebnis.
+Die mittlere Differenz beträgt 0,33\,\% zugunsten von RPW. Die Startlösung hat
+in diesem Rahmen also nur einen geringen Einfluss.
 
 %% eof
