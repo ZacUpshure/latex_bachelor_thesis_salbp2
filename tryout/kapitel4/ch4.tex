@@ -294,6 +294,9 @@ The positional weight list function traverses through a list of tasks and calls
 the positional weight function on each task to calculate the positional weight
 of that task and stores it under that task in the dictionary of positional
 weights, which is then being returned.
+The positional weight list function is called by the RPW solver, which passes
+the task times from the instance and the successors created by the converter
+function. It then returns the positional weights.
 
 \begin{lstlisting}[language=Pseudocode, caption=Positional Weight List Funktion (rpw\_all in rpw\_solver.py)]
     FUNCTION POSITIONAL_WEIGHT_LIST(tasktimes, successors)
