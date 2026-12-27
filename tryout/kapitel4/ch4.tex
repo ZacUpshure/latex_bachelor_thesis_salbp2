@@ -78,18 +78,10 @@ simplified depiction of an implementation that intentionally omits some
 technical details; it shows a conceptual implementation of the code. 
 \newpage
 \section{Parser \& Instanz Klasse}  
-most of the decisions are pretty straightforward when it comes to choosing 
-the types, but the task time and the precedence relations have an important
-difference although the entry looks quite similar within the benchmarks,
-the task time has one position for time and one for the task number;
-each task has exactly one task time attached to it. For this, 
-a dictionary with two integer positions is sufficient. But this cannot be
-used for the precedence relations because in the precedences list,
-one task does not only have one relation with another task, but one
-task can have many relations to other tasks. For that reason, 
-there is another type that suits this structure better. In this case 
-a list of tuples gives a flexible ground to later perform algorithms and 
-operations.
+The task times are stored as a dictionary and the precedences as a list of
+tuples. Each task has one time, but can have many precedence relations. The
+list is later converted into adjacency lists for the successors and
+predecessors.
 \begin{lstlisting}[language=Pseudocode, caption=Instanz Klasse (instance\_class.py)]
 CLASS Instance:
     FUNCTION CONSTRUCTOR(name, n, task_time, precedence)
