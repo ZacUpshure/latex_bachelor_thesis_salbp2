@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: myapalike.bst
 Database file #1: bhtThesis.bib
-You've used 4 entries,
+You've used 8 entries,
             1921 wiz_defined-function locations,
-            502 strings with 4505 characters,
-and the built_in function-call counts, 1632 in all, are:
-= -- 163
-> -- 57
-< -- 3
-+ -- 18
-- -- 18
-* -- 146
-:= -- 275
-add.period$ -- 8
-call.type$ -- 4
-change.case$ -- 29
-chr.to.int$ -- 4
-cite$ -- 4
-duplicate$ -- 56
-empty$ -- 127
-format.name$ -- 28
-if$ -- 320
+            531 strings with 5156 characters,
+and the built_in function-call counts, 3160 in all, are:
+= -- 317
+> -- 119
+< -- 5
++ -- 38
+- -- 38
+* -- 279
+:= -- 538
+add.period$ -- 17
+call.type$ -- 8
+change.case$ -- 58
+chr.to.int$ -- 8
+cite$ -- 8
+duplicate$ -- 108
+empty$ -- 238
+format.name$ -- 56
+if$ -- 618
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 4
-newline$ -- 19
-num.names$ -- 12
-pop$ -- 18
+missing$ -- 7
+newline$ -- 36
+num.names$ -- 24
+pop$ -- 36
 preamble$ -- 1
-purify$ -- 29
+purify$ -- 58
 quote$ -- 0
-skip$ -- 44
+skip$ -- 85
 stack$ -- 0
-substring$ -- 154
-swap$ -- 4
+substring$ -- 283
+swap$ -- 7
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 24
+type$ -- 48
 warning$ -- 0
-while$ -- 16
+while$ -- 30
 width$ -- 0
-write$ -- 46
+write$ -- 91
