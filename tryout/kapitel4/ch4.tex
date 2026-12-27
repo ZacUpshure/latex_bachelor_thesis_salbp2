@@ -385,6 +385,10 @@ The random solver function is called by the experiment runner as well. It
 receives the predecessors from the converter, the task times from the instance,
 and the number of stations, $m$. While the actual code base uses a seed to make
 the runs repeatable, the pseudocode intentionally leaves that out.
+The random solver calls random order with the tasks and predecessors. The
+assign random station function is called by the random solver, which passes the
+sequence, the predecessors, and the number of stations, $m$. It returns an
+assignment of tasks to stations as a dictionary.
 \\\\
 random\_order builds a random topological order. In each iteration, only
 those tasks are available that are not yet chosen but all of their predecessors are.
