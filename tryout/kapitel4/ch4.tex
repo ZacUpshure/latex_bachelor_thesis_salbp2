@@ -499,12 +499,9 @@ really high c values.
 \newpage
 \section{Simulated Annealing}
 
-SA is moving a task to another station over and over again, 
-if the result improved or remained the same, the change gets applied. 
-Sometimes the change is also applied if the change is worse as well. 
-\\\\
-The objective function calculates the station load of every station,
-with the largest load being c.
+SA is moving a task to another station over and over again;
+if the result improved or remained the same, the change gets applied.
+Sometimes the change is also applied if the change is worse as well.
 \begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion]
 FUNCTION LIST_TO_DICT(assignment)
 INPUT: list of stations, each a list of tasks
@@ -517,8 +514,8 @@ OUTPUT: dictionary of tasks, where each task has exactly one station
 \end{lstlisting}
 \begin{lstlisting}[language=Pseudocode, caption=IS\_FEASIBLE Funktion]
 FUNCTION IS_FEASIBLE(assignment, successors)
-INPUT: dictionary of assignment, dictionary of successors 
-OUTPUT: boolean of feasibility 
+INPUT: dictionary of assignment, dictionary of successors
+OUTPUT: boolean of feasibility
     FOR every task IN assignment
         FOR every successor IN successors[task]
             IF assignment[task] > assignment[successor]
@@ -528,27 +525,27 @@ OUTPUT: boolean of feasibility
 \begin{lstlisting}[language=Pseudocode, caption=BOUNDS Funktion]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
 INPUT: task, assignment, successors, predecessors ,m
-OUTPUT: low, high
+OUTPUT: lo, hi
 
     predecessors_list ← []
     successors_list ← []
 
     IF predecessors[task] is empty
-        low ← 0 
+        lo ← 0
     ELSE
         FOR every predecessor IN predecessors[task]
             pred_station ← assignment[predecessor]
             append pred_station to predecessors_list
-        low ← max(items of predecessors_list)
+        lo ← max(items of predecessors_list)
     IF successors[task] is empty
-        high ← m-1 
+        hi ← m-1
     ELSE
         FOR every successor IN successors[task]
             succ_station ← assignment[successor]
             append succ_station to successors_list
-        high ← min(items of successors_list)
+        hi ← min(items of successors_list)
 
-    RETURN low, high
+    RETURN lo, hi
 \end{lstlisting}
 \begin{lstlisting}[language=Pseudocode, caption=SHIFT\_NEIGHBOR Funktion]
 FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
@@ -557,38 +554,40 @@ OUTPUT: neighbor or none
 
     FOR run FROM 1 TO max_tries
         random_task ← Choose a random key FROM assignment
-        low, high ← BOUNDS(random_task, assignment, successors,  predecessors ,m)
-    
+        lo, hi ← BOUNDS(random_task, assignment, successors,  predecessors ,m)
+
         list_of_stations ← []
-        FOR every station FROM low TO high
+        FOR every station FROM lo TO hi
             append station to list_of_stations
-    
+
         remove assignment[random_task] FROM list_of_stations
         IF list_of_stations IS NOT empty
             neighbor ← copy of assignment
             random_station ← Choose a random station FROM list_of_stations
             neighbor[random_task] ← random_station
             RETURN neighbor
-    
+
     RETURN none
-            
+
 \end{lstlisting}
+The objective function calculates the station load of every station,
+with the largest load being c.
 \begin{lstlisting}[language=Pseudocode, caption=OBJECTIVE Funktion]
 FUNCTION OBJECTIVE(assignment, tasktimes)
 INPUT: assignment, tasktimes
 OUTPUT: max load
     load ← {}
-    
+
     FOR every task IN assignment
         station ← assignment[task]
 
         IF station IS NOT IN load
-           load[station] ← 0 
-        
+           load[station] ← 0
+
         load[station] ← load[station] + tasktimes[task]
 
     max_load ← max(values of load)
-    
+
     RETURN max_load
 \end{lstlisting}
 \begin{lstlisting}[language=Pseudocode, caption=SIMULATED\_ANNEALING Funktion]
@@ -606,7 +605,7 @@ FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, c
         #4 inner loop
         FOR every step FROM 1 TO iterations_per_temp
             neighbor ← SHIFT_NEIGHBOR(current, predecessors, successors, m, max_tries)
-            IF neighbor IS none 
+            IF neighbor IS none
                 continue
             neighbor_score ← OBJECTIVE(neighbor, tasktimes)
             delta ← neighbor_score - current_score
@@ -616,74 +615,74 @@ FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, c
                 IF current_score < best_score
                     best ← copy of current
                     best_score ← copy of current_score
-        #5 cool        
+        #5 cool
         temp ← temp * cooling_rate
-    #6 return    
+    #6 return
     RETURN best, best_score
 \end{lstlisting}
 
 
 
-shift\_neighbor builds a neighbor by randomly picking a task and 
-calculates to which stations the task is allowed to be assigned at.
-pretty similar to the random solver using lo and hi with the difference 
-that hi is not the last station m-1 anymore, but the lowest station 
-of its successors. As mentioned because the tasks are already fully assigned 
-via the initial solution, the task cannot move behind a successor. 
+shift\_neighbor builds a neighbor by randomly picking a task and
+calculates to which stations the task is allowed to be assigned to,
+pretty similar to the random solver using lo and hi with the difference
+that hi is not always the last station m-1 anymore, but the lowest station
+of its successors. As mentioned, because the tasks are already fully assigned
+via the initial solution, the task cannot move behind a successor.
 \\\\
-For instance, if there is a task that has predecessors on station 1 and 2,
-and successors on 5 and 6, then the task is allowed to be assigned in 
-2, 3, 4, 5. Station 2 and 5 are allowed because same stations are allowed. 
-Eventually the function choses a random station out of the allowed stations,
+For instance, if there is a task that has predecessors on stations 1 and 2,
+and successors on 5 and 6, then the task is allowed to be assigned in
+2, 3, 4, 5. Stations 2 and 5 are allowed because same stations are allowed.
+Eventually, the function chooses a random station out of the allowed stations,
 except for the current station.
 
-After the neighbor is built and the solution is rated, the next step is 
-to accept the change or not. This depends on wether c became less
-or stood the same, in which case SA always accepts. If c became 
-larger, SA accepts sometimes, however this depends on the 
-Temperature T, how many times will be accepted. This 
+After the neighbor is built and the solution is rated, the next step is
+to accept the change or not. This depends on whether c became less
+or stayed the same, in which case SA always accepts. If c became
+larger, SA accepts sometimes; however, it depends on the
+temperature T how many times it will be accepted. This
 implementation of SA is capable of accepting worse outcomes
-in moderation, which is needed in order to not be caught in local 
+in moderation, which is needed in order to not be caught in local
 optima.
 
 \newpage
-The new best solution that occured so far is being saved to remember.
-And whatever value was the best score in the end, will be returned.
+The new best solution that occurred so far is being saved to remember.
+And whatever value was the best score in the end will be returned.
 
-After 100 iterations, SA starts to cool. T gets samller (T times 0,95). 
-Starting with T=100 and ending when T falls beyond 0,001.
+After every 100 iterations, SA cools. T gets smaller (T times 0.95).
+Starting with T=100 and ending when T falls below 0.001.
 
-For this particular scenario, the choice of a dictionary was adding 
-efficiency because, seing where a specific task is, happens instantly. 
-shifting a task is a single allocation. Chosing a datastructure that
-that would require iterating over the whole sequence, to find or 
-change something, would be more expensive then neccessary.
-Calculating lo and hi first, makes sure that every new station is allowed.
-Also the best solution so far is being stored seperately apart from the 
-process because the current solution is allowed to become worse but the 
+For this particular scenario, the choice of a dictionary was adding
+efficiency because seeing where a specific task is happens instantly.
+Shifting a task is a single allocation. Choosing a data structure
+that would require iterating over the whole sequence, to find or
+change something, would be more expensive than necessary.
+Calculating lo and hi first makes sure that every new station is allowed.
+Also the best solution so far is being stored separately from the
+process because the current solution is allowed to become worse but the
 overall solution should not.
 \\\\
-An example of a run would be T falling from 100 down to 0,001
-within 225 Steps. Multiplied with 100 trials, results in 22.500 steps.
-There are a few things too keep in mind, because the implementation 
-has a similar detail to the random solver. If SA wouldnt first calculate 
-the available stations between lo and hi, there would be many trials 
-that go lost, if SA would pick random stations that are unknown for if 
-there are even valid for a feasable solution or not. 
-The current implementation only uses shifts to change the distribution. 
-but SA can also be implemented with shifts and swaps as mentioned (reference in theory).
-In practice this could add more possabilities to balance loads among stations (could be appendix).\fc{F36}
-Within the experiment, T is set to 100. But if we would be setting T to
-a samller value like 10 for example, that would mean that SA would 
-less frequently accept worse steps and it would freeze faster. 
-Changing the cooling rate also has a significant effect. e.g.
-if the cooling rate would change from 0.95 to 0.99, thats only
-a difference of 0.04, that would result in approxemately 
-5 times as many steps as before. 
+An example of a run would be T falling from 100 down to 0.001
+within 225 steps. Multiplied by 100 trials, this results in 22,500 steps.
+There are a few things to keep in mind, because the implementation
+has a similar detail to the random solver. If SA wouldn't first calculate
+the available stations between lo and hi, there would be many trials
+that get lost, if SA would pick random stations for which it is unknown if
+they are even valid for a feasible solution or not.
+The current implementation only uses shifts to change the distribution.
+But SA can also be implemented with shifts and swaps as mentioned (reference in theory).
+In practice this could add more possibilities to balance loads among stations (could be outlook).
+Within the experiment, T is set to 100. But if we were setting T to
+a smaller value like 10 for example, that would mean that SA would
+less frequently accept worse steps and it would freeze faster.
+Changing the cooling rate also has a significant effect. E.g.,
+if the cooling rate would change from 0.95 to 0.99, that's only
+a difference of 0.04; that would result in approximately
+5 times as many steps as before.
 Currently SA has the objective to focus on the largest station load,
-because that is c. If SA would be simultanously taking the other station 
-loads into account, that would lead to SA finding many steps that
-deliver equal results, and SA would wander off aimlessly.\fc{F37} 
+because that is c. Because SA does not take the other station
+loads into account, this leads to SA finding many steps that
+deliver equal results, and SA wanders off aimlessly.
 \newpage
 \section{Versuchsablauf}
 \subsection{experiment\_runner}
