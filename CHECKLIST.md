@@ -11,4 +11,5 @@
 
 ## Context of functions
 - [ ] For every function the text says who calls it and where its arguments come from.
+  - [x] Chapter 4
 - [ ] Add call diagrams (at the end).
