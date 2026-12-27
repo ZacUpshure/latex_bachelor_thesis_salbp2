@@ -344,6 +344,8 @@ aus Station $k_1$ mit Aufgabe $j_2$ aus Station $k_2$, wobei die beiden Aufgaben
 weder direkt noch indirekt eine Vorrangbeziehung teilen und $k_1 \neq k_2$ gilt. Diese Züge sind zulässig, wenn die zugehörigen 
 Züge
 Shift($j_1$,$k_1$,$k_2$) und Shift($j_2$,$k_2$,$k_1$) zulässig sind.  
+Für die Zulässigkeit eines Shifts werden die Notationen aus
+Tabelle \ref{tab:notation_nachbarschaft} verwendet.
 \begin{table}[htbp]
   \centering
   \caption{Notation für Nachbarschaftsdefinition}
@@ -352,8 +354,8 @@ Shift($j_1$,$k_1$,$k_2$) und Shift($j_2$,$k_2$,$k_1$) zulässig sind.
     \toprule
     Notation & Beschreibung  \\
     \midrule
-    $LP_j$   & Letzte Station auf die ein Nachfolger von Aufgabe j zugewiesen ist.\fc{F12} \\
-    $ES_j$   & Frühste Station auf die ein Vorgänger von Aufgabe j zugewiesen ist. \\
+    $LP_j$   & Späteste Station auf die ein Vorgänger von Aufgabe j zugewiesen ist. \\
+    $ES_j$   & Früheste Station auf die ein Nachfolger von Aufgabe j zugewiesen ist. \\
     \bottomrule
   \end{tabular}
 \end{table}
