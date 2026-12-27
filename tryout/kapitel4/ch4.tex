@@ -720,8 +720,9 @@ deliver equal results, and SA wanders off aimlessly.
 The software uses the experiment\_runner component
 to actually conduct the experiment, by having a sequence of calling
 the solvers and collecting their results. The component is made so 
-that the pipeline\_controller component can iterate over the benchmark
-and perform the experiment in a loop.\fc{F38} Important to note as a distinction
+that it can iterate over the benchmark
+and perform the experiment in a loop, while the pipeline\_controller component
+calls it once.\fc{F38} Important to note as a distinction
 that the component does not yet make any calculations with the result; 
 that is happening in the evaluation\_job component. The experiment runner
 only runs the experiment and collects the result.
@@ -732,7 +733,8 @@ they return, experiment\_runner executes SA two times in a row,
 with the two different initial solutions. Then both times the 
 result of SA is being validated for feasibility, and afterwards 
 the result, if feasible, is being appended with its own entry 
-containing the instance name, variant of SA, etc.
+containing the instance name, variant of SA, etc. If a result is not feasible,
+the whole run stops with an error.
 Finally the whole run returns with 2 entries, which are the exact 
 configurations and the list of results.
 \subsection{evaluation\_job}
@@ -744,9 +746,10 @@ And as established before, better means shorter cycle time.
 In every instance, the results of c are being compared, 
 from using SA with RPW and random initial solution, side by side.
 \newpage
-As mentioned above, the evaluation calculates by how many percent the RPW-based 
-solution was better, equal or worse.\fc{F39}
-For example, if c\_zufall = 1100 and c\_rpw = 1045, in this case 
+As mentioned above, the evaluation counts how often the
+RPW-based solution was better, equal or worse, and calculates the mean percent
+difference.\fc{F39}
+For example, if c\_random = 1100 and c\_rpw = 1045, in this case 
 RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
 The lower bound may not be the absolute optimum because 
 it doesn't take the precedences into account. For example,
