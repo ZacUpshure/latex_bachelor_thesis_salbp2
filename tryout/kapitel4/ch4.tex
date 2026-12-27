@@ -23,7 +23,7 @@
 
 \begin{lstlisting}[language=Pseudocode, caption=Example Pseudocode]
 FUNCTION LARGEST_VALUE(L)
-INPUT: non emtpy list of number L
+INPUT: non-empty list of numbers L
 OUTPUT: largest number within L
 Max ← L[0]
 FOR every x IN L
@@ -35,59 +35,59 @@ RETURN Max
 
 \section{Übersicht der technischen Realisierung}
 
-The Software is written in Python 3.13. and needs at least version 3.13
+The software is written in Python 3.13 and needs at least version 3.13
 to properly run the software. The implementation was 
-intended to be a python package that runs and is being called 
+intended to be a Python package that runs and is being called 
 in the terminal and does not come with a graphical user interface. 
 The "'experiment.toml"' configures the parameters by which the 
 experiment is run. This includes the data path, number of stations, 
 random seed, time budget\fc{F22} and export location. In the final version the 
-code for the MIP solver is comented out, the reason being that the time
-that the software need woul increase so much that it would take too long 
-to conduct the experiments of the instances in a loop. Therefor the 
+code for the MIP solver is commented out, the reason being that the time
+that the software needs would increase so much that it would take too long 
+to conduct the experiments of the instances in a loop. Therefore the 
 commented code is part of the appendix.\fc{F23} The first step of everything 
-was to have a datastructure that can be used to create objects that hold
+was to have a data structure that can be used to create objects that hold
 the actual content of the instances. And in order to create instances from
-the benchmark, a parser is neccessary as well. Since the benchmark uses its
-own data format "'.alb"', there wasnt a pre existing parser that to do it,
+the benchmark, a parser is necessary as well. Since the benchmark uses its
+own data format "'.alb"', there wasn't a pre-existing parser to do it;
 this was part of the personal contribution together with the instance class.
 After this, the individual solvers and the experiment runner component followed.
-The idea was to go through the procedure step by step, when the data 
+The idea was to go through the procedure step by step; when the data 
 is available for processing, the two methods that the research question 
-is inspecting here, are the RPW algortithm and another Algorithm to build
+is inspecting here, are the RPW algorithm and another algorithm to build
 a random but feasible solution, which are the initial solutions for the
 main Solver. Because in this scenario, the Simulated Annealing method is 
 utilizing an initial solution to perform its optimization on. After testing 
 the two solvers individually the experiment runner came to be, since it is
-running each component or solver after another and use the result of a 
-function as argument for the next. That started as a sort if sandbox of
+running each component or solver after another and uses the result of a 
+function as argument for the next. That started as a sort of sandbox of
 testing the components to later turning the sequence of function calls into 
-function itself that can be used in a loop. The SA solver uses the 
-implementation of geeksforgeeks.org as referenced in the sourcecode
+a function itself that can be used in a loop. The SA solver uses the 
+implementation of geeksforgeeks.org as referenced in the source code
 for the main loop, but uses different parameters and partially different 
 parameters and some of the content differs as well. 
 Finally there was the last layer which was the pipeline controller,
-although it is noted that this part is entirely ai generated and is
+although it is noted that this part is entirely AI-generated and is
 not part of the personal contribution among a few other things that 
 were not finished in time. The component is inspired by the way 
-a data pipeline is build, because a pipeline is often just a sequence of 
+a data pipeline is built, because a pipeline is often just a sequence of 
 tasks that are executed, which is exactly what this is.
 Generally the development process happened 
-from bottom to top, starting with the individual components and than 
-building up to the ochestration layer. 
+from bottom to top, starting with the individual components and then 
+building up to the orchestration layer. 
 \newpage
 \section{Parser \& Instanz Klasse}  
-most of the decisions where pretty straight foward when it comes to choosing 
+most of the decisions were pretty straightforward when it comes to choosing 
 the types, but the task time and the precedence relations had an important
 difference although the entry looks quite similar within the benchmarks,
 the task time has one position for time and one for the station number
-each station has exactly one task time attached to it.\fc{F24} for this, 
+each station has exactly one task time attached to it.\fc{F24} For this, 
 a dictionary with two integer positions is sufficient. But this cannot be
-used for the precedence relations because the in the precedences list,
+used for the precedence relations because in the precedences list,
 one station does not only have one relation with another station, but one
-station can have many relations to other stations.\fc{F25} for that reason, 
+station can have many relations to other stations.\fc{F25} For that reason, 
 there is another type that suits this structure better. In this case 
-a list of tuples gave a flexable ground to later perform algorithms and 
+a list of tuples gave a flexible ground to later perform algorithms and 
 operations.
 \begin{lstlisting}[language=Pseudocode, caption=Instanz Klasse]
 CLASS Instance:
@@ -128,16 +128,16 @@ CLASS Instance:
 <end>
 \end{lstlisting}
 \newpage
-When reading the file into the parser, the file can be treadet as a 
+When reading the file into the parser, the file can be treated as a 
 text file essentially. The headlines are marked with 
 the characters "'<"' and "'>"'. The parser iterates over the file line by
 line, but the data is in a different format each section. So the parser needs
 to keep track of the sections to know what information it is storing and how. 
 So the section variable is assigned to the value of the current line if the
-line stars and ends with the less than / greater than signs. And than there 
-is a case distinction, in which section we are which controlls how and where 
+line starts and ends with the less than / greater than signs. And then there 
+is a case distinction, in which section we are which controls how and where 
 the data is stored. The .strip() method removes the $\setminus n$ hence there 
-is only the contents of clean line left.
+are only the contents of the clean line left.
 
 \begin{lstlisting}[language=Pseudocode, caption=Parse Funktion]
 
@@ -151,12 +151,12 @@ OUTPUT: instance
     FOR every line bar IN foo
         IF bar starts with "<"
             read bar 
-            sections ← bar
-        IF section is eqal to "<number of tasks>"
+            section ← bar
+        IF section is equal to "<number of tasks>"
             instance.n ← bar
-        IF section is eqal to "<task times>"
+        IF section is equal to "<task times>"
             instance.task_time ← bar
-        IF section is eqal to "<precedence relations>"
+        IF section is equal to "<precedence relations>"
             instance.precedence ← bar
 
     RETURN instance
@@ -180,11 +180,11 @@ that is later being returned after the loop ends.
 
 Because SA needs both predecessors and successors and the RPW 
 implementation also uses the successors to build the list of 
-positional weights and the predecessors to finally solve salbp-2.
-Within the parser there are 
-also a few utility functions, among those, there are two functions that convert the tuple 
+positional weights and the predecessors to finally solve SALBP-2,
+within the parser there are 
+also a few utility functions; among those, there are two functions that convert the tuple 
 list into a dictionary adjacency list for both successor and predecessor. 
-Both functions create a new list and then loop through the old list.\fc{F26} when 
+Both functions create a new list and then loop through the old list.\fc{F26} When 
 the key `i` appears for the first time in the list, `defaultdict` 
 automatically sets `succ[i] = []` and then appends `j` at that position.
 In the function for the predecessor, `i` and `j` are swapped; when we 
