@@ -532,6 +532,8 @@ needs to do this for a number of different things. And the dictionary makes
 this very efficient, with a big O notation of $O(1)$ on average, which helps
 reduce the expenses when checking for neighbors, potentially thousands of times
 in a loop.
+In the code, the experiment runner calls list to dict before SA, while the
+pseudocode does this inside SA.
 
 \begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion (sa\_solver.py)]
 FUNCTION LIST_TO_DICT(assignment)
