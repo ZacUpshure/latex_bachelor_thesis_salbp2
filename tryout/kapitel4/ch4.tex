@@ -304,6 +304,15 @@ weights, which is then being returned.
         RETURN positional_weight_list
 \end{lstlisting}
 
+Solve SALBP-2 calculates both the lower bound lc (the larger of the longest task
+time and total time divided by m, rounded up) and the upper bound uc (lc
+multiplied by 2) in order to iterate over every c value within that interval,
+and it stops at the first one that produces a feasible solution. For each c
+value, it creates an assignment using the task assignment C function with each c
+value as input to produce a list of stations. The first assignment that doesn't
+exceed the number of available stations is being returned together with the c
+value that was used to produce the assignment.
+
 \begin{lstlisting}[language=Pseudocode, caption=Solve Salbp2 Funktion]
     FUNCTION SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
     INPUT: number of stations: m, list of positional weight descending: priority_list, tasktimes, predecessors.
@@ -319,11 +328,6 @@ weights, which is then being returned.
 
 
 \end{lstlisting}
-
-SOLVE\_SALBP2
-1. calculate lower bound and upper bound
-2. iterate over c inside the intervall of bounds and produce assignments of tasks with that given c
-3. return the first assignment of tasks that does not surpass the number of stations available m. 
 
 \begin{lstlisting}[language=Pseudocode, caption=RPW Solver Funktion]
     FUNCTION RPW_SOLVER(instance, m)
