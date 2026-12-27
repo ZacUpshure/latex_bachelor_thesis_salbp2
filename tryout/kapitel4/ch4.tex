@@ -80,12 +80,12 @@ building up to the orchestration layer.
 most of the decisions were pretty straightforward when it comes to choosing 
 the types, but the task time and the precedence relations had an important
 difference although the entry looks quite similar within the benchmarks,
-the task time has one position for time and one for the station number
-each station has exactly one task time attached to it.\fc{F24} For this, 
+the task time has one position for time and one for the task number;
+each task has exactly one task time attached to it. For this, 
 a dictionary with two integer positions is sufficient. But this cannot be
 used for the precedence relations because in the precedences list,
-one station does not only have one relation with another station, but one
-station can have many relations to other stations.\fc{F25} For that reason, 
+one task does not only have one relation with another task, but one
+task can have many relations to other tasks. For that reason, 
 there is another type that suits this structure better. In this case 
 a list of tuples gave a flexible ground to later perform algorithms and 
 operations.
@@ -184,11 +184,11 @@ positional weights and the predecessors to finally solve SALBP-2,
 within the parser there are 
 also a few utility functions; among those, there are two functions that convert the tuple 
 list into a dictionary adjacency list for both successor and predecessor. 
-Both functions create a new list and then loop through the old list.\fc{F26} When 
+Both functions create a new dictionary and then loop through the list of tuples. When 
 the key `i` appears for the first time in the list, `defaultdict` 
 automatically sets `succ[i] = []` and then appends `j` at that position.
 In the function for the predecessor, `i` and `j` are swapped; when we 
-write `pred[j].append[i]`,\fc{F27} we get exactly the predecessor.
+write `pred[j].append(i)`, we get exactly the predecessor.
 
 
 \newpage
