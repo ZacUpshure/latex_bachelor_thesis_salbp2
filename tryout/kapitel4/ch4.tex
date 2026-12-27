@@ -573,6 +573,18 @@ OUTPUT: lo, hi
 
     RETURN lo, hi
 \end{lstlisting}
+
+The shift neighbor function creates a new solution by moving one task to a
+different station that is allowed. It receives the assignment, predecessors,
+successors, and number of stations, as well as the maximum tries as arguments,
+and returns either a feasible neighbor or nothing in case it finds no feasible
+neighbor. It is picking a random task, retrieving lo and hi from the bounds
+function, then lists the stations from lo to hi without the current station. If
+anything is left, it copies the assignment and moves the task to a random one.
+If nothing is left, it tries again with another random task. After the maximum
+amount of tries, it fails and returns nothing. The simulated annealing function
+calls this function.
+
 \begin{lstlisting}[language=Pseudocode, caption=SHIFT\_NEIGHBOR Funktion]
 FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
 INPUT: assignment, predecessors, successors, m, max_tries
