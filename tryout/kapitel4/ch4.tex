@@ -718,41 +718,41 @@ deliver equal results, and SA wanders off aimlessly.
 \section{Versuchsablauf}
 \subsection{experiment\_runner}
 The software uses the experiment\_runner component
-to actaully conduct the experiment, by having a sequence of calling
+to actually conduct the experiment, by having a sequence of calling
 the solvers and collecting their results. The component is made so 
 that the pipeline\_controller component can iterate over the benchmark
-and perform the experiment in a loop.\fc{F38} Important to note as a distinction,
-that the component does not yet make any calculations with the result, 
-that is happening in the evaluation\_job component. The Experiment runner
+and perform the experiment in a loop.\fc{F38} Important to note as a distinction
+that the component does not yet make any calculations with the result; 
+that is happening in the evaluation\_job component. The experiment runner
 only runs the experiment and collects the result.
 \\\\
 experiment\_runner starts with building the two initial solutions
-using the rpw\_solver and the random\_solver. With the resutls that 
+using the rpw\_solver and the random\_solver. With the results that 
 they return, experiment\_runner executes SA two times in a row,
 with the two different initial solutions. Then both times the 
-result of SA is being validated for feasability, and afterwards 
-the result, if feasable is being appended with its own entry 
+result of SA is being validated for feasibility, and afterwards 
+the result, if feasible, is being appended with its own entry 
 containing the instance name, variant of SA, etc.
-Finally the whole run returns with 2 entry, which are the exact 
+Finally the whole run returns with 2 entries, which are the exact 
 configurations and the list of results.
 \subsection{evaluation\_job}
-The research question is being awnsered by the data of the evaluation.
-It simply looks at how many times is the result better with a pre-optimized
-initial solution using the rpw method, compared to the random initial solution.
-And as established before, better means shorter cycletime.
+The research question is being answered by the data of the evaluation.
+It simply looks at how many times the result is better with a pre-optimized
+initial solution using the RPW method, compared to the random initial solution.
+And as established before, better means shorter cycle time.
 \\\\
 In every instance, the results of c are being compared, 
-from using SA with RPW and Random initial solution, side by side.
+from using SA with RPW and random initial solution, side by side.
 \newpage
-As mentioned above the evaluation calculates by how many percent the RPW 
-based solutions was better, equal or worse.\fc{F39}
-For example if c\_zufall = 1100 and c\_rpw = 1045. In this case 
+As mentioned above, the evaluation calculates by how many percent the RPW-based 
+solution was better, equal or worse.\fc{F39}
+For example, if c\_zufall = 1100 and c\_rpw = 1045, in this case 
 RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
 The lower bound may not be the absolute optimum because 
-it doesnt take the precedences into account. For example
+it doesn't take the precedences into account. For example,
 it could be that there is a line that has no combination that would
 be able to reach the lower bound, hence the actual absolute optimum 
-would not always be equal to the lower bound which is just the lowest 
+would not always be equal to the lower bound, which is just the lowest 
 value that could be reached. That is also the reason that the lower bound 
 is not included in the experiment.
 
