@@ -12,10 +12,10 @@ experiment is conducted, including the resources available to run the
 experiment, size of instances and how some behaviors would change when 
 instances become larger, are not included within the trials. However it 
 still reflects this behavior in respect to the settings used in the 
-experiment. In two out of three cases the RPW initial solution comes up with a
-better result in SA, while RPW is having a larger projection over 
-the random initial solution, but during SA the projection is being 
-cought up, leaving a small advantage in the final result that 
+experiment. In about three out of five cases the RPW initial solution comes up with a
+better result in SA, while RPW is having a larger lead over 
+the random initial solution, but during SA the lead is being
+caught up, leaving a small advantage in the final result that 
 does not lead to a significant difference in quality of the final
 result after solving SALBP-2 with SA. The specific input values are n=50 
 tasks over 525 instances, with m=7 stations and a random seed of 42.
@@ -34,11 +34,10 @@ experiment. Most of the code cannot be established withoud ai
 generated scafolding, therefor a lot of implementations are intentionally 
 not included as part of this thesis, because it is not an honest 
 contribution in this context. Hence it is important to note that the
-translation as mentioned multiple times in the chapter 5 (Abschnitt~\ref{sec:result})
+translation as mentioned multiple times in Section~\ref{sec:challenges},
 from theoretical concepts into code is by far the biggest challange.
 \\\\
-As part of the appendix, there could be a MIP solver implementation that could be 
-utilized as a reference point to show how far away the results are from the 
+A MIP solver implementation could serve as a reference point to show how far away the results are from the 
 actaul optima. The current MIP solver is entirely ai generated and also not used
 in the actual software, its commented out. partly because it would take too much
 time to calculate many instances together with the other algorithms.

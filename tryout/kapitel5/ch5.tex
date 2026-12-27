@@ -3,7 +3,7 @@
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
 The experiment is specifically made for the instances 
-of the otto-benchmark specifically the ones with n=50 stations.\fc{F40} 
+of the otto-benchmark specifically the ones with n=50 tasks.\fc{F40} 
 That number of stations is chosen because of the weighing the 
 worload that the mashine has to perform since the expense grows with 
 larger instances but also not having them too small since most optimizations
@@ -64,11 +64,11 @@ Structure of the experiment:
 \label{sec:result}
 The result reveals that within the experiment the rpw initial solution
 delivers a shorter cycletime a lot more often then random does, 
-but the difference of the projection is rather small.\\
+but the difference of the lead is rather small.\\
 \begin{table}[htbp]
   \centering
-  \caption{Konfiguration}
-  \label{tab:exp_config}
+  \caption{Ergebnisse des Experiments}
+  \label{tab:results}
   \begin{tabular}{@{}lllp{6.5cm}@{}}
     \toprule
     & Anzahl  & Anteil        \\
@@ -84,7 +84,7 @@ but the difference of the projection is rather small.\\
 \end{table}
 The mean difference of 0.33\,\% means that, on average over all instances,
 the cycle time after SA with the RPW start is 0.33\,\% shorter than with the
-random start. In this setting the RPW initial solution is leading in two out of three cases.
+random start. In this setting the RPW initial solution is leading in about three out of five cases.
 \\\\
 So in relation to the literature, the results seem to affirm the statements of
 Scholl and Becker that the initial solution does not have a significant impact
@@ -105,7 +105,7 @@ nicht großartig ändern würde, ist die implementierung von dem Algorithmus,
 der die Zufällige Lösung erstellt, nicht optimal. 
 selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
 durch das komplette experiement. 
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
 ... | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
 ... | instance_n=50_71 | SA-RPW    | Start c=1820 -> SA c=1820
@@ -125,7 +125,7 @@ Das ist im grunde auch gut so, das ist das was für das Experiment gewollte ist,
 es soll nicht voroptimiert sein, darum geht es in dem Vergleich. Aber 
 manche verteilungen sind ziemlich disproportional, sodass man behaubten 
 könnte dass der Vergleich unfair ist.\fc{F48}
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_random]
 ...  
 {  
     "instance": "instance_n=50_1",
@@ -146,7 +146,7 @@ die Taktzeit berechnet, die dann entsprächend hoch ausfällt.
 Die RPW Startwerte sind im Vergleich mehr ausgeglichen was zu erwarten ist, weil
 in dem Algorithmus, trotzdem darauf geachtet wird dass die Stationen 
 nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
-\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
+\begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:runlog_rpw]
 ...  
 {
     "instance": "instance_n=50_2",
@@ -163,8 +163,8 @@ nach einem vorgegebenen richtwert für die taktzeit ausgeglichen werden.
   ...
 }
 \end{lstlisting} 
-From that it becomes visable that the large projection from the RPW start 
-(Listing 5.1) is catching up in SA for the most part, which 
+From that it becomes visable that the large lead from the RPW start
+(Listing~\ref{lst:runlog_c}) is catching up in SA for the most part, which 
 in regards to the claims made in [Scholl und Becker 2006, Abschn. 5.3.2–5.3.3]
 seems to be affirming. They report about this behavior using the Tabu-search
 that the initial solution when solving SALBP-2 does not hold a significant 
