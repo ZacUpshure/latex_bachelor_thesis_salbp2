@@ -325,7 +325,6 @@ $\Delta E$ berechnet. Bei $\Delta E \leq 0$ werden alle Züge mit Verbesserungen
 angenommen. Bei $\Delta E > 0$ werden auch Züge mit einer Verschlechterung 
 unter einer Warscheinlichkeit angenommen $P = exp(-\frac{\Delta E}{T})$.
 Die Umsetzung dieser Akzeptanzregel zeigt der Pseudocode in Listing~\ref{lst:simulated_annealing}.
-
 Bei hoher Temperatur werden fast alle Schritte akzeptiert, bei niedriger 
 Temperatur werden fast nur noch Verbesserungen angenommen. Aber weil auch 
 bei T > 0  Verschlechterungen möglich sind, kann die Suche aus lokalen Optima
