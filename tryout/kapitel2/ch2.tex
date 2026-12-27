@@ -10,35 +10,6 @@
 \section{Grundbegriffe und SALBP}
 
 
-\subsection{Notation}
-\label{subsec:notation}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Notationen von SALBP}
-  \label{tab:notation_salbp}
-  \begin{tabular}{@{}llp{6.5cm}@{}}
-    \toprule
-    Notation  & Bezeichnung (eng.)       & Bezeichnung (de.)                        \\
-    \midrule
-    $n$   & Number of tasks; index $j=1,\dots,n$ & Anzahl der Aufgaben \\
-    $V$   & Set of tasks; $V = \{a_1,\dots,a_n\}$ & Menge der Aufgaben \\
-    $m$   & Number of stations; index $k=1,\dots,m$ & Anzahl der Stationen \\
-    $c$, $c^*$   & Cycle time, Optimal cycle time & Taktzeit, optimale Taktzeit  \\
-    $LC$, $UC$   & Lower bound, Upper bound on $c$ & Untergrenze, Obergrenze für $c$  \\
-    $E$   & Line efficiency & Bandwirkungsgrad  \\
-    $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit eines Vorgangs  \\
-    $t_{min}$, $t_{max}$, $\sum t$   & Minimal, maximal, total tasktime & Minimale, maximale, gesamte Bearbeitungszeit \\
-    $p_j$   & Station requirement of task $j$; $p_j = \frac{t_j}{c}$ & Stationsanforderung für Aufgabe $j$  \\
-    $P_j$, $P_j^*$ & Set of direct (all) predecessors of task $j$ & Menge der direkten (aller) Vorgänger von $j$ \\
-    $F_j$, $F_j^*$ & Set of direct (all) followers of task $j$ & Menge der direkten (aller) Nachfolger von $j$ \\
-    $S_k$, $t(S_k)$   & Station load, station time of station $k$ & Stationsauslastung, Stationszeit von Station $k$  \\
-    $I_k$   & Idle time of station $k$ & Leerlaufzeit der Station $k$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-
 \subsection{Klassifikation von SALBP}
 \label{subsec:klassifikation}
 
@@ -75,7 +46,13 @@ Gegeben sind $n$ Arbeitsvorgänge mit Bearbeitungszeiten $t_j$ und
 Vorrangbeziehungen sowie eine feste Anzahl an Stationen $m$. Gesucht 
 ist eine Zuordnung der Vorgänge zu den Stationen, die die 
 Vorrangsbeziehungen einhält 
-und die Taktzeit minimiert (Scholl \& Becker 2006, Abschn. 2). Eine 
+und die Taktzeit minimiert (Scholl \& Becker 2006, Abschn. 2).
+Eine Vorrangbeziehung $(h, j)$ bedeutet, dass die Aufgabe $a_h$ abgeschlossen
+sein muss, bevor die Aufgabe $a_j$ beginnen kann. Ist die Beziehung unmittelbar
+vorgegeben, ist $a_j$ ein direkter Nachfolger von $a_h$. Ergibt sie sich erst
+über eine Kette von Beziehungen, ist $a_j$ ein indirekter Nachfolger von $a_h$.
+Alle Stationen $s_1,\dots,s_m$ sind gleich ausgestattet, sodass jede Station
+jede Aufgabe ausführen kann. Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
 Die formale Modellierung als MIP folgt in Abschnitt (Exakte Verfahren \& MIP Modell).
@@ -144,13 +121,42 @@ Somit ist der Bandwirkungsgrad: $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s
 Wobei $100\%$ bedeutet, keine Leerzeit.\\
 Untere Schranke: $\max\bigl\{ \max_j t_j,\ \bigl\lceil \frac{\sum t_j}{m} \bigr\rceil \bigr\} = \max\{6, 8\} = \underline{8}$\fc{F6}\\
 (convo 3, 1LE3-HO8K-SU6R-D14D )
+\subsection{Notation}
+\label{subsec:notation}
+Tabelle \ref{tab:notation_salbp} fasst die verwendeten Notationen zusammen.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Notationen von SALBP}
+  \label{tab:notation_salbp}
+  \begin{tabular}{@{}llp{6.5cm}@{}}
+    \toprule
+    Notation  & Bezeichnung (eng.)       & Bezeichnung (de.)                        \\
+    \midrule
+    $n$   & Number of tasks; index $j=1,\dots,n$ & Anzahl der Aufgaben \\
+    $V$   & Set of tasks; $V = \{a_1,\dots,a_n\}$ & Menge der Aufgaben \\
+    $m$   & Number of stations $s_1,\dots,s_m$; index $k=1,\dots,m$ & Anzahl der Stationen \\
+    $c$, $c^*$   & Cycle time, Optimal cycle time & Taktzeit, optimale Taktzeit  \\
+    $LC$, $UC$   & Lower bound, Upper bound on $c$ & Untergrenze, Obergrenze für $c$  \\
+    $E$   & Line efficiency & Bandwirkungsgrad  \\
+    $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit eines Vorgangs  \\
+    $t_{min}$, $t_{max}$, $\sum t$   & Minimal, maximal, total tasktime & Minimale, maximale, gesamte Bearbeitungszeit \\
+    $p_j$   & Station requirement of task $j$; $p_j = \frac{t_j}{c}$ & Stationsanforderung für Aufgabe $j$  \\
+    $P_j$, $P_j^*$ & Set of direct (all) predecessors of task $j$ & Menge der direkten (aller) Vorgänger von $j$ \\
+    $F_j$, $F_j^*$ & Set of direct (all) followers of task $j$ & Menge der direkten (aller) Nachfolger von $j$ \\
+    $S_k$, $t(S_k)$   & Station load, station time of station $k$ & Stationsauslastung, Stationszeit von Station $k$  \\
+    $I_k$   & Idle time of station $k$ & Leerlaufzeit der Station $k$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \newpage
 \section{Ranked Positional Weight - RPW }
 RPW stammt von (W. B. Helgeson und D. P. Birnie, 1961) und ist ein Prioritätsregelbasierte
 Konstruktionsheuristik. Diese Verfahren nutzen die Prioritätswerte, die für die Aufgaben
 aufgrund der Bearbeitungszeit und den Vorrangsbeziehungen berechnet werden. 
 Beim RPW ist der Zahlenwert der einer Aufgabe zugeordnet wird die jeweils eigene 
-Bearbeitungszeit, addiert mit den Bearbeitungszeiten aller Nachfolger dieser Aufgabe.
+Bearbeitungszeit, addiert mit den Bearbeitungszeiten aller direkten und indirekten Nachfolger dieser Aufgabe.
 Somit bekommt eine Aufgabe die viel Arbeit zu verrichten hat einen entsprechend höheren
 Wert zugewiesen. Die Aufgaben werden nach monoton nicht steigenden Prioritätswerten
 sortiert, jeder Wert ist also kleiner oder gleich dem Wert des Vorgängers
@@ -167,7 +173,9 @@ Die Prioritätswerte entscheiden dabei was zuerst eingeplant wird. Aufgaben mit
 längeren Nachfolgerketten werden früher eingesetzt um später einen Engpass 
 zu vermeiden. Z.B. $\{A:4s, B:2s, C:3s, D:5s\}$, $c = 7s$\fc{F7} Dann sind die Positionswerte
 $A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$. Und die Prioritätsliste 
-$\{A, B, C, D\}$. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen
+$\{A, B, C, D\}$. Die Bezeichnung einer Aufgabe gibt dabei nicht ihre Priorität an. Nur bei
+gleichem Positionsgewicht wird in der Implementierung die Aufgabe mit der
+kleineren Nummer zuerst gewählt. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen
 weil $6+3 > 7$ ist. Station 2 kann nurnoch C aufnehmen. Und Station 3 bekommt dann D. 
 (Scholl \& Becker (2006), 5.1.1)(convo 1, TMB5-ZXS4-NOQK-Y7DL)
 \\\\
@@ -187,7 +195,9 @@ zur Belegung. Dann könnte auch eine Aufgabe noch zu einer späteren Station zug
 (Scholl \& Becker (2006), 5.1.1)(convo 1, NGTW-BG0U-E6FE-SQ2C)
 \\\\
 MaxPW ist die Prioritätsregel die im Rahmen der Arbeit verwendet wird. 
-Die formale Definition des Postionsgewichts ist:
+Sei $t_j$ die Bearbeitungszeit der Aufgabe $a_j$ und $F_j^*$ die Menge aller
+ihrer Nachfolger. Dann ist das Positionsgewicht $pw_j$, entsprechend der oben in
+Worten beschriebenen Definition, formal:
 \[
   \text{Positionsgewicht } pw_j = t_j + \sum_{h \in F_j^*} t_h 
 \] 
@@ -211,7 +221,9 @@ Das Lösen von SALBP-F wird wiederholt, mit verscheidenen Testwerten
 die aus dem Interval [LC, UC] genommen werden. Das Ergebnis für 
 SALBP-2 ist das kleinste c aus dem Intervall, für das RPW das 
 mit höchstens m stationen funktioniert. Dieses kleinste c,
-stellt eine obere Schranke für $c^*$ da. Diese Zuordnung 
+stellt eine obere Schranke für $c^*$ da. Spätestens bei $c = UC = 2LC$ findet
+das stationsorientierte Verfahren immer eine Lösung mit höchstens $m$ Stationen,
+weil je zwei aufeinanderfolgende Stationen zusammen mehr als $c$ belegen. Diese Zuordnung 
 der Aufgaben zu den Stationen, die RPW für das kleinste zulässige c liefert, ist die Startlösung die in dem Experiment mit einer zufälligen Lösung
 verglichen wird.  
 \\
@@ -329,7 +341,7 @@ Shift(j, $k_1$, $k_2$) beschreibt die Versetzung der Aufgabe j von Station $k_1$
 nach Station $k_2$ wobei $k_1 \neq k_2$ gilt. Swap($j_1$,$k_1$,$j_2$,$k_2$) 
 tauscht Aufgabe $j_1$
 aus Station $k_1$ mit Aufgabe $j_2$ aus Station $k_2$, wobei die beiden Aufgaben
-keine Vorrangbeziehung teilen und $k_1 \neq k_2$ gilt. Diese Züge sind zulässig, wenn die zugehörigen 
+weder direkt noch indirekt eine Vorrangbeziehung teilen und $k_1 \neq k_2$ gilt. Diese Züge sind zulässig, wenn die zugehörigen 
 Züge
 Shift($j_1$,$k_1$,$k_2$) und Shift($j_2$,$k_2$,$k_1$) zulässig sind.  
 \begin{table}[htbp]
@@ -366,7 +378,7 @@ Shift($j_1$,$k_1$,$k_2$) und Shift($j_2$,$k_2$,$k_1$) zulässig sind.
   \node[proc] (cool) at (6.4,-7.2)
     {nach $L$ Versuchen bei $T$:\\ Abkühlen $T\leftarrow \alpha\,T$};
   \node[dec]  (stop) at (6.4,-10.6)
-    {Zeitbudget\\ erreicht oder\\ eingefroren?};
+    {Temperatur\\ $T\le T_{\min}$?};
   \node[io, text width=4.4cm]   (out) at (0,-10.6)
     {Ausgabe: beste Zuordnung\\ und Zykluszeit $c_{\text{best}}$};
 

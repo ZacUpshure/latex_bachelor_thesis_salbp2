@@ -5,9 +5,10 @@
 The software needs to be able to read the dataset 
 (Otto benchmark n=50~\cite{otto2013}) and also be able to persist the data or at
 least have an internal model for applying any operations to it. 
-It is also necessary on some parts 
-for the software to recognize and have rules for the precedence 
-relations of the tasks.
+The dataset uses the Otto benchmark format, which lists the number of tasks,
+the task times and the precedence relations. It is also necessary for the
+software to read the precedence relations of the tasks and to ensure that every
+solution respects them.
 To perform the optimization tasks with the different procedures 
 mentioned in the theory chapter, the software needs components that
 function as solvers, like a RPW-Solver or a SA-Solver that can be 
@@ -16,19 +17,18 @@ The software also need components to evaluate whatever Data
 is produced by the experiment, which both the 
 experiment data and evaluations need persistance as well.
 The Experiments should be as recreatable as possible, therefore
-the software should provide some configurations of what time budget\fc{F17} 
-is available in the experiment as well as seeds.
-after conducting the experiments, the software should be 
-export the information of the experiments, including results,
+the software should provide some configurations, such as the number of stations and a seed. A seed is the
+start value of the random number generator. The same seed produces the same
+random numbers, so a run can be repeated.
+After conducting the experiments, the software should export the information
+of the experiments to files (CSV and JSON), including results,
 configurations, evaluation and a log of the runs documenting 
 the sequence of events within an experiment.
 \section{Entwurf und Systemarchitektur}
-Im Experiment wird die Software für jede Instanz dreimal ausgeführt,
-wobei die Instanz zweimal mit dem SA-Löser gelöst wird, jedoch
+Im Experiment wird jede Instanz zweimal mit dem SA-Löser gelöst, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
 der vom RPW erzeugten Startlösung, der andere Durchlauf
-verwendet eine zufällige Startlösung. Beim dritten Durchlauf wird die Instanz
-mit dem MIP-Löser gelöst.\fc{F18}
+verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen seiner Laufzeit nicht verwendet.
 \begin{center}
 \begin{tikzpicture}[
         scale=0.9, transform shape,
@@ -60,9 +60,9 @@ mit dem MIP-Löser gelöst.\fc{F18}
     \node[note, below=1mm of log] {logs all\\components};                    % NEU
 
     % Runner-Ebene
-    \node[runner, below left=1.4cm and 0.2cm of ctrl]  (eval) {Evaluation};
-    \node[runner, below=1.4cm of ctrl]                 (export) {Export};  % NEU: direkt am Controller
-    \node[runner, below right=1.4cm and 0.2cm of ctrl] (exp)  {Experiment\\Runner};
+    \node[runner, below=1.4cm of ctrl] (eval) {Evaluation};
+    \node[runner, below right=1.4cm and 0.2cm of ctrl] (export) {Export};
+    \node[runner, below left=1.4cm and 0.2cm of ctrl] (exp)  {Experiment\\Runner};
 
     % Evaluation-Job
 
@@ -80,9 +80,9 @@ mit dem MIP-Löser gelöst.\fc{F18}
     \draw[flow] (parser) -- (instance) node[note, midway, above] {creates};  % war gestrichelt
     \draw[flow] (parser) -- (ctrl) node[stepno, midway] {1};
     \draw[dashed line] (log) -- (ctrl);
-    \draw[flow] (ctrl.south) ++(1.2,0)  -- (exp.north)  node[stepno, midway] {2};
-    \draw[flow] (ctrl.south) ++(-1.2,0) -- (eval.north) node[stepno, midway] {3};
-    \draw[flow] (ctrl.south) -- (export.north)          node[stepno, midway] {4};
+    \draw[flow] (ctrl.south) ++(-1.2,0) -- (exp.north)  node[stepno, midway] {2};
+    \draw[flow] (ctrl.south) -- (eval.north) node[stepno, midway] {3};
+    \draw[flow] (ctrl.south) ++(1.2,0) -- (export.north)          node[stepno, midway] {4};
 
                              % jetzt Pfeil
     \foreach \n in {rpw, sa, mip} \draw[flow] (exp.south) -- (\n.north);      % jetzt Pfeile
@@ -103,10 +103,11 @@ mit dem MIP-Löser gelöst.\fc{F18}
         require interchangble initial solutions comes to mind.
         The hybrid of RPW and SA, would be advantageous,
         because it can be implemented well in python and 
-        it has clear examples in literature that can be cited. 
+        both procedures are described in the literature~\cite{helgeson1961,kirkpatrick1983}. 
         The MIP solver is less part of what the paper is 
         examining, and more just a tool to see how well the heuristic 
-        solution compares to an exact one.\fc{F20}   
+        solution compares to an exact one. Because of its runtime, it is not used in
+the final experiment.   
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
