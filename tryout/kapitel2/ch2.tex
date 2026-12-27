@@ -166,7 +166,9 @@ Um gleichstände zu beachten. Das wird gemacht um die Prioritätsliste zu ermitt
 Das ist die Reihenfolge in der die Aufgaben abgearbeitet werden. Dabei werden stückweise 
 die Stationen nacheinander belegt und ordnet dann aus der Liste die erste Aufgabe
 zu der Station zu die noch in die Restzeit der Station passt, bis keine Aufgabe mehr 
-passt. Und dann wird die nächste Station belegt. Dadurch bekommt man schnell eine 
+passt. Und dann wird die nächste Station belegt.
+Den Ablauf dieser Zuordnung zeigt der Pseudocode in Listing~\ref{lst:task_assignment_c}.
+ Dadurch bekommt man schnell eine 
 zulässige Lösung ohne dass man alle möglichen Belegungen ausprobieren muss. Wichtig 
 zu beachten ist dass die Lösung keine Optimale Lösung ist bzw keine optimalität garantiert.
 Die Prioritätswerte entscheiden dabei was zuerst eingeplant wird. Aufgaben mit 
@@ -322,6 +324,8 @@ wird eine zufällige kleine Änderung erzeugt. Dann wird die Kostendifferenz
 $\Delta E$ berechnet. Bei $\Delta E \leq 0$ werden alle Züge mit Verbesserungen 
 angenommen. Bei $\Delta E > 0$ werden auch Züge mit einer Verschlechterung 
 unter einer Warscheinlichkeit angenommen $P = exp(-\frac{\Delta E}{T})$.
+Die Umsetzung dieser Akzeptanzregel zeigt der Pseudocode in Listing~\ref{lst:simulated_annealing}.
+
 Bei hoher Temperatur werden fast alle Schritte akzeptiert, bei niedriger 
 Temperatur werden fast nur noch Verbesserungen angenommen. Aber weil auch 
 bei T > 0  Verschlechterungen möglich sind, kann die Suche aus lokalen Optima
