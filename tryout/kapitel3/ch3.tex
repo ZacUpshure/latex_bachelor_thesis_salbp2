@@ -13,7 +13,7 @@ mentioned in the theory chapter, the software needs components that
 function as solvers, like a RPW-Solver or a SA-Solver that can be 
 utilized by a Runner component that performs the experiment. 
 The software also need components to evaluate whatever Data 
-was produced by the experiment, which both the 
+is produced by the experiment, which both the 
 experiment data and evaluations need persistance as well.
 The Experiments should be as recreatable as possible, therefore
 the software should provide some configurations of what time budget\fc{F17} 
@@ -100,7 +100,7 @@ mit dem MIP-Löser gelöst.\fc{F18}
         information that is examined in the proposed 
         experiment, is the difference in quality of the 
         initial solution. Therefore the the idea to 
-        require interchangble initial solutions came to mind.
+        require interchangble initial solutions comes to mind.
         The hybrid of RPW and SA, would be advantageous,
         because it can be implemented well in python and 
         it has clear examples in literature that can be cited. 
@@ -141,7 +141,7 @@ in the experiment, the solvers to produce them exist, and now
 a control component that also assembles the experiment,
 that hold the schedules and make the calls accordingly should
 be designed to run automatically. Which is where the Idea of the 
-pipeline mechanic came in handy, because the pipeline can run on a 
+pipeline mechanic comes in handy, because the pipeline can run on a 
 defined schedule, automate and run jobs etc. which is really useful 
 to conduct the experiments. The evaluation serves as a component 
 to piece together the results of the experiments together with
@@ -149,8 +149,8 @@ further further information like lower bounds\fc{F21} and a certain formation
 of the data before it is passed to the export component. 
 The export component is necessary to eventually having the results 
 exported together with logs of the run. The log collection 
-was an option that is helpful to have an exact timeline of what
-component did what action within the experiment. To obtain 
+is an option that is helpful to have an exact timeline of what
+component does what action within the experiment. To obtain 
 more transparency for recreation.
 
 \section{Daten \& Verarbeitung}  

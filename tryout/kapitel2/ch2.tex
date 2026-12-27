@@ -203,15 +203,14 @@ Eine SALBP-F Instanz die zu SALBP-2 passt ist eine Instanz die die gleichen
 Parameter haben und nur für c ein Testwert eingesetzt wird und dann die 
 Zulässigkeit prüft. Auf diese Instanz wird das RPW Verfahren angewendet.
 Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl,
-wenn das Ergebnis $\leq m$ ist, dann wurde eine zulässige Lösung gefunden. 
-Wenn das Ergebnis $> m$ ist, wurde keine zulässige Lösung.
+wenn das Ergebnis $\leq m$ ist, dann wird eine zulässige Lösung gefunden. 
+Wenn das Ergebnis $> m$ ist, wird keine zulässige Lösung gefunden.
 Das Lösen von SALBP-F wird wiederholt, mit verscheidenen Testwerten
 die aus dem Interval [LC, UC] genommen werden. Das Ergebnis für 
 SALBP-2 ist das kleinste c aus dem Intervall, für das RPW das 
 mit höchstens m stationen funktioniert. Dieses kleinste c,
 stellt eine obere Schranke für $c^*$ da. Diese Zuordnung 
-der Aufgaben zu den Stationen, die RPW für das kleinste zulässige c geliefert
-hat, ist die Startlösung die in dem Experiment mit einer zufälligen Lösung
+der Aufgaben zu den Stationen, die RPW für das kleinste zulässige c liefert, ist die Startlösung die in dem Experiment mit einer zufälligen Lösung
 verglichen wird.  
 \\
 (Scholl \& Becker (2006), 4.2.1, 5.1.3) \\
@@ -291,7 +290,7 @@ einer bestimmten Warscheinlichkeit auch weniger gute Nachbarlösungen
 akzeptiert. Dadurch schafft SA es, nicht an lokalen Optima hängen zu bleiben. 
 (Scholl \& Becker (2006), 5.3.4) verweisen auf Heinrici (1994) und das 
 dadurch vorgestellte SA Verfahren für SALBP-2 welches auf "'shift and swap"'
-basiert, wie die Züge die vorher beschrieben wurden.
+basiert, wie die Züge die vorher beschrieben werden.
 \\\\
 Das Problem mit einer reinen lokalen Suche ist das bei der "'iterative improvement"'
 -Suche nur kostensenkende Änderungen angenommen werden. Dadurch bleibt das 

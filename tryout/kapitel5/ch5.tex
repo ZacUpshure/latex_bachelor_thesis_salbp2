@@ -4,7 +4,7 @@
 \label{sec:test_method}
 The experiment is specifically made for the instances 
 of the otto-benchmark specifically the ones with n=50 stations.\fc{F40} 
-That number of stations were chosen because of the weighing the 
+That number of stations is chosen because of the weighing the 
 worload that the mashine has to perform since the expense grows with 
 larger instances but also not having them too small since most optimizations
 would probably not be measurable in a meaningfull way. 
@@ -64,7 +64,7 @@ Structure of the experiment:
 \section{Ergebnisse}
 \label{sec:result}
 The result reveals that within the experiment the rpw initial solution
-delivered a shorter cycletime a lot more often then random did, 
+delivers a shorter cycletime a lot more often then random does, 
 but the difference of the projection is rather small.\\
 \begin{table}[htbp]
   \centering
@@ -96,12 +96,12 @@ the flexability of how the results are reproducable,\fc{F46} and there is als no
 known variation to it. The experiment also only looks at instances that 
 have exactly n=50 tasks, which means that in what way a behavior would change 
 if instances become larger or smaller, are not taken into account. The lower
-bound and the MIP solver have not been used in the experiment, as a referencepoint.
+bound and the MIP solver are not used in the experiment, as a referencepoint.
   
 % --- Eigener Text auf Deutsch (Commit c4e6260, 19.12.), noch nicht übersetzt ---
 Auch wenn vermutlich der unterschied unter den gegebenen Eigenschaften sich
 nicht großartig ändern würde, ist die implementierung von dem Algorithmus,
-der die Zufällige Lösung erstellt, nicht optimal verlaufen. 
+der die Zufällige Lösung erstellt, nicht optimal. 
 selbst wenn hier nur ein Ausschnitt gezeigt ist, zieht sich dieses verhalten 
 durch das komplette experiement. 
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log, label=lst:pseudocode_c]
@@ -114,7 +114,7 @@ durch das komplette experiement.
 ... | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
 ... | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
-Die Startwerte die zufällig generiert wurden, sind übermäßig groß im vergleich zu 
+Die Startwerte die zufällig generiert werden, sind übermäßig groß im vergleich zu 
 den RPW Startwerten, das liegt daran wie bereits angesprochen im implementierungs 
 Kapitel, an der Weise wie der Algorithmus die Aufgaben zuweist und die 
 Taktzeit auf basis der meist belastetesten Station berechnet, selbst wenn die 
@@ -167,7 +167,7 @@ From that it becomes visable that the large projection from the RPW start
 in regards to the claims made in [Scholl und Becker 2006, Abschn. 5.3.2–5.3.3]
 seems to be affirming. They report about this behavior using the Tabu-search
 that the initial solution when solving SALBP-2 does not hold a significant 
-impact on the result. At least in this specific setting, this turned out to 
+impact on the result. At least in this specific setting, this turns out to 
 be the case with SA as well, which awnsers the first part of the 
 research question. The question about how this varies depending on the 
 instance size remains open.
