@@ -263,6 +263,16 @@ OUTPUT: assignment of tasks to stations
 \end{lstlisting}
 % list of positional weights sorted descending, starting from the largest position.
 
+The positional weight function takes a current task that it is given and
+traverses all its successors using the iterative depth first search method. And
+then iterates over every single successor and adds its task time to the
+positional weight of the current task, which already includes its own task time.
+The function then returns the positional weight. Iterative DFS returns a set
+which is there to prevent a successor from being added multiple times to the
+positional weight, even if several paths lead up to it. It also lets DFS
+recognize a successor it has already visited and skip exploring its successors
+again, which helps to prevent redundancy.
+
 \begin{lstlisting}[language=Pseudocode, caption=Positional weight Funktion]
     FUNCTION POSITIONAL_WEIGHT(current_task, tasktimes, successors)
     INPUT: current_task, dictionary for the tasktimes, dictionary of successors.
@@ -275,11 +285,6 @@ OUTPUT: assignment of tasks to stations
             
         RETURN positional_weight
 \end{lstlisting}
-
-POSITIONAL\_WEIGHT
-1. each task utlize the successors of a current task and sum their tasktimes
-2. take the tasktime of the current task and add that to the sum of tasktimes of its successors
-3. return the positional weight. 
 
 
 \begin{lstlisting}[language=Pseudocode, caption=Positional Weight List Funktion]
