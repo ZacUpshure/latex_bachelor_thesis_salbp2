@@ -789,6 +789,105 @@ value that could be reached. That is also the reason that the lower bound
 is not included in the experiment.
 
 \newpage
+\section{Aufrufdiagramme}
+\label{sec:calls}
+Figure~\ref{fig:calls_overview} shows which functions are called during a run,
+starting from the pipeline controller. Figures~\ref{fig:calls_rpw},
+\ref{fig:calls_random} and~\ref{fig:calls_sa} show the calls inside the three
+procedures. A function below another one, indented to the right, is called by it.
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {main};
+  \node (n1) at (0.90,-0.48) {parse\_folder};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (1.80,-0.96) {parse};
+  \draw ([xshift=3mm]n1.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {run\_experiment};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (1.80,-1.92) {rpw\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n4.west);
+  \node (n5) at (1.80,-2.40) {random\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n5.west);
+  \node (n6) at (1.80,-2.88) {list\_to\_dict};
+  \draw ([xshift=3mm]n3.south west) |- (n6.west);
+  \node (n7) at (1.80,-3.36) {simulated\_annealing};
+  \draw ([xshift=3mm]n3.south west) |- (n7.west);
+  \node (n8) at (1.80,-3.84) {dict\_to\_list};
+  \draw ([xshift=3mm]n3.south west) |- (n8.west);
+  \node (n9) at (1.80,-4.32) {is\_valid};
+  \draw ([xshift=3mm]n3.south west) |- (n9.west);
+  \node (n10) at (0.90,-4.80) {per\_instance};
+  \draw ([xshift=3mm]n0.south west) |- (n10.west);
+  \node (n11) at (0.90,-5.28) {summary};
+  \draw ([xshift=3mm]n0.south west) |- (n11.west);
+  \node (n12) at (0.90,-5.76) {export\_all};
+  \draw ([xshift=3mm]n0.south west) |- (n12.west);
+  \node (n13) at (1.80,-6.24) {save\_csv};
+  \draw ([xshift=3mm]n12.south west) |- (n13.west);
+  \node (n14) at (1.80,-6.72) {save\_json};
+  \draw ([xshift=3mm]n12.south west) |- (n14.west);
+\end{tikzpicture}
+  \caption[Aufrufe eines Laufs]{Aufrufe eines Laufs (KI-generiert, \ki{K22})}
+  \label{fig:calls_overview}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {rpw\_solver};
+  \node (n1) at (0.90,-0.48) {convert\_successors};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (0.90,-0.96) {convert\_predeccessor};
+  \draw ([xshift=3mm]n0.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {rpw\_all};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (1.80,-1.92) {rpw};
+  \draw ([xshift=3mm]n3.south west) |- (n4.west);
+  \node (n5) at (2.70,-2.40) {iterative\_dfs};
+  \draw ([xshift=3mm]n4.south west) |- (n5.west);
+  \node (n6) at (0.90,-2.88) {custom\_sort};
+  \draw ([xshift=3mm]n0.south west) |- (n6.west);
+  \node (n7) at (0.90,-3.36) {solve\_salbp2};
+  \draw ([xshift=3mm]n0.south west) |- (n7.west);
+  \node (n8) at (1.80,-3.84) {task\_assignment\_c};
+  \draw ([xshift=3mm]n7.south west) |- (n8.west);
+\end{tikzpicture}
+  \caption[Aufrufe im RPW Solver]{Aufrufe im RPW Solver (KI-generiert, \ki{K22})}
+  \label{fig:calls_rpw}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {random\_solver};
+  \node (n1) at (0.90,-0.48) {create\_tasks};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (0.90,-0.96) {random\_order};
+  \draw ([xshift=3mm]n0.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {assign\_random\_stations};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (0.90,-1.92) {objective};
+  \draw ([xshift=3mm]n0.south west) |- (n4.west);
+\end{tikzpicture}
+  \caption[Aufrufe im Zufallsstart]{Aufrufe im Zufallsstart (KI-generiert, \ki{K22})}
+  \label{fig:calls_random}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {simulated\_annealing};
+  \node (n1) at (0.90,-0.48) {is\_feasible};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (0.90,-0.96) {objective};
+  \draw ([xshift=3mm]n0.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {shift\_neighbor};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (1.80,-1.92) {bounds};
+  \draw ([xshift=3mm]n3.south west) |- (n4.west);
+\end{tikzpicture}
+  \caption[Aufrufe in Simulated Annealing]{Aufrufe in Simulated Annealing (KI-generiert, \ki{K22})}
+  \label{fig:calls_sa}
+\end{figure}
+
 \section{Herausforderungen}
 \label{sec:challenges}
 The main challenge of the implementation is translating theoretical concepts
@@ -811,7 +910,7 @@ For the priority list, Python's sorting method is used. The arguments
 weight in descending order, and by task number if two weights are equal.
 \\\\
 The search over c shows typical errors:
-\begin{lstlisting}[language=Python, caption=Pseudo-code]
+\begin{lstlisting}[language=Python, caption=Frühe Version der Suche über c (rpw\_solver.py)]
 for c in range (obere_schranke, untere_schranke):
    ergebnis = task_assignment(...)
    if len(ergebnis) >= m
