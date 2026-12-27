@@ -661,13 +661,6 @@ FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, c
 
 
 
-shift\_neighbor builds a neighbor by randomly picking a task and
-calculates to which stations the task is allowed to be assigned to,
-pretty similar to the random solver using lo and hi with the difference
-that hi is not always the last station m-1 anymore, but the lowest station
-of its successors. As mentioned, because the tasks are already fully assigned
-via the initial solution, the task cannot move behind a successor.
-\\\\
 For instance, if there is a task that has predecessors on stations 1 and 2,
 and successors on 5 and 6, then the task is allowed to be assigned in
 2, 3, 4, 5. Stations 2 and 5 are allowed because same stations are allowed.
