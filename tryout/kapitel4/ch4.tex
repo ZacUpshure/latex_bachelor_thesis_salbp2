@@ -329,6 +329,13 @@ value that was used to produce the assignment.
 
 \end{lstlisting}
 
+The RPW solver function connects all the functions previously mentioned and
+applies them in order. It gets the task times and precedences from the instance,
+turns the precedences into successors and predecessors, then calculates the
+positional weights and sorts them in descending order in order to create a
+ranking. It then calls Solve SALBP-2 with the priority list, which returns the
+pre-optimized solution, which then will be returned as the initial solution.
+
 \begin{lstlisting}[language=Pseudocode, caption=RPW Solver Funktion]
     FUNCTION RPW_SOLVER(instance, m)
     INPUT:  Instance object: instance, number of stations m.
