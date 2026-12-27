@@ -722,7 +722,7 @@ to actually conduct the experiment, by having a sequence of calling
 the solvers and collecting their results. The component is made so 
 that it can iterate over the benchmark
 and perform the experiment in a loop, while the pipeline\_controller component
-calls it once.\fc{F38} Important to note as a distinction
+calls it once. Important to note as a distinction
 that the component does not yet make any calculations with the result; 
 that is happening in the evaluation\_job component. The experiment runner
 only runs the experiment and collects the result.
@@ -748,7 +748,7 @@ from using SA with RPW and random initial solution, side by side.
 \newpage
 As mentioned above, the evaluation counts how often the
 RPW-based solution was better, equal or worse, and calculates the mean percent
-difference.\fc{F39}
+difference.
 For example, if c\_random = 1100 and c\_rpw = 1045, in this case 
 RPW is better by (1100 - 1045) / 1100 = \underbar{5\%}.
 The lower bound may not be the absolute optimum because 
