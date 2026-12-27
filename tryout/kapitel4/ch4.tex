@@ -790,74 +790,46 @@ is not included in the experiment.
 \newpage
 \section{Herausforderungen}
 \label{sec:challenges}
-Things often fail when understanding a concept 
-doesn't seamlessly translate into implementation.  
-Many components are built on top of a ai scaffolding,
-that claude or gemini produce. As well as some pre-existing 
-implementations made by GeeksforGeeks or Datacamp, that are then 
+The main challenge of the implementation is translating theoretical concepts
+into code. Many components are built on AI scaffolding from Claude or Gemini,
+and on existing implementations from GeeksforGeeks or Datacamp that are then
 modified.
 \\\\
-Within the AI sources, queries repeadetly appear like
-making a correct statement about a theoretical outcome but 
-not writing how that outcome is practically calculated or achieved.
-Once claude provides a open scaffold or hints, about what the structure 
-of solving a paticular problem looks like, the underlaying calculations
-are solved rather quickly.   
+The AI queries repeatedly show the same pattern: the author describes a
+theoretical result correctly, but not how it is calculated. Once a scaffold or a
+hint shows the structure of a problem, the calculation is usually solved
+quickly.
 \\\\
-Some examples are about the parser component, Claude provides a scaffold for
-opening the file and two tasks that are related. The idea of the variable 
-that stores the current section as well as the entire rest of the parser
-is discovered with just the aid of hints. Reading multiple files in order,
-Gemini provides sort\_key to solve the problem that instance 10 is read
-before instance 2, because for the mashine, 10 contains 1 and 1 is lower
-than 2 so it's being read first. The loop and function are not generated.
-In order to turn the positional weight into a priority list,
-it has to be sorted. eventually it is decided to use pythons internal 
-sorting method but there is a problem in understanding and explaining 
-how that algorithm actually works. It is possible to give the 
-method the correct arguments to sort in a descending order starting 
-with the largest position first using the "'negative trick"' (-x[1], x[0])
-stemming from GeeksforGeeks and StackOverflow. But what these arguments actually 
-meant is not immeately understood. Searching with c causes some problem,    
+In the parser, Claude provides a scaffold for opening the file and two related
+tasks. The variable for the current section and the rest of the parser are
+developed with hints only. Gemini provides sort\_key, so that instance 2 is read
+before instance 10.
+\\\\
+For the priority list, Python's sorting method is used. The arguments
+\texttt{(-x[1], x[0])} from GeeksforGeeks and StackOverflow sort by positional
+weight in descending order, and by task number if two weights are equal.
+\\\\
+The search over c shows typical errors:
 \begin{lstlisting}[language=Python, caption=Pseudo-code]
 for c in range (obere_schranke, untere_schranke):
    ergebnis = task_assignment(...)
    if len(ergebnis) >= m
       return c
 \end{lstlisting}
-in this pseudocode approach the bounds are switched,
-that way the list appears to be empty because range is 
-only counting up. what is actually meant to be there is
-"'range(LC, UC)"' from lower to upper bound. on top of that
-UC is actaully never met in this attempt, because range counts 
-like this [LC, UC) but range stops right before it reaches UC, 
-which is mathemtically correct but what actually needs to be there
-is "'range(LC, UC+1)"' which is finally equivilant to [LC, UC],
-which is what is neccessary for this appraoch. Furthermore 
-the condition, comparing the length of the list of stations "'ergebnis"' 
-to the number of stations, has a false larger or equal sign, 
-len(ergebnis) >= m, would mean that a list could have 9 staions 
-even though only 7 are available. and the loop is finished after the first iteration. What actually needs to be there is
-len(ergebnis) <= m, because for a list to be 
-feasable, the list must use less or an equal amount of stations.
+The bounds are switched. Because range only counts upwards, the loop does not
+run. The correct call is \texttt{range(LC, UC+1)}, since range excludes its end
+value. The condition \texttt{len(ergebnis) >= m} is also wrong. A solution is
+only feasible with \texttt{len(ergebnis) <= m}.
 \\\\
-throughout the implementatoin process, a multitude of such misunderstandings
-and hidden followup mistakes happen, but there are some general patterns
-that can be established when looking at the documented process of 
-comming up with solutions and trying to wrap around theoretical concepts 
-and how the translate into implementation.
-\\\\
-1. most implementations do not come from scratch, they usually have to be
-guided. So there is a notable reaccuring problem with translating concepts.
-2. if something comes to mind, the idea is usually correct, but as seen
-in some of the examples there are instances were code produces wron outcomes 
-because of some false implemented sign, order or calculation. 
-3. translating mathematical formulars into python.
-\\\\
-In conclusion, there are a moderate amount of difficulties and 
-challaging parts for the implementation, but also strong 
-learning curves that expand across the implementation process,
-compared to just looking at the theoretical part of matter. 
+Three difficulties recur:
+\begin{enumerate}
+    \item Most implementations need guidance to get started.
+    \item The idea is usually correct, but a wrong sign, order or calculation
+    leads to wrong results.
+    \item Mathematical formulas are hard to translate into Python.
+\end{enumerate}
+Overall, the implementation is moderately difficult, and it leads to a deeper
+understanding than the theory alone.
 
 % \begin{table}[htbp]
 %   \centering
