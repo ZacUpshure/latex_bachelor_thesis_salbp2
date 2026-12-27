@@ -633,6 +633,8 @@ OUTPUT: neighbor or none
 \end{lstlisting}
 The objective function calculates the station load of every station,
 with the largest load being c.
+The random solver and simulated annealing call objective with the assignment
+and the task times, and it returns c.
 \begin{lstlisting}[language=Pseudocode, caption=OBJECTIVE Funktion (sa\_solver.py)]
 FUNCTION OBJECTIVE(assignment, tasktimes)
 INPUT: assignment, tasktimes
