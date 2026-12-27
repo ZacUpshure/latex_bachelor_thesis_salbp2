@@ -381,6 +381,10 @@ The random solver builds an initial solution that is feasible but completely ign
 the positional weight of a task. The experiment uses that as the worse 
 basis for comparison with the RPW initial solution. Claude provides a 
 general scaffolding of the function.
+The random solver function is called by the experiment runner as well. It
+receives the predecessors from the converter, the task times from the instance,
+and the number of stations, $m$. While the actual code base uses a seed to make
+the runs repeatable, the pseudocode intentionally leaves that out.
 \\\\
 random\_order builds a random topological order. In each iteration, only
 those tasks are available that are not yet chosen but all of their predecessors are.
