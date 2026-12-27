@@ -502,6 +502,16 @@ really high c values.
 SA is moving a task to another station over and over again;
 if the result improved or remained the same, the change gets applied.
 Sometimes the change is also applied if the change is worse as well.
+
+The list to dict function takes a list of stations, which each hold a list of
+tasks, and turns them into a dictionary of tasks, where each task has exactly
+one station assigned to it. The use of a dictionary has the advantage, when
+using SA, of flexibly looking up the station of a specific task because it
+needs to do this for a number of different things. And the dictionary makes
+this very efficient, with a big O notation of $O(1)$ on average, which helps
+reduce the expenses when checking for neighbors, potentially thousands of times
+in a loop.
+
 \begin{lstlisting}[language=Pseudocode, caption=LIST\_TO\_DICT Funktion]
 FUNCTION LIST_TO_DICT(assignment)
 INPUT: list of stations, each a list of tasks
