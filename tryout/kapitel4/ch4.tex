@@ -164,6 +164,8 @@ To parse every file in the folder, the second function iteratively calls
 the parse function on every file within the directory. And also appends the
 instance that is returned each iteration to the list of instances,
 that is later being returned after the loop ends.
+The pipeline controller calls parse\_folder with the data path from
+experiment.toml.
 
 \begin{lstlisting}[language=Pseudocode, caption=Parse Folder Funktion (parser.py)]
     folder ← path of folder
@@ -179,7 +181,7 @@ that is later being returned after the loop ends.
 Because SA needs both predecessors and successors and the RPW 
 implementation also uses the successors to build the list of 
 positional weights and the predecessors to finally solve SALBP-2,
-within the parser there are 
+in the file utils.py there are 
 also a few utility functions; among those, there are two functions that convert the tuple 
 list into a dictionary adjacency list for both successor and predecessor. 
 Both functions create a new dictionary and then loop through the list of tuples. When 
@@ -187,6 +189,9 @@ the key `i` appears for the first time in the list, `defaultdict`
 automatically sets `succ[i] = []` and then appends `j` at that position.
 In the function for the predecessor, `i` and `j` are swapped; when we 
 write `pred[j].append(i)`, we get exactly the predecessor.
+The two functions that create the successors and the predecessors from the
+precedences are called by the experiment runner and the RPW solver. They obtain
+the precedences and return the successors and predecessors from that.
 
 
 \newpage
