@@ -3,7 +3,7 @@
 \section{Anforderungen}
 
 The software needs to be able to read the dataset 
-(Otto benchmark n=50) and also be able to persist the data or at
+(Otto benchmark n=50~\cite{otto2013}) and also be able to persist the data or at
 least have an internal model for applying any operations to it. 
 It is also necessary on some parts 
 for the software to recognize and have rules for the precedence 
@@ -56,12 +56,12 @@ mit dem MIP-Löser gelöst.\fc{F18}
     % Controller-Ebene
     \node[ctrl, below=of parser]    (ctrl) {Pipeline Controller};
     \node[box, left=of ctrl]        (conf) {Configuration\\(budget, seed)};  % NEU
-    \node[box] (log) at (instance |- ctrl) {Log Job};                        % verschoben
+    \node[box] (log) at (instance |- ctrl) {Logger};                        % verschoben
     \node[note, below=1mm of log] {logs all\\components};                    % NEU
 
     % Runner-Ebene
-    \node[runner, below left=1.4cm and 0.2cm of ctrl]  (eval) {Evaluation\\Job};
-    \node[runner, below=1.4cm of ctrl]                 (export) {Export\\Job};  % NEU: direkt am Controller
+    \node[runner, below left=1.4cm and 0.2cm of ctrl]  (eval) {Evaluation};
+    \node[runner, below=1.4cm of ctrl]                 (export) {Export};  % NEU: direkt am Controller
     \node[runner, below right=1.4cm and 0.2cm of ctrl] (exp)  {Experiment\\Runner};
 
     % Evaluation-Job
