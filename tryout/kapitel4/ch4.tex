@@ -321,6 +321,9 @@ value, it creates an assignment using the task assignment C function with each c
 value as input to produce a list of stations. The first assignment that doesn't
 exceed the number of available stations is being returned together with the c
 value that is used to produce the assignment.
+The RPW solver calls Solve SALBP-2 with $m$, the priority list, the task times
+and the predecessors. Solve SALBP-2 calls task assignment C with $c$, the
+priority list, the task times and the predecessors.
 
 \begin{lstlisting}[language=Pseudocode, caption=Solve Salbp2 Funktion (rpw\_solver.py)]
     FUNCTION SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
