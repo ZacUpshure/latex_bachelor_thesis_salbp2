@@ -2,72 +2,73 @@
 
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
-The experiment is specifically made for the instances 
-of the otto-benchmark specifically the ones with n=50 tasks. 
-That number of stations is chosen because of the weighing the 
-workload that the machine has to perform since the expense grows with 
-larger instances but also not having them too small since most optimizations
-would probably not be measurable in a meaningful way. 
+Das Experiment ist speziell für die Instanzen des Otto-Benchmarks ausgelegt,
+insbesondere für diejenigen mit n=50 Aufgaben. Diese Anzahl an Aufgaben ist
+gewählt, weil die Arbeitslast abgewogen wird, die die Maschine leisten muss,
+da der Aufwand mit größeren Instanzen wächst, die Instanzen aber auch nicht zu
+klein sein sollen, da die meisten Optimierungen dann wahrscheinlich nicht
+sinnvoll messbar sind.
 \\\\
-Table~\ref{tab:exp_config} shows the exact configuration used in the final
-conduct of the experiment:
+Tabelle~\ref{tab:exp_config} zeigt die genaue Konfiguration, die bei der
+finalen Durchführung des Experiments verwendet wird:
 \begin{table}[htbp]
   \centering
   \caption{Konfiguration}
   \label{tab:exp_config}
   \begin{tabular}{@{}llp{6.5cm}@{}}
     \toprule
-    Parameter  & Value        \\
+    Parameter  & Wert        \\
     \midrule
-    number of stations      & m = 7 \\
-    random seed             & seed = 42   \\
+    Anzahl der Stationen      & m = 7 \\
+    Random Seed             & seed = 42   \\
     \midrule
-    SA parameters             & $T_0=100$, $\alpha=0,95$   \\
-    & $T_{min} = 0,001$, L = 100   \\
+    SA-Parameter             & $T_0=100$, $\alpha=0{,}95$   \\
+    & $T_{min} = 0{,}001$, L = 100   \\
     \midrule
-    python version             & 3.13   \\
+    Python-Version             & 3.13   \\
     \midrule
-    hardware (processor)            & 2,4 GHz 8-Core Intel Core i9 \\
+    Hardware (Prozessor)            & 2,4 GHz 8-Core Intel Core i9 \\
     \bottomrule
   \end{tabular}
 \end{table}
 \\
-The objective of SALBP-2 as discussed throughout the entire thesis,
-is to minimize the cycletime. From that it can be concluded that a smaller cycle time
-means a better solution. This way, a simple way of looking at the 
-results is to look at whether the optimized solution using the SA algorithm
-is better, equal or worse in comparison to the random solution. In addition,
-calculating a mean difference, to see what the average case would be.
+Das Ziel von SALBP-2, wie es in der gesamten Arbeit behandelt wird, ist die
+Minimierung der Taktzeit. Daraus folgt, dass eine kleinere Taktzeit eine
+bessere Lösung bedeutet. Somit besteht eine einfache Betrachtung der
+Ergebnisse darin, zu prüfen, ob die mit dem SA-Algorithmus optimierte Lösung
+im Vergleich zur zufälligen Lösung besser, gleich oder schlechter ist.
+Zusätzlich wird eine mittlere Differenz berechnet, um den Durchschnittsfall zu
+sehen.
 \\\\
-Structure of the experiment:
+Aufbau des Experiments:
 \begin{table}[htbp]
     \centering
     \begin{minipage}[t]{0.48\linewidth}
-        Collecting information:
+        Informationen sammeln:
         \begin{enumerate}
-            \item build rpw and random initial solution
-            \item running SA with each initial solution
-            \item validating the solutions
-            \item store both results
+            \item RPW- und zufällige Startlösung erzeugen
+            \item SA mit jeder Startlösung ausführen
+            \item die Lösungen validieren
+            \item beide Ergebnisse speichern
         \end{enumerate}
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
-        Evaluating:
+        Auswerten:
         \begin{enumerate}
-            \item comparing c values with and without rpw-start
-            \item calculating by how many percent is RPW better than, equal or worse
+            \item c-Werte mit und ohne RPW-Start vergleichen
+            \item berechnen, zu wie viel Prozent RPW besser, gleich oder schlechter ist
         \end{enumerate}
     \end{minipage}
 \end{table}
 \newpage
 \section{Ergebnisse}
 \label{sec:result}
-The result reveals that within the experiment the rpw initial solution
-delivers a shorter cycletime a lot more often than random does, 
-but the difference of the lead is rather small.\\
-Table~\ref{tab:results} shows how often the RPW start leads to a better, worse
-or equal result, and the mean difference.
+Das Ergebnis zeigt, dass die RPW-Startlösung im Experiment deutlich häufiger
+eine kürzere Taktzeit liefert als die zufällige, der Vorsprung ist jedoch eher
+gering.\\
+Tabelle~\ref{tab:results} zeigt, wie oft der RPW-Start zu einem besseren,
+schlechteren oder gleichen Ergebnis führt, sowie die mittlere Differenz.
 \begin{table}[htbp]
   \centering
   \caption{Ergebnisse des Experiments}
@@ -85,28 +86,31 @@ or equal result, and the mean difference.
     \bottomrule
   \end{tabular}
 \end{table}
-The mean difference of 0.33\,\% means that, on average over all instances,
-the cycle time after SA with the RPW start is 0.33\,\% shorter than with the
-random start. In this setting the RPW initial solution is leading in about three out of five cases.
+Die mittlere Differenz von 0,33\,\% bedeutet, dass im Durchschnitt über alle
+Instanzen die Taktzeit nach SA mit dem RPW-Start um 0,33\,\% kürzer ist als mit
+dem zufälligen Start. In diesem Setting liegt die RPW-Startlösung in etwa drei
+von fünf Fällen vorn.
 \\\\
-Scholl and Becker report for Tabu search that the initial solution has little
-impact on SALBP-2~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}. The results show that this also holds for SA in this
-specific setting. The RPW start leads to a better result more often, but the
-mean difference of 0.33\,\% is small. This answers the research question for
-instances with 50 tasks.
+Scholl und Becker berichten für die Tabu-Suche, dass die Startlösung wenig
+Einfluss auf SALBP-2 hat~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}. Die
+Ergebnisse zeigen, dass dies in diesem speziellen Setting auch für SA gilt. Der
+RPW-Start führt häufiger zu einem besseren Ergebnis, aber die mittlere
+Differenz von 0,33\,\% ist klein. Dies beantwortet die Forschungsfrage für
+Instanzen mit 50 Aufgaben.
 \\\\   
-Some important limits to keep in mind: within the entire experiment there is only
-one seed used across all components during one run at a time. This can limit 
-the flexibility of how the results are reproducible, and there is also not a
-known variation to it. The experiment also only looks at instances that 
-have exactly n=50 tasks, which means that in what way a behavior would change 
-if instances become larger or smaller, are not taken into account. The lower
-bound and the MIP solver are not used in the experiment, as a referencepoint.
+Einige wichtige Einschränkungen sind zu beachten: Im gesamten Experiment wird
+in einem Lauf nur ein Seed für alle Komponenten verwendet. Dies kann die
+Flexibilität bei der Reproduzierbarkeit der Ergebnisse einschränken, und es ist
+auch keine Streuung dazu bekannt. Außerdem betrachtet das Experiment nur
+Instanzen mit genau n=50 Aufgaben, sodass nicht berücksichtigt ist, wie sich
+das Verhalten ändert, wenn die Instanzen größer oder kleiner werden. Die
+untere Schranke und der MIP-Löser werden im Experiment nicht als Referenzpunkt
+verwendet.
   
-Although the difference under the given conditions presumably would not change
-much, the implementation of the algorithm that creates the random solution is
-not optimal. Only an excerpt is shown here, but this behavior appears
-throughout the whole experiment.
+Obwohl sich der Unterschied unter den gegebenen Bedingungen vermutlich nicht
+stark ändern würde, ist die Implementierung des Algorithmus, der die zufällige
+Lösung erzeugt, nicht optimal. Hier ist nur ein Ausschnitt gezeigt, dieses
+Verhalten tritt jedoch im gesamten Experiment auf.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log (pipeline\_controller.py), label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
 ... | instance_n=50_70 | (*@\colorbox{yellow}{SA-Zufall | Start c=6481}@*) -> SA c=1415
@@ -117,14 +121,14 @@ throughout the whole experiment.
 ... | instance_n=50_73 | SA-RPW    | Start c=1510 -> SA c=1510
 ... | instance_n=50_73 | (*@\colorbox{yellow}{SA-Zufall | Start c=6613}@*) -> SA c=1505
 \end{lstlisting}
-The randomly generated start values are excessively large compared to the RPW
-start values. As discussed in the implementation chapter, the reason is the
-way the algorithm assigns the tasks. The cycle time is based on the station
-with the highest load. Some stations receive far more tasks than others,
-because the random assignment does not pay attention to balancing.
-This is intended for the experiment, since the random solution must not be
-pre-optimized. However, some distributions are so disproportionate that one
-could argue the comparison is unfair.
+Die zufällig erzeugten Startwerte sind im Vergleich zu den RPW-Startwerten
+übermäßig groß. Wie im Implementierungskapitel erläutert, liegt der Grund in
+der Art, wie der Algorithmus die Aufgaben zuordnet. Die Taktzeit richtet sich
+nach der Station mit der höchsten Last. Einige Stationen erhalten weit mehr
+Aufgaben als andere, weil die zufällige Zuordnung nicht auf den Ausgleich
+achtet. Dies ist für das Experiment beabsichtigt, da die zufällige Lösung nicht
+voroptimiert sein darf. Manche Verteilungen sind jedoch so unverhältnismäßig,
+dass man den Vergleich als unfair ansehen kann.
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (export\_job.py), label=lst:runlog_random]
 ...  
 {  
@@ -138,14 +142,14 @@ could argue the comparison is unfair.
   ...
 }
 \end{lstlisting} 
-The first stations are visibly sparsely filled, with mostly one or two tasks
-and sometimes none. Most of the tasks end up in the last two stations. The
-cycle time is calculated from these overloaded stations and is therefore very
-high.
+Die ersten Stationen sind sichtbar dünn belegt, meist mit nur einer oder zwei
+Aufgaben und manchmal mit keiner. Die meisten Aufgaben landen in den letzten
+beiden Stationen. Die Taktzeit wird aus diesen überlasteten Stationen berechnet
+und ist daher sehr hoch.
 \\\\
-In comparison, the RPW start solutions are more balanced. This is expected,
-because the algorithm keeps the stations balanced according to a given target
-value for the cycle time.
+Im Vergleich dazu sind die RPW-Startlösungen ausgeglichener. Das ist zu
+erwarten, weil der Algorithmus die Stationen entsprechend einem vorgegebenen
+Zielwert für die Taktzeit ausgeglichen hält.
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (export\_job.py), label=lst:runlog_rpw]
 ...  
 {
@@ -163,13 +167,12 @@ value for the cycle time.
   ...
 }
 \end{lstlisting} 
-From that it becomes visible that the large lead from the RPW start
-(Listing~\ref{lst:runlog_c}) is catching up in SA for the most part, which 
-in regards to the claims made by Scholl and Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}
-seems to be affirming. They report about this behavior using the Tabu-search
-that the initial solution when solving SALBP-2 does not hold a significant 
-impact on the result. At least in this specific setting, this turns out to 
-be the case with SA as well, which answers the 
-research question. The question about how this varies depending on the 
-instance size remains open.
+Daraus wird sichtbar, dass SA den großen Vorsprung des RPW-Starts
+(Listing~\ref{lst:runlog_c}) größtenteils aufholt, was die Aussagen von Scholl
+und Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006} zu bestätigen scheint. Sie
+berichten dieses Verhalten für die Tabu-Suche, nämlich dass die Startlösung
+beim Lösen von SALBP-2 keinen wesentlichen Einfluss auf das Ergebnis hat.
+Zumindest in diesem speziellen Setting trifft dies auch für SA zu, was die
+Forschungsfrage beantwortet. Die Frage, wie sich dies abhängig von der
+Instanzgröße verändert, bleibt offen.
 

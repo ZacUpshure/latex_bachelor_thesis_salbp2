@@ -7,56 +7,59 @@
 
 \chapter{Einleitung}
 
-In a paced assembly line, a product passes through a chain of stations. Each
-station performs a subset of the tasks that are needed to build the product.
-Some tasks can only start after other tasks are finished. These rules are called
-precedence relations. The cycle time is the time that each station has for its
-tasks. The station with the highest load therefore determines the cycle time.
+In einer getakteten Fließbandlinie durchläuft ein Produkt eine Kette von
+Stationen. Jede Station führt eine Teilmenge der Aufgaben aus, die zum Bau des
+Produkts notwendig sind. Manche Aufgaben können erst beginnen, wenn andere
+Aufgaben beendet sind. Diese Regeln heißen Vorrangbeziehungen. Die Taktzeit ist
+die Zeit, die jeder Station für ihre Aufgaben zur Verfügung steht. Die Station
+mit der höchsten Last bestimmt daher die Taktzeit.
 
-A shorter cycle time means that more products can be finished in the same time.
-This matters in practice when an existing line is balanced again to raise its
-production rate~\cite{scholl2006}.
+Eine kürzere Taktzeit bedeutet, dass in derselben Zeit mehr Produkte
+fertiggestellt werden können. Das ist in der Praxis relevant, wenn eine
+bestehende Linie neu abgestimmt wird, um ihre Produktionsrate zu
+erhöhen~\cite{scholl2006}.
 
-The Simple Assembly Line Balancing Problem (SALBP) describes this kind of task.
-In the variant SALBP-2, the tasks are distributed among a fixed number of
-stations under precedence constraints, in order to minimize the cycle time.
+Das Simple Assembly Line Balancing Problem (SALBP) beschreibt diese Art von
+Aufgabe. In der Variante SALBP-2 werden die Aufgaben unter Vorrangbedingungen
+auf eine feste Anzahl von Stationen verteilt, um die Taktzeit zu minimieren.
 
-SALBP-2 is an NP-hard problem, so for large instances, exact methods cannot be
-applied within a reasonable amount of time. The state of the art comprises
-different heuristic procedures as well as exact procedures for this class of
-problems.
+SALBP-2 ist ein NP-schweres Problem, daher können exakte Verfahren bei großen
+Instanzen nicht in angemessener Zeit angewendet werden. Der Stand der Technik
+umfasst verschiedene heuristische sowie exakte Verfahren für diese
+Problemklasse.
 
-According to Scholl and Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}, the effect of the
-initial solution is not definite. For Tabu search, they report that the quality
-of the initial solution barely makes a difference in SALBP-2, but it seems to be
-important for SALBP-1. To the author's knowledge, this has not been examined
-systematically for Simulated Annealing.
+Nach Scholl und Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006} ist die Wirkung
+der Startlösung nicht eindeutig. Für die Tabu-Suche berichten sie, dass die
+Güte der Startlösung bei SALBP-2 kaum einen Unterschied macht, bei SALBP-1
+jedoch wichtig zu sein scheint. Nach Kenntnis des Autors ist dies für Simulated
+Annealing noch nicht systematisch untersucht.
 
-The research question of the thesis is therefore: to what extent does an initial
-solution from the Ranked Positional Weight method (RPW) improve the outcome of
-Simulated Annealing (SA), compared to a random initial solution, given the same
-number of steps?
+Die Forschungsfrage der Arbeit lautet daher: In welchem Maß verbessert eine
+Startlösung aus dem Ranked-Positional-Weight-Verfahren (RPW) das Ergebnis von
+Simulated Annealing (SA) im Vergleich zu einer zufälligen Startlösung, bei
+gleicher Anzahl von Schritten?
 
-RPW is a construction heuristic that builds a good starting solution. SA is a
-meta-heuristic that changes a given solution step by step to improve it. A Mixed
-Integer Programming (MIP) solver is implemented as an exact reference, but it is
-not used in the experiment because of its runtime.
+RPW ist eine Konstruktionsheuristik, die eine gute Startlösung aufbaut. SA ist
+eine Metaheuristik, die eine gegebene Lösung schrittweise verändert, um sie zu
+verbessern. Ein Löser für Mixed-Integer-Programmierung (MIP) ist als exakte
+Referenz implementiert, wird jedoch wegen seiner Laufzeit im Experiment nicht
+verwendet.
 
 Die Gliederung lehnt sich an den Leitpfaden für Abschlussarbeiten 
 (Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit, Stand 
-10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß). Wesentlichen Bestandteile sind 
+10.10.2025 von Prof. Dr.-Ing. Sven-Hendrik Voß). Wesentliche Bestandteile sind 
 das Kapitel Einleitung, diese beinhaltet die Vorstellung der Aufgabenstellung, Einführung
 in das Themengebiet, Motivation, Stand der Technik, Identifikation von Forschungslücken,
 Darstellung des eigenen Beitrags, Vorstellung und Erläuterung der Gliederung. 
 Das Kapitel Theoretischer Hintergrund erläutert die theoretischen Konzepte, stellt
 verwendete Technologien vor so wie ihre Standards und durchläuft eine Aufbereitung 
 der mathematischen bzw. technischen Grundlagen. Das Kapitel Konzeption und Entwurf
-befasst sich mit der Anforderungsanalyse, die Vorstellung des Entwurfs bzw. 
+befasst sich mit der Anforderungsanalyse, der Vorstellung des Entwurfs bzw. 
 der Systemarchitektur. In dem Kapitel Implementierung wird die technische 
-realisierung beschrieben und dargestellt. Wichtige Algorithmen und Komponente 
+Realisierung beschrieben und dargestellt. Wichtige Algorithmen und Komponenten 
 werden dabei hervorgehoben. Schlussendlich folgt das Kapitel der Ergebnisse wobei 
 der Testaufbau und die Methodik beschrieben wird. Das umfasst auch Darstellung und 
 Bewertung der Ergebnisse, sowie eventuelle Misserfolge und eine Diskussion der 
-Ergebnisse mit entsprechenden vergleich von bestehenden Lösungen.
+Ergebnisse mit entsprechendem Vergleich mit bestehenden Lösungen.
 In der Zusammenfassung gibt es noch eine kritische Reflexion und ein Fazit mit Ausblick.
 

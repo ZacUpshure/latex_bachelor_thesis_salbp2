@@ -2,28 +2,29 @@
 
 \section{Anforderungen}
 
-The software needs to be able to read the dataset 
-(Otto benchmark n=50~\cite{otto2013}) and also be able to persist the data or at
-least have an internal model for applying any operations to it. 
-The dataset uses the Otto benchmark format, which lists the number of tasks,
-the task times and the precedence relations. It is also necessary for the
-software to read the precedence relations of the tasks and to ensure that every
-solution respects them.
-To perform the optimization tasks with the different procedures 
-mentioned in the theory chapter, the software needs components that
-function as solvers, like a RPW-Solver or a SA-Solver that can be 
-utilized by a Runner component that performs the experiment. 
-The software also needs components to evaluate whatever Data 
-is produced by the experiment, which both the 
-experiment data and evaluations need persistence as well.
-The Experiments should be as recreatable as possible, therefore
-the software should provide some configurations, such as the number of stations and a seed. A seed is the
-start value of the random number generator. The same seed produces the same
-random numbers, so a run can be repeated.
-After conducting the experiments, the software should export the information
-of the experiments to files (CSV and JSON), including results,
-configurations, evaluation and a log of the runs documenting 
-the sequence of events within an experiment.
+Die Software muss den Datensatz (Otto-Benchmark n=50~\cite{otto2013}) lesen
+können und auch in der Lage sein, die Daten dauerhaft zu speichern oder
+zumindest ein internes Modell zu besitzen, um Operationen darauf anzuwenden.
+Der Datensatz verwendet das Otto-Benchmark-Format, das die Anzahl der Aufgaben,
+die Bearbeitungszeiten und die Vorrangbeziehungen auflistet. Außerdem muss die
+Software die Vorrangbeziehungen der Aufgaben lesen und sicherstellen, dass jede
+Lösung sie einhält.
+Um die Optimierungsaufgaben mit den verschiedenen Verfahren aus dem
+Theoriekapitel durchzuführen, benötigt die Software Komponenten, die als Löser
+fungieren, etwa einen RPW-Löser oder einen SA-Löser, die von einer
+Runner-Komponente genutzt werden können, die das Experiment durchführt.
+Die Software benötigt auch Komponenten, um die vom Experiment erzeugten Daten
+auszuwerten, wobei sowohl die Experimentdaten als auch die Auswertungen
+dauerhaft gespeichert werden müssen.
+Die Experimente sollen so gut wie möglich reproduzierbar sein, daher soll die
+Software einige Konfigurationen bereitstellen, etwa die Anzahl der Stationen
+und einen Seed. Ein Seed ist der Startwert des Zufallszahlengenerators.
+Derselbe Seed erzeugt dieselben Zufallszahlen, sodass ein Lauf wiederholt
+werden kann.
+Nach der Durchführung der Experimente soll die Software die Informationen der
+Experimente in Dateien (CSV und JSON) exportieren, einschließlich der
+Ergebnisse, Konfigurationen, der Auswertung und eines Protokolls der Läufe, das
+die Abfolge der Ereignisse innerhalb eines Experiments dokumentiert.
 \section{Entwurf und Systemarchitektur}
 Im Experiment wird jede Instanz zweimal mit dem SA-Löser gelöst, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
@@ -57,7 +58,7 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
     \node[ctrl, below=of parser]    (ctrl) {Pipeline Controller};
     \node[box, left=of ctrl]        (conf) {Configuration\\(budget, seed)};  % NEU
     \node[box] (log) at (instance |- ctrl) {Logger};                        % verschoben
-    \node[note, below=1mm of log] {logs all\\components};                    % NEU
+    \node[note, below=1mm of log] {protokolliert alle\\Komponenten};                    % NEU
 
     % Runner-Ebene
     \node[runner, below=1.4cm of ctrl] (eval) {Evaluation};
@@ -77,7 +78,7 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
     % Kanten
     \draw[flow] (data)   -- (parser);
     \draw[flow] (conf)   -- (ctrl);                                          % NEU
-    \draw[flow] (parser) -- (instance) node[note, midway, above] {creates};  % war gestrichelt
+    \draw[flow] (parser) -- (instance) node[note, midway, above] {erzeugt};  % war gestrichelt
     \draw[flow] (parser) -- (ctrl) node[stepno, midway] {1};
     \draw[dashed line] (log) -- (ctrl);
     \draw[flow] (ctrl.south) ++(-1.2,0) -- (exp.north)  node[stepno, midway] {2};
@@ -91,25 +92,24 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
 \end{center}
 \ki[AXEA-X7NV-IUTT-YU7D]{K05}
 \section{Argumentation und Begründung für Design-Entscheidungen}
-Table~\ref{tab:ordnerstruktur} shows the folder structure of the package and the
-function of each folder.
+Tabelle~\ref{tab:ordnerstruktur} zeigt die Ordnerstruktur des Pakets und die
+Funktion jedes Ordners.
 \begin{table}[htbp]
     \centering
     \begin{minipage}[t]{0.48\linewidth}
-        The components are partially derived from the requirements
-        that the research question of the thesis is demanding.
-        As established in the theory chapter, the main 
-        information that is examined in the proposed 
-        experiment, is the difference in quality of the 
-        initial solution. Therefore the idea to 
-        require interchangeable initial solutions comes to mind.
-        The hybrid of RPW and SA, would be advantageous,
-        because it can be implemented well in python and 
-        both procedures are described in the literature~\cite{helgeson1961,kirkpatrick1983}. 
-        The MIP solver is less part of what the paper is 
-        examining, and more just a tool to see how well the heuristic 
-        solution compares to an exact one. Because of its runtime, it is not used in
-the final experiment.   
+        Die Komponenten leiten sich teilweise aus den Anforderungen ab,
+        die die Forschungsfrage der Arbeit stellt.
+        Wie im Theoriekapitel dargelegt, ist die wichtigste Information,
+        die im vorgeschlagenen Experiment untersucht wird, der
+        Qualitätsunterschied der Startlösung. Daraus ergibt sich die Idee,
+        austauschbare Startlösungen zu fordern.
+        Die Kombination aus RPW und SA ist vorteilhaft,
+        weil sie sich gut in Python implementieren lässt und
+        beide Verfahren in der Literatur beschrieben sind~\cite{helgeson1961,kirkpatrick1983}.
+        Der MIP-Löser ist weniger Teil dessen, was die Arbeit untersucht,
+        sondern eher ein Werkzeug, um zu sehen, wie gut die heuristische
+        Lösung im Vergleich zu einer exakten ist. Wegen seiner Laufzeit
+        wird er im finalen Experiment nicht verwendet.
     \end{minipage}
     \hfill
     \begin{minipage}[t]{0.46\linewidth}
@@ -130,28 +130,28 @@ the final experiment.
         \end{tabularx}
     \end{minipage}
 \end{table}
-In order to have any algorithm work on the imported data, 
-the software needs a data structure to process and apply the 
-algorithms to. Having the parser create objects from the 
-data is more flexible to work with. e.g. Since the 
-dataset is originally made for SALBP-1, adding 
-the given number of workstations that SALBP-2
-needs, it is easy to add this information to the 
-object. The experiment and the pipeline concepts boil down to
-when the components of what is needed to execute an operation 
-in terms of, if for example two different initial solutions are wanted
-in the experiment, the solvers to produce them exist, and now 
-a control component that also assembles the experiment,
-that holds the schedules and makes the calls accordingly should
-be designed to run automatically. Which is where the Idea of the 
-pipeline mechanic comes in handy, because the pipeline can run on a 
-defined schedule, automate and run jobs etc. which is really useful 
-to conduct the experiments. The evaluation serves as a component 
-to piece together the results of the experiments together with
-further information and a certain formation 
-of the data before it is passed to the export component. 
-The export component is necessary to eventually have the results 
-exported together with logs of the run. The log collection 
-is an option that is helpful to have an exact timeline of what
-component does what action within the experiment. To obtain 
-more transparency for recreation.
+Damit ein Algorithmus auf den importierten Daten arbeiten kann,
+benötigt die Software eine Datenstruktur, auf der die Algorithmen
+angewendet werden. Wenn der Parser Objekte aus den Daten erzeugt,
+ist die Arbeit damit flexibler. Da der Datensatz beispielsweise
+ursprünglich für SALBP-1 erstellt ist, lässt sich die vorgegebene
+Anzahl an Arbeitsstationen, die SALBP-2 benötigt, leicht zum Objekt
+hinzufügen. Die Konzepte von Experiment und Pipeline laufen darauf
+hinaus, wann die Komponenten vorhanden sind, die zur Ausführung einer
+Operation nötig sind: Wenn zum Beispiel zwei verschiedene Startlösungen
+im Experiment gewünscht sind, existieren die Löser, die sie erzeugen,
+und eine Steuerkomponente, die auch das Experiment zusammensetzt,
+die Abläufe verwaltet und die Aufrufe entsprechend durchführt, soll
+so entworfen sein, dass sie automatisch läuft. Hier ist die Idee des
+Pipeline-Mechanismus hilfreich, weil die Pipeline nach einem festen
+Zeitplan laufen, automatisieren und Jobs ausführen kann usw., was für
+die Durchführung der Experimente sehr nützlich ist. Die Auswertung
+dient als Komponente, die die Ergebnisse der Experimente zusammen mit
+weiteren Informationen und einer bestimmten Formatierung der Daten
+zusammenführt, bevor sie an die Export-Komponente übergeben werden.
+Die Export-Komponente ist notwendig, damit die Ergebnisse schließlich
+zusammen mit den Protokollen des Laufs exportiert werden. Die
+Protokollsammlung ist eine Option, die hilft, eine genaue Zeitleiste
+darüber zu haben, welche Komponente welche Aktion innerhalb des
+Experiments ausführt, um mehr Transparenz für die Nachvollziehbarkeit
+zu erhalten.

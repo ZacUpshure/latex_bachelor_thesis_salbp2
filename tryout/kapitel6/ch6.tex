@@ -1,37 +1,40 @@
 \chapter{Zusammenfassung und Ausblick}
-This thesis addresses SALBP-2 with a fixed number of stations and the
-objective to minimize the cycle time.
+Diese Arbeit behandelt SALBP-2 mit einer festen Anzahl von Stationen und dem
+Ziel, die Taktzeit zu minimieren.
 \\\\
-The question is whether the quality of the initial solution has a large impact
-on the result of Simulated Annealing. It emerges from the findings of
-\cite[Abschn.~5.3.2--5.3.3]{scholl2006} on the same question for Tabu search,
-and the results further support their claims.
+Die Frage ist, ob die Güte der Startlösung einen großen Einfluss auf das
+Ergebnis von Simulated Annealing hat. Sie ergibt sich aus den Befunden von
+\cite[Abschn.~5.3.2--5.3.3]{scholl2006} zur selben Frage bei der Tabu-Suche,
+und die Ergebnisse stützen deren Aussagen weiter.
 \\\\
-The experiment uses 525 instances with n=50 tasks, m=7 stations and a random
-seed of 42. The RPW start leads to a better result in 325 cases, a worse
-result in 164 cases and an equal result in 36 cases. The mean difference is
-0.33\,\% in favor of the RPW start. RPW has a large lead at the start, but SA
-mostly catches up, so only a small advantage remains.
+Das Experiment verwendet 525 Instanzen mit n=50 Aufgaben, m=7 Stationen und
+einen Random Seed von 42. Der RPW-Start führt in 325 Fällen zu einem besseren,
+in 164 Fällen zu einem schlechteren und in 36 Fällen zu einem gleichen
+Ergebnis. Die mittlere Differenz beträgt 0,33\,\% zugunsten des RPW-Starts.
+RPW hat zu Beginn einen großen Vorsprung, aber SA holt größtenteils auf, sodass
+nur ein kleiner Vorteil bleibt.
 \\\\
-The implementation is a Python package. It parses the Otto
-benchmark~\cite{otto2013}, builds an RPW start solution with a search over c
-and a random start solution, and runs SA on both in sequence.
+Die Implementierung ist ein Python-Paket. Es parst den
+Otto-Benchmark~\cite{otto2013}, baut eine RPW-Startlösung mit einer Suche über
+c sowie eine zufällige Startlösung auf und führt SA nacheinander auf beiden
+aus.
 \\\\
-The study has several limitations. It only uses instances with 50 tasks, so
-the behavior for larger or smaller instances remains open. Only one seed is
-used. SA only applies shifts and no swaps. The random start solutions are very
-unbalanced. Most of the code relies on AI scaffolding and existing
-implementations, which makes it inflexible to extend. Translating theoretical
-concepts into code is by far the biggest challenge
-(Section~\ref{sec:challenges}).
+Die Untersuchung hat mehrere Einschränkungen. Sie verwendet nur Instanzen mit
+50 Aufgaben, daher bleibt das Verhalten bei größeren oder kleineren Instanzen
+offen. Es wird nur ein Seed verwendet. SA wendet nur Shifts und keine Swaps an.
+Die zufälligen Startlösungen sind sehr unausgeglichen. Der größte Teil des
+Codes stützt sich auf KI-Gerüste und bestehende Implementierungen, was ihn
+schwer erweiterbar macht. Die Übersetzung theoretischer Konzepte in Code ist
+mit Abstand die größte Herausforderung (Abschnitt~\ref{sec:challenges}).
 \\\\
-An exact reference could show how far the results are from the optimum. The
-MIP solver is AI-generated and commented out, partly because of its runtime.
-The lower bound is no full replacement, since it ignores precedences and may
-not be reachable.
+Eine exakte Referenz kann zeigen, wie weit die Ergebnisse vom Optimum entfernt
+sind. Der MIP-Löser ist KI-generiert und auskommentiert, teilweise wegen seiner
+Laufzeit. Die untere Schranke ist kein vollwertiger Ersatz, da sie die
+Vorrangbeziehungen ignoriert und möglicherweise nicht erreichbar ist.
 \\\\
-Further work could add a statistical evaluation, visualizations, more
-parameters and a comparison of instances. Car assembly is also barely covered.
-It involves varying processing times~\cite{suresh1994} and tasks processed in
-two stations at once~\cite{mcmullen1998}. Such use cases are a meaningful
-extension.
+Weiterführende Arbeiten können eine statistische Auswertung, Visualisierungen,
+weitere Parameter und einen Vergleich von Instanzen ergänzen. Auch der
+Automobilbau ist kaum behandelt. Er beinhaltet schwankende
+Bearbeitungszeiten~\cite{suresh1994} und Aufgaben, die in zwei Stationen
+gleichzeitig bearbeitet werden~\cite{mcmullen1998}. Solche Anwendungsfälle sind
+eine sinnvolle Erweiterung.
