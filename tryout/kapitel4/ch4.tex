@@ -198,9 +198,9 @@ the precedences and return the successors and predecessors from that.
 \newpage
 \section{Startlösungen} 
 \subsection{RPW Solver mit suche über c}
-According to (Helgeson \& Birnie 1961) the positional weight of one task is
+According to Helgeson and Birnie~\cite{helgeson1961} the positional weight of one task is
 the sum of its own task time and the sum of all task times of its direct 
-and indirect successors. (reference in theory).
+and indirect successors.
 So iterative dfs is usefull here because it uses a stack to collect tasks 
 that are in reach from the start, which includes direct and indirect successors. 
 \begin{lstlisting}[language=Pseudocode, caption=iterative dfs Funktion (rpw\_solver.py)]
