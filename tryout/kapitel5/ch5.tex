@@ -307,3 +307,25 @@ Nach etwa 5.000 Schritten liegen die Linien in beiden Bildern fast aufeinander.
 Obwohl der Zufallsstart mit einer weitaus längeren Taktzeit beginnt, holt er den
 Rückstand also früh in der Suche fast vollständig auf. Bei der besten Lösung
 bleibt der RPW-Start bis zum Ende leicht vorn.]
+
+\section{[Einordnung und Grenzen]}
+\label{sec:discussion}
+[Unter den untersuchten Bedingungen lohnt sich der RPW-Start für SA kaum. Sein
+Vorteil beträgt im ersten Lauf durchschnittlich 0,33\,\% und im zweiten Lauf
+0,28\,\%. Diese Werte sind so niedrig, dass der Unterschied vernachlässigbar
+ist. Das stützt die Aussage von Scholl und
+Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}, dass die Startlösung
+keinen wesentlichen Einfluss auf das Ergebnis hat. Sie bezieht sich dort auf die
+Tabu-Suche und trifft hier auch auf SA zu.
+\\\\
+Auch die Ausreißer ändern daran nichts. Im ersten Lauf sind es nur 25 von 525
+Instanzen, also etwa 5\,\%. Dass es bei so vielen Instanzen nur so wenige
+Ausreißer gibt, spricht für ein klares Gesamtergebnis.
+\\\\
+Einige Punkte konnten nicht untersucht werden. Neben RPW und Zufall wurden keine
+weiteren Startmethoden verglichen, und alle 525 Instanzen wurden nur mit zwei
+Seeds gerechnet. Der MIP-Löser wurde wegen seiner langen Laufzeit nicht
+einbezogen. Deshalb ist nicht bekannt, wie weit die Lösungen vom Optimum
+entfernt sind. Außerdem wurden nur Instanzen mit 50 Aufgaben und 7 Stationen
+sowie nur eine Einstellung der SA-Parameter betrachtet. Ob die Startlösung zum
+Beispiel bei einer niedrigeren Starttemperatur wichtiger wird, bleibt offen.]
