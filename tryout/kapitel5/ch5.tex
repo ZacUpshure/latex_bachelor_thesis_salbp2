@@ -76,7 +76,7 @@ Tabelle~\ref{tab:results} zeigt, wie oft der RPW-Start zu einem besseren,
 schlechteren oder gleichen Ergebnis führt, sowie die mittlere Differenz.
 \begin{table}[htbp]
   \centering
-  \caption{Ergebnisse des Experiments}
+  \caption{Ergebnisse des Experiments [(Seed 42)]}
   \label{tab:results}
   \begin{tabular}{@{}lllp{6.5cm}@{}}
     \toprule
@@ -96,16 +96,29 @@ Instanzen die Taktzeit nach SA mit dem RPW-Start um 0,33\,\% kürzer ist als mit
 dem zufälligen Start. In diesem Setting liegt die RPW-Startlösung in etwa drei
 von fünf Fällen vorn.
 \\\\
-Scholl und Becker berichten für die Tabu-Suche, dass die Startlösung wenig
-Einfluss auf SALBP-2 hat~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}. Die
-Ergebnisse zeigen, dass dies in diesem speziellen Setting auch für SA gilt. Der
-RPW-Start führt häufiger zu einem besseren Ergebnis, aber die mittlere
-Differenz von 0,33\,\% ist klein. Dies beantwortet die Forschungsfrage für
-Instanzen mit 50 Aufgaben.
-\\\\   
-Einige wichtige Einschränkungen sind zu beachten: [In zwei verschiedenen Läufen
-wird jeweils ein anderer Seed verwendet. Für sechs Ausreißer werden zusätzlich
-weitere Läufe mit den Seeds 1 bis 20 durchgeführt.] Außerdem betrachtet das Experiment nur
+{[}Tabelle~\ref{tab:results_seed1} zeigt dieselbe Auswertung für den zweiten Lauf
+mit Seed 1.]
+\begin{table}[htbp]
+  \centering
+  \caption{[Ergebnisse des zweiten Laufs (Seed 1)]}
+  \label{tab:results_seed1}
+  \begin{tabular}{@{}lllp{6.5cm}@{}}
+    \toprule
+    & Anzahl  & Anteil        \\
+    \midrule
+    RPW besser                  & 328 & 62,5 \% \\
+    RPW schlechter              & 155 & 29,5 \% \\
+    gleich                      & 42  & 8,0 \%  \\
+    \midrule
+    Mittlere Differenz: 0,28\%   \\
+    zugunsten von RPW   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\\
+Einige wichtige Einschränkungen sind zu beachten: [Alle 525 Instanzen werden
+nur mit zwei verschiedenen Seeds gerechnet. Nur für sechs Ausreißer gibt es
+weitere Läufe mit den Seeds 1 bis 20.] Außerdem betrachtet das Experiment nur
 Instanzen mit genau n=50 Aufgaben, sodass nicht berücksichtigt ist, wie sich
 das Verhalten ändert, wenn die Instanzen größer oder kleiner werden. Die
 untere Schranke und der MIP-Löser werden im Experiment nicht als Referenzpunkt
@@ -113,7 +126,10 @@ verwendet.
   
 Obwohl sich der Unterschied unter den gegebenen Bedingungen vermutlich nicht
 stark ändern würde, ist die Implementierung des Algorithmus, der die zufällige
-Lösung erzeugt, nicht optimal. Hier ist nur ein Ausschnitt gezeigt, dieses
+Lösung erzeugt, nicht optimal. [Gemeint ist die Implementierung selbst: Sie
+wählt für jede Aufgabe eine zufällige Station zwischen der höchsten Station
+ihrer Vorgänger und der letzten Station. Dadurch sammeln sich die Aufgaben in
+den hinteren Stationen.] Hier ist nur ein Ausschnitt gezeigt, dieses
 Verhalten tritt jedoch im gesamten Experiment auf.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log (pipeline\_controller.py), label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
@@ -153,7 +169,11 @@ und ist daher sehr hoch.
 \\\\
 Im Vergleich dazu sind die RPW-Startlösungen ausgeglichener. Das ist zu
 erwarten, weil der Algorithmus die Stationen entsprechend einem vorgegebenen
-Zielwert für die Taktzeit ausgeglichen hält.
+Zielwert für die Taktzeit ausgeglichen hält. [Die beiden Beispiele stammen von
+verschiedenen Instanzen, denn es geht nicht um eine bestimmte Instanz, sondern
+um den Unterschied zwischen den Startlösungen. Im Mittel über alle 525
+Instanzen liegen bei der Zufallslösung 89\,\% der Aufgaben in den letzten
+beiden Stationen, bei der RPW-Startlösung sind es 29\,\%.]
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (export\_job.py), label=lst:runlog_rpw]
 ...  
 {
