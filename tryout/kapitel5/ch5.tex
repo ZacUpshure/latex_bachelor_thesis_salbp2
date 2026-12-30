@@ -205,17 +205,23 @@ Instanzgröße verändert, bleibt offen.
 [Die mittlere Differenz von 0,33\,\% zeigt nicht, wie unterschiedlich die
 einzelnen Instanzen ausfallen. Abbildung~\ref{fig:diff_distribution} zeigt
 deshalb die Differenz für jede der 525 Instanzen, unten als Histogramm und oben
-als Boxplot. Werte rechts der Null bedeuten, dass der RPW-Start besser ist,
-Werte links der Null, dass der Zufallsstart besser ist.]
+als Boxplot. Die waagerechte Achse zeigt die Differenz der Taktzeit $c$ in
+Prozent, die senkrechte Achse im Histogramm die Anzahl der Instanzen. Null bedeutet, dass beide Startlösungen zu einer gleich guten Lösung
+führen. Werte rechts der Null bedeuten, dass der RPW-Start besser ist, Werte
+links der Null, dass der Zufallsstart besser ist.]
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\linewidth]{differenz_verteilung_de}
+  \includegraphics[width=0.75\linewidth]{differenz_verteilung_de}
   \caption[Verteilung der Differenz pro Instanz]{[Verteilung der Differenz pro
   Instanz (Seed 42, Diagramm KI-generiert)]}
   \label{fig:diff_distribution}
 \end{figure}
 
-[Die Box im Boxplot stellt die mittleren 50\,\% der Werte dar. Das sind 263
+[Im Histogramm ist der Balken zwischen 0\,\% und $+0{,}25$\,\% am höchsten. In
+diesem Bereich liegen 93 Instanzen, darunter die 36 Instanzen, bei denen beide
+Startlösungen gleich gut sind.
+\\\\
+Die Box im Boxplot stellt die mittleren 50\,\% der Werte dar. Das sind 263
 Instanzen mit einer Differenz zwischen $-0{,}17$\,\% und $+0{,}76$\,\%. Der
 schwarze Strich ist der Median aller 525 Instanzen und liegt bei
 $+0{,}28$\,\%. Als Ausreißer gelten Instanzen, die mehr als das 1,5-Fache der
