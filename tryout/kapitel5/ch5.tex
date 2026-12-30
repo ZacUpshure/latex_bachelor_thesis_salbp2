@@ -269,3 +269,35 @@ nicht in beide Richtungen, sondern der RPW-Start ist 15-mal besser und 5-mal
 gleich gut. Auch in den beiden Läufen über alle 525 Instanzen (Seed 42 und
 Seed 1) war Instanz 509 ein Ausreißer zugunsten des RPW-Starts. Der Vorteil ist
 hier also stabil.]
+
+\section{[Laufzeit und Suchverlauf]}
+\label{sec:runtime}
+[Ein SA-Lauf dauert mit beiden Startlösungen im Mittel rund 440\,ms. Der Grund
+ist, dass SA immer genau 22.500 Schritte macht, egal wie gut die Startlösung
+ist. Die Zeiten wurden nachträglich gemessen und hängen vom Rechner ab.
+\\\\
+Abbildung~\ref{fig:search_progress} zeigt, wie sich die Taktzeit während der
+Suche verändert, im Mittel über alle 525 Instanzen. Links ist die aktuelle
+Lösung zu sehen, rechts die beste bisher gefundene Lösung. Die waagerechte Achse
+zeigt die Suchschritte. Die senkrechte Achse zeigt, um wie viel Prozent die
+Taktzeit über der RPW-Startlösung liegt. Bei 0\,\% ist sie genauso lang wie die
+der RPW-Startlösung, bei 10\,\% ist sie 10\,\% länger. Je tiefer die Linie
+liegt, desto besser ist die Lösung.]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{suchverlauf_de}
+  \caption[Suchverlauf von SA mit beiden Startlösungen]{[Suchverlauf von SA mit
+  beiden Startlösungen (Seed 42, Diagramm KI-generiert)]}
+  \label{fig:search_progress}
+\end{figure}
+
+[Bei der aktuellen Lösung steigt die Linie mit RPW-Start zuerst auf etwa
+26\,\%, weil SA am Anfang auch schlechtere Lösungen akzeptiert. Danach sinkt sie
+in Richtung 0\,\%. Der Zufallsstart beginnt mit einer viel längeren Taktzeit, im
+Mittel 452\,\% über der RPW-Startlösung. Dieser Anfang liegt außerhalb des
+Bildes, deshalb kommt die Linie von oben.
+\\\\
+Nach etwa 5.000 Schritten liegen die Linien in beiden Bildern fast aufeinander.
+Obwohl der Zufallsstart mit einer weitaus längeren Taktzeit beginnt, holt er den
+Rückstand also früh in der Suche fast vollständig auf. Bei der besten Lösung
+bleibt der RPW-Start bis zum Ende leicht vorn.]
