@@ -280,9 +280,15 @@ Abbildung~\ref{fig:search_progress} zeigt, wie sich die Taktzeit während der
 Suche verändert, im Mittel über alle 525 Instanzen. Links ist die aktuelle
 Lösung zu sehen, rechts die beste bisher gefundene Lösung. Die waagerechte Achse
 zeigt die Suchschritte. Die senkrechte Achse zeigt, um wie viel Prozent die
-Taktzeit über der RPW-Startlösung liegt. Bei 0\,\% ist sie genauso lang wie die
-der RPW-Startlösung, bei 10\,\% ist sie 10\,\% länger. Je tiefer die Linie
-liegt, desto besser ist die Lösung.]
+Taktzeit über der RPW-Startlösung liegt.
+\\\\
+Der Bezugswert ist also die Taktzeit der RPW-Startlösung, bevor SA beginnt.
+Beide Linien zeigen, wie weit die Taktzeit des jeweiligen Laufs bei jedem
+Schritt von diesem einen Wert abweicht. Liegt zum Beispiel die orange Linie bei
+10\,\%, ist die Taktzeit im Lauf mit Zufallsstart an dieser Stelle 10\,\% länger
+als die der RPW-Startlösung. Bei 0\,\% ist sie genauso lang. Unter 0\,\% hat SA
+eine bessere Lösung als die RPW-Startlösung gefunden. Je tiefer die Linie liegt,
+desto besser ist die Lösung.]
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\linewidth]{suchverlauf_de}
