@@ -200,3 +200,27 @@ Zumindest in diesem speziellen Setting trifft dies auch für SA zu, was die
 Forschungsfrage beantwortet. Die Frage, wie sich dies abhängig von der
 Instanzgröße verändert, bleibt offen.
 
+\section{[Ausreißer]}
+\label{sec:outliers}
+[Die mittlere Differenz von 0,33\,\% zeigt nicht, wie unterschiedlich die
+einzelnen Instanzen ausfallen. Abbildung~\ref{fig:diff_distribution} zeigt
+deshalb die Differenz für jede der 525 Instanzen, unten als Histogramm und oben
+als Boxplot. Werte rechts der Null bedeuten, dass der RPW-Start besser ist,
+Werte links der Null, dass der Zufallsstart besser ist.]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{differenz_verteilung_de}
+  \caption[Verteilung der Differenz pro Instanz]{[Verteilung der Differenz pro
+  Instanz (Seed 42, Diagramm KI-generiert)]}
+  \label{fig:diff_distribution}
+\end{figure}
+
+[Die Box im Boxplot stellt die mittleren 50\,\% der Werte dar. Das sind 263
+Instanzen mit einer Differenz zwischen $-0{,}17$\,\% und $+0{,}76$\,\%. Der
+schwarze Strich ist der Median aller 525 Instanzen und liegt bei
+$+0{,}28$\,\%. Als Ausreißer gelten Instanzen, die mehr als das 1,5-Fache der
+Boxbreite von der Box entfernt liegen. Auf der linken Seite sind es 7
+Ausreißer. Ganz links liegt Instanz 452, bei der der Zufallsstart mit 2,99\,\%
+den größten Vorteil hat. Auf der rechten Seite sind es mit 18 deutlich mehr
+Ausreißer. Ganz rechts liegt Instanz 509, bei der der RPW-Start mit 3,73\,\%
+den größten Vorteil hat.]
