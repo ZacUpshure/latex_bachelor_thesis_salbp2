@@ -236,3 +236,23 @@ Bei den meisten Instanzen (325 von 525) hat der RPW-Start einen Vorteil, der
 aber meist klein ist. Im Durchschnitt ist er mit 0,33\,\% vernachlässigbar. Die
 Ausreißer sind Randfälle und für das Gesamtergebnis nicht maßgeblich. Ohne sie
 liegt die mittlere Differenz bei 0,28\,\% und damit fast gleich.]
+
+\section{[Mehrere Läufe]}
+\label{sec:multiple_runs}
+[Abbildung~\ref{fig:multiple_seeds} zeigt sechs Instanzen, die im Hauptlauf mit
+Seed 42 Ausreißer waren, und zwar die drei stärksten auf jeder Seite. Die
+Instanzen stehen auf der senkrechten Achse. Die waagerechte Achse zeigt wie in
+Abbildung~\ref{fig:diff_distribution} die Differenz der Taktzeit $c$ in Prozent.
+Rechts der Null war der RPW-Start besser, links der Null der Zufallsstart.]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{mehrere_seeds_de}
+  \caption[Sechs Ausreißer mit 20 weiteren Seeds]{[Sechs Ausreißer mit 20
+  weiteren Seeds (Diagramm KI-generiert)]}
+  \label{fig:multiple_seeds}
+\end{figure}
+
+[Jede Instanz wurde 20-mal mit den Seeds 1 bis 20 gerechnet. Jeder blaue Punkt
+steht für einen dieser Läufe. Der schwarze Strich ist der Mittelwert der 20
+Läufe. Die orange Raute zeigt zum Vergleich das Ergebnis aus dem Hauptlauf mit
+Seed 42.]
