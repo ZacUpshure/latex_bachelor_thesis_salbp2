@@ -886,15 +886,18 @@ die untere Schranke nicht in das Experiment einbezogen ist.
 
 \section{Aufrufdiagramme}
 \label{sec:calls}
-[Abbildung~\ref{fig:calls_overview} zeigt den Ablauf eines Laufs als Sequenzdiagramm. Die
+[Abbildung~\ref{fig:calls_overview} zeigt links den Ablauf eines Laufs als Sequenzdiagramm. Die
 Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
 nennt die übergebenen Daten. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
-selben Linie zurückführt, ist ein Schritt innerhalb der Komponente.] Die
+selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
+Aufrufe mit den Funktionsnamen aus dem Code.] Die
 Abbildungen~\ref{fig:calls_rpw}, \ref{fig:calls_random}
 und~\ref{fig:calls_sa} zeigen die Aufrufe innerhalb der drei Verfahren. Eine
-Funktion, die [dort] eingerückt unter einer anderen steht, wird von dieser aufgerufen.
+Funktion, die eingerückt unter einer anderen steht, wird von dieser aufgerufen.
 \begin{figure}[htbp]
   \centering
+\begin{minipage}[c]{0.70\linewidth}\centering
+\resizebox{\linewidth}{!}{%
 % Sequenzdiagramm: Ablauf eines Laufs
 % TikZ-Code KI-generiert (Claude) nach Handskizze des Autors vom 31.12.2026
 \begin{tikzpicture}[x=0.92cm,
@@ -944,8 +947,45 @@ Funktion, die [dort] eingerückt unter einer anderen steht, wird von dieser aufg
   \draw[aufruf]  (2.5,-11.4) -- node[txt, above, pos=0.25] {Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.4);
   \draw[aufruf] (14.0,-11.7) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
   \node[selbst, anchor=east, align=right] at (13.48,-11.9) {als CSV- und JSON-\\ Dateien speichern};
-\end{tikzpicture}
-  \caption[Ablauf eines Laufs]{[Ablauf eines Laufs (Skizze des Autors, TikZ-Code KI-generiert)]}
+\end{tikzpicture}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {main};
+  \node (n1) at (0.90,-0.48) {parse\_folder};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (1.80,-0.96) {parse};
+  \draw ([xshift=3mm]n1.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {run\_experiment};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (1.80,-1.92) {rpw\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n4.west);
+  \node (n5) at (1.80,-2.40) {random\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n5.west);
+  \node (n6) at (1.80,-2.88) {list\_to\_dict};
+  \draw ([xshift=3mm]n3.south west) |- (n6.west);
+  \node (n7) at (1.80,-3.36) {simulated\_annealing};
+  \draw ([xshift=3mm]n3.south west) |- (n7.west);
+  \node (n8) at (1.80,-3.84) {dict\_to\_list};
+  \draw ([xshift=3mm]n3.south west) |- (n8.west);
+  \node (n9) at (1.80,-4.32) {is\_valid};
+  \draw ([xshift=3mm]n3.south west) |- (n9.west);
+  \node (n10) at (0.90,-4.80) {per\_instance};
+  \draw ([xshift=3mm]n0.south west) |- (n10.west);
+  \node (n11) at (0.90,-5.28) {summary};
+  \draw ([xshift=3mm]n0.south west) |- (n11.west);
+  \node (n12) at (0.90,-5.76) {export\_all};
+  \draw ([xshift=3mm]n0.south west) |- (n12.west);
+  \node (n13) at (1.80,-6.24) {save\_csv};
+  \draw ([xshift=3mm]n12.south west) |- (n13.west);
+  \node (n14) at (1.80,-6.72) {save\_json};
+  \draw ([xshift=3mm]n12.south west) |- (n14.west);
+\end{tikzpicture}}
+\end{minipage}
+  \caption[Ablauf eines Laufs]{[Ablauf eines Laufs. Links: Sequenzdiagramm
+  (Skizze des Autors, TikZ-Code KI-generiert). Rechts: Aufrufe der Funktionen
+  (KI-generiert, \ki{K22})]}
   \label{fig:calls_overview}
 \end{figure}
 \begin{figure}[htbp]
