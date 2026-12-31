@@ -134,7 +134,7 @@ Aufgabe 1 vor Aufgabe 33 liegt.
 <end>
 \end{lstlisting}
 \newpage
-Beim Einlesen der Datei in den Parser kann die Datei im Wesentlichen als
+Beim Einlesen der Datei in den Parser kann die Datei als
 Textdatei behandelt werden. Die Überschriften sind mit den Zeichen "'<"' und
 "'>"' markiert. Der Parser iteriert zeilenweise über die Datei, aber die Daten
 liegen in jedem Abschnitt in einem anderen Format vor. Der Parser muss sich
@@ -190,7 +190,8 @@ Da SA sowohl Vorgänger als auch Nachfolger benötigt und die RPW-Implementierun
 die Nachfolger zum Aufbau der Liste der Positionsgewichte und die Vorgänger zum
 abschließenden Lösen von SALBP-2 verwendet, gibt es in der Datei utils.py auch
 einige Hilfsfunktionen; darunter zwei Funktionen, die die Tupelliste in eine
-Dictionary-Adjazenzliste für Nachfolger und Vorgänger umwandeln. Beide
+Dictionary-Adjazenzliste umwandeln[: convert\_successors erzeugt die Adjazenzliste
+für die Nachfolger, convert\_predeccessor die für die Vorgänger]. Beide
 Funktionen erzeugen ein neues Dictionary und durchlaufen dann die Liste der
 Tupel. Wenn der Schlüssel `i` zum ersten Mal in der Liste auftritt, setzt
 `defaultdict` automatisch `succ[i] = []` und hängt dann `j` an dieser Stelle
@@ -208,7 +209,7 @@ Vorgänger zurück.
 Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
 ihrer direkten und indirekten Nachfolger.
-Die iterative DFS ist hier nützlich, weil sie mit einem Stack die Aufgaben
+Die iterative [Tiefensuche (Depth-First Search, DFS)] ist hier nützlich, weil sie mit einem Stack die Aufgaben
 sammelt, die vom Start aus erreichbar sind, was direkte und indirekte
 Nachfolger einschließt.
 \begin{lstlisting}[language=Pseudocode, caption=Funktion Iterative DFS (rpw\_solver.py)]
@@ -392,7 +393,7 @@ Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
 
 Der Random-Solver baut eine zulässige Startlösung auf, ignoriert dabei jedoch
 vollständig das Positionsgewicht der Aufgaben. Das Experiment verwendet sie als
-schlechtere Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
+[im Mittel schlechtere] Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
 Gerüst der Funktion.
 Auch die Funktion des Random-Solvers wird vom Experiment Runner aufgerufen. Sie
 erhält die Vorgänger vom Konverter, die Bearbeitungszeiten aus der Instanz und
@@ -488,8 +489,8 @@ Einplanen einer Aufgabe alle Vorgänger bereits einer Station zugeordnet sind.
 
 assign\_random\_station erhält die Aufgaben nacheinander und ordnet jede einer
 zufälligen Station zu. Die Funktion weist zwischen lo und hi zu. lo ist die
-niedrigste Station, der eine Aufgabe zugeordnet werden kann, und
-verwirrenderweise ist es die höchste Station ihrer Vorgänger. Liegen zum
+niedrigste Station, der eine Aufgabe zugeordnet werden kann. [Das ist die
+höchste Station ihrer Vorgänger, weil die Aufgabe nicht vor ihnen liegen darf.] Liegen zum
 Beispiel die Vorgänger einer Aufgabe auf Station 2 und Station 3, ist lo gleich
 Station 3, weil dort der höchste Vorgänger liegt; die Funktion nimmt diesen
 höchsten Vorgänger und bietet ihn als niedrigste Station an, der die Aufgabe
