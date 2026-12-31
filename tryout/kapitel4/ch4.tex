@@ -203,13 +203,17 @@ Sie erhalten die Vorrangbeziehungen und geben daraus die Nachfolger und
 Vorgänger zurück.
 
 
+% lange Funktionsnamen nicht über den Rand laufen lassen (nur 4.4 und 4.5)
+\emergencystretch=3em
 \section{Startlösungen} 
 \subsection{RPW-Solver mit Suche über c}
 Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
 ihrer direkten und indirekten Nachfolger.
 
-Die Funktion RPW\_SOLVER verbindet alle zuvor genannten Funktionen und wendet sie
+[RPW\_SOLVER ist die Hauptfunktion und erzeugt die RPW-Startlösung. Danach folgen die
+Funktionen, die sie aufruft, in der Reihenfolge der Aufrufe.]
+Die Funktion RPW\_SOLVER verbindet alle [folgenden] Funktionen und wendet sie
 der Reihe nach an. Sie holt die Bearbeitungszeiten und Vorrangbeziehungen aus
 der Instanz, wandelt die Vorrangbeziehungen in Nachfolger und Vorgänger um,
 berechnet dann die Positionsgewichte und sortiert sie absteigend, um eine
@@ -243,12 +247,14 @@ Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
         RETURN c, assignment
 \end{lstlisting}
 
+[POSITIONAL\_WEIGHT\_LIST berechnet die Positionsgewichte aller Aufgaben. Aus ihnen
+bildet RPW\_SOLVER anschließend die Prioritätsliste.]
 Die Funktion POSITIONAL\_WEIGHT\_LIST durchläuft eine Liste von Aufgaben, ruft
 für jede Aufgabe die Funktion POSITIONAL\_WEIGHT auf, um deren Positionsgewicht
 zu berechnen, und speichert es unter dieser Aufgabe im Dictionary der
 Positionsgewichte, das anschließend zurückgegeben wird.
 Die Funktion POSITIONAL\_WEIGHT\_LIST wird vom RPW-Solver aufgerufen, der die
-Bearbeitungszeiten aus der Instanz und die von der Konvertierungsfunktion
+Bearbeitungszeiten aus der Instanz und die von [convert\_successors]
 erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion Positional Weight List (rpw\_all in rpw\_solver.py)]
@@ -263,6 +269,8 @@ erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
         RETURN positional_weight_list
 \end{lstlisting}
 
+[POSITIONAL\_WEIGHT berechnet das Positionsgewicht einer einzelnen Aufgabe. Dieser Wert
+bestimmt die Priorität der Aufgabe.]
 Die Funktion POSITIONAL\_WEIGHT nimmt eine gegebene aktuelle Aufgabe und
 durchläuft alle ihre Nachfolger mit der iterativen Tiefensuche. Anschließend
 iteriert sie über jeden einzelnen Nachfolger und addiert dessen
@@ -287,6 +295,8 @@ Startaufgabe auf.
         RETURN positional_weight
 \end{lstlisting}
 
+[ITERATIVE\_DFS findet alle direkten und indirekten Nachfolger einer Aufgabe.
+POSITIONAL\_WEIGHT braucht sie, um deren Bearbeitungszeiten zu addieren.]
 Die iterative [Tiefensuche (Depth-First Search, DFS)] ist hier nützlich, weil sie mit einem Stack die Aufgaben
 sammelt, die vom Start aus erreichbar sind, was direkte und indirekte
 Nachfolger einschließt.
@@ -314,6 +324,8 @@ OUTPUT: set of all direct and indirect successors
     
 \end{lstlisting}
 
+[SOLVE\_SALBP2 sucht die kleinste Taktzeit, bei der sich die Aufgaben mit der
+Prioritätsliste auf höchstens $m$ Stationen verteilen lassen.]
 SOLVE\_SALBP2 berechnet sowohl die untere Schranke $LC$ als auch die
 obere Schranke $UC$ [(Formeln in Abschnitt~\ref{subsec:basic_model})], um über jeden Wert von c in diesem
 Intervall zu iterieren, und stoppt beim ersten, der eine zulässige Lösung
@@ -341,6 +353,8 @@ mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \end{lstlisting}
 
+[TASK\_ASSIGNMENT\_C verteilt die Aufgaben für eine feste Taktzeit auf Stationen.
+SOLVE\_SALBP2 prüft damit, ob ein Wert von $c$ ausreicht.]
 TASK\_ASSIGNMENT\_C erhält eine feste Taktzeit, mit der es die Stationen mit
 Aufgaben füllt, solange die Stationslast diesen Wert nicht überschreitet.
 Damit eine Aufgabe zugeordnet werden kann, müssen alle ihre Vorgänger vorher
@@ -390,12 +404,14 @@ OUTPUT: assignment of tasks to stations
 \newpage
 \subsection{Zufallsstart}
 
+[RANDOM\_SOLVER ist die Hauptfunktion und erzeugt die zufällige Startlösung. Auch hier
+folgen danach die Funktionen, die sie aufruft.]
 Der Random-Solver baut eine zulässige Startlösung auf, ignoriert dabei jedoch
 vollständig das Positionsgewicht der Aufgaben. Das Experiment verwendet sie als
 [im Mittel schlechtere] Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
 Gerüst der Funktion.
 Auch die Funktion des Random-Solvers wird vom Experiment Runner aufgerufen. Sie
-erhält die Vorgänger vom Konverter, die Bearbeitungszeiten aus der Instanz und
+erhält die Vorgänger [von der Funktion convert\_predeccessor], die Bearbeitungszeiten aus der Instanz und
 die Anzahl der Stationen $m$. Während der tatsächliche Code einen Seed
 verwendet, um die Läufe wiederholbar zu machen, lässt der Pseudocode diesen
 bewusst weg.
@@ -412,7 +428,8 @@ Komplikationen während SA führt.
 Für jede Station erzeugt der Random-Solver eine leere Liste und fügt die Liste
 den Stationen hinzu. Jede Aufgabe wird in die Liste ihrer zugeordneten Station
 eingetragen. Dann ruft er die Zielfunktion auf und gibt die größte Stationslast
-als Wert c zurück. [Der Pseudocode zählt die
+als Wert c zurück. [Die Zielfunktion OBJECTIVE wird in
+Abschnitt~\ref{sec:sa_impl} erklärt, weil auch Simulated Annealing sie verwendet.] [Der Pseudocode zählt die
 Stationen wie der Code ab 0, also von $0$ bis $m-1$ statt wie in
 Kapitel 2 von $1$ bis $m$. Das gilt auch für die Funktionen von Simulated
 Annealing.]
@@ -450,6 +467,8 @@ Annealing.]
 RANDOM\_ORDER baut eine zufällige topologische Reihenfolge auf. In jeder
 Iteration stehen nur die Aufgaben zur Verfügung, die noch nicht gewählt sind,
 deren Vorgänger aber alle gewählt sind. Aus diesen Aufgaben wird eine gewählt.
+[Mindestens eine Aufgabe steht immer zur Verfügung, weil die Vorrangbeziehungen keine
+Kreise enthalten.]
 %\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 %    while len(order) < len(tasks):
 %        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
@@ -481,6 +500,7 @@ deren Vorgänger aber alle gewählt sind. Aus diesen Aufgaben wird eine gewählt
 
 \end{lstlisting}
 
+[ASSIGN\_RANDOM\_STATION macht aus dieser Reihenfolge eine Zuordnung zu den Stationen.]
 ASSIGN\_RANDOM\_STATION erhält die Aufgaben nacheinander und ordnet jede einer
 zufälligen Station zu. Die Funktion weist zwischen lo und hi zu. lo ist die
 niedrigste Station, der eine Aufgabe zugeordnet werden kann. [Das ist die
@@ -502,6 +522,12 @@ noch nicht zugeordnet sind, sondern erst später folgen. Wenn eine dieser
 Aufgaben an der Reihe ist, erhält sie selbst eine Station, beginnend bei dieser
 Station. So werden die Vorrangbeziehungen nie verletzt, das Ergebnis ist also
 zulässig.
+
+[Zwischen lo und hi liegt immer mindestens eine Station. lo ist entweder die erste Station
+oder die Station eines Vorgängers. Diese ist höchstens $m-1$, und hi ist immer $m-1$. Also
+ist lo nie größer als hi. Außerdem gibt es beim Zuordnen keine Obergrenze für die
+Stationslast, denn $c$ wird erst danach berechnet. Deshalb findet das Verfahren immer eine
+Startlösung.]
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion ASSIGN\_RANDOM\_STATION (assign\_random\_stations in random\_solver.py)]
     FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
@@ -533,11 +559,14 @@ bestimmt jedoch die Taktzeit; deshalb verursachen einige dieser zufällig
 belegten Stationen sehr hohe Werte von c.
 \newpage
 \section{Simulated Annealing}
+\label{sec:sa_impl}
 
 SA verschiebt immer wieder eine Aufgabe in eine andere Station; wenn sich das
 Ergebnis verbessert oder gleich bleibt, wird die Änderung übernommen. Manchmal
 wird die Änderung auch übernommen, wenn sie schlechter ist.
 
+[SIMULATED\_ANNEALING ist die Hauptfunktion. Zuerst werden sie und ihr Ablauf erklärt,
+danach die Funktionen, die sie aufruft.]
 Der Experiment Runner ruft SIMULATED\_ANNEALING mit der Startlösung, den
 Vorgängern, den Nachfolgern, $m$ und den Bearbeitungszeiten auf. Er tut dies
 einmal für die RPW-Lösung und einmal für die Zufallslösung.
@@ -589,6 +618,7 @@ Gesamtlösung jedoch nicht.
 Nach jeweils 100 Iterationen kühlt SA ab. T wird kleiner (T mal 0,95).
 Begonnen wird mit T=100, beendet wird, wenn T unter 0,001 fällt.
 
+[LIST\_TO\_DICT bringt die Startlösung in die Form, mit der SA arbeitet.]
 Die Funktion LIST\_TO\_DICT erhält eine Liste von Stationen, die jeweils eine
 Liste von Aufgaben enthalten, und wandelt sie in ein Dictionary der Aufgaben
 um, in dem jeder Aufgabe genau eine Station zugeordnet ist. Die Verwendung
@@ -616,6 +646,7 @@ OUTPUT: dictionary of tasks, where each task has exactly one station
     RETURN assignment_dict
 \end{lstlisting}
 
+[IS\_FEASIBLE prüft, ob eine Lösung alle Vorrangbeziehungen einhält.]
 Die Funktion IS\_FEASIBLE erhält die Zuordnungen der Aufgaben zu den Stationen
 sowie ein Dictionary der Nachfolger und gibt einen booleschen Wert zurück,
 wahr oder falsch, je nachdem, ob die Lösung zulässig ist oder nicht.
@@ -633,6 +664,8 @@ OUTPUT: boolean of feasibility
     RETURN TRUE
 \end{lstlisting}
 
+[OBJECTIVE ist die Zielfunktion. Sie bewertet eine Lösung, damit SA zwei Lösungen
+vergleichen kann.]
 Die Zielfunktion berechnet die Stationslast jeder Station, wobei die größte
 Last c ist.
 Der Random-Solver und SIMULATED\_ANNEALING rufen OBJECTIVE mit der Zuordnung und
@@ -662,7 +695,8 @@ eine andere erlaubte Station verschiebt. Sie erhält als Argumente die
 Zuordnung, die Vorgänger, die Nachfolger, die Anzahl der Stationen sowie die
 maximale Anzahl der Versuche und gibt entweder einen zulässigen Nachbarn zurück
 oder nichts, falls sie keinen zulässigen Nachbarn findet. Sie wählt eine
-zufällige Aufgabe, holt lo und hi aus der Funktion BOUNDS und listet dann die
+zufällige Aufgabe, holt lo und hi[, die niedrigste und die höchste erlaubte Station,]
+aus der Funktion BOUNDS und listet dann die
 Stationen von lo bis hi ohne die aktuelle Station auf. Wenn etwas übrig ist,
 kopiert sie die Zuordnung und verschiebt die Aufgabe in eine zufällige davon.
 Wenn nichts übrig ist, versucht sie es erneut mit einer anderen zufälligen
@@ -693,16 +727,18 @@ OUTPUT: neighbor or none
 
 \end{lstlisting}
 
-Lo ist die Station des spätesten Vorgängers oder die erste Station, wenn es
+[BOUNDS berechnet, in welche Stationen eine einzelne Aufgabe verschoben werden darf.
+SHIFT\_NEIGHBOR wählt diese Aufgabe zufällig aus und übergibt sie an BOUNDS. Das Ergebnis
+sind die niedrigste erlaubte Station lo und die höchste erlaubte Station hi.]
+Lo ist die Station des spätesten Vorgängers [dieser Aufgabe] oder die erste Station, wenn es
 keine Vorgänger gibt; hi ist die Station des frühesten Nachfolgers oder die
 letzte Station $m-1$, wenn es keine gibt. SHIFT\_NEIGHBOR und BOUNDS arbeiten in
 dieser Hinsicht gleich. BOUNDS erhält die aktuelle Zuordnung, sodass alle
 anderen Aufgaben bereits eine Station haben. SHIFT\_NEIGHBOR entfernt dann die
 eigene Station der Aufgabe aus den Stationen von lo bis hi. Die Funktion SHIFT\_NEIGHBOR ruft die Funktion BOUNDS auf.
-Außerdem ist später bei SA eine Unterscheidung zu treffen: Im
-Random-Solver genügt es, dass hi immer m - 1 ist, da die Nachfolger noch nicht
-zugeordnet sind. In SA sind sie jedoch bereits zugeordnet, daher darf eine
-Aufgabe nicht hinter einen Nachfolger verschoben werden.
+[Im Random-Solver ist hi dagegen immer die letzte Station, weil die Nachfolger der Aufgabe
+dort noch keine Station haben. Bei SA haben bereits alle Aufgaben eine Station. Die Aufgabe
+darf deshalb nicht hinter ihren frühesten Nachfolger verschoben werden.]
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion BOUNDS (sa\_solver.py)]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
@@ -733,7 +769,7 @@ OUTPUT: lo, hi
 Hat eine Aufgabe zum Beispiel Vorgänger auf den Stationen 1 und 2 und
 Nachfolger auf 5 und 6, darf die Aufgabe in 2, 3, 4, 5 zugeordnet werden. Die
 Stationen 2 und 5 sind erlaubt, weil gleiche Stationen erlaubt sind. Schließlich
-wählt die Funktion eine zufällige Station aus den erlaubten Stationen, außer
+wählt [SHIFT\_NEIGHBOR] eine zufällige Station aus den erlaubten Stationen, außer
 der aktuellen Station.
 Die vorherige Berechnung von lo und hi stellt sicher, dass jede neue Station
 erlaubt ist.
@@ -760,6 +796,7 @@ Derzeit hat SA das Ziel, sich auf die größte Stationslast zu konzentrieren,
 weil diese c ist. Da SA die anderen Stationslasten nicht berücksichtigt, führt
 dies dazu, dass SA viele Schritte findet, die gleiche Ergebnisse liefern, und
 ziellos umherwandert.
+\par\emergencystretch=0pt
 \newpage
 \section{Versuchsablauf}
 \subsection{experiment\_runner}
