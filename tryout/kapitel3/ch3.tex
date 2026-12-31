@@ -16,15 +16,15 @@ Runner-Komponente genutzt werden können, die das Experiment durchführt.
 Die Software benötigt auch Komponenten, um die vom Experiment erzeugten Daten
 auszuwerten, wobei sowohl die Experimentdaten als auch die Auswertungen
 dauerhaft gespeichert werden müssen.
-Die Experimente sollen so gut wie möglich reproduzierbar sein, daher soll die
+Das Experiment soll so gut wie möglich reproduzierbar sein, daher soll die
 Software einige Konfigurationen bereitstellen, etwa die Anzahl der Stationen
 und einen Seed. Ein Seed ist der Startwert des Zufallszahlengenerators.
 Derselbe Seed erzeugt dieselben Zufallszahlen, sodass ein Lauf wiederholt
 werden kann.
-Nach der Durchführung der Experimente soll die Software die Informationen der
-Experimente in Dateien (CSV und JSON) exportieren, einschließlich der
+Nach der Durchführung des Experiments soll die Software die Informationen des
+Experiments in Dateien (CSV und JSON) exportieren, einschließlich der
 Ergebnisse, Konfigurationen, der Auswertung und eines Protokolls der Läufe, das
-die Abfolge der Ereignisse innerhalb eines Experiments dokumentiert.
+die Abfolge der Ereignisse innerhalb des Experiments dokumentiert.
 \section{Entwurf und Systemarchitektur}
 Im Experiment wird jede Instanz zweimal mit dem SA-Solver gelöst, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
@@ -148,8 +148,8 @@ die Abläufe verwaltet und die Aufrufe entsprechend durchführt, soll
 so entworfen sein, dass sie automatisch läuft. Hier ist die Idee des
 Pipeline-Mechanismus hilfreich, weil die Pipeline nach einem festen
 Zeitplan laufen, automatisieren und Jobs ausführen kann usw., was für
-die Durchführung der Experimente sehr nützlich ist. Die Auswertung
-dient als Komponente, die die Ergebnisse der Experimente zusammen mit
+die Durchführung des Experiments sehr nützlich ist. Die Auswertung
+dient als Komponente, die die Ergebnisse des Experiments zusammen mit
 weiteren Informationen und einer bestimmten Formatierung der Daten
 zusammenführt, bevor sie an die Export-Komponente übergeben werden.
 Die Export-Komponente ist notwendig, damit die Ergebnisse schließlich
