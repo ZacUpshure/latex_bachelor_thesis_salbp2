@@ -32,9 +32,17 @@ mit Abstand die größte Herausforderung (Abschnitt~\ref{sec:challenges}).
 Eine exakte Referenz kann zeigen, wie weit die Ergebnisse vom Optimum entfernt
 sind. Der MIP-Solver ist KI-generiert und [sein Aufruf ist] auskommentiert, teilweise wegen seiner
 Laufzeit. Die untere Schranke ist kein vollwertiger Ersatz, da sie die
-Vorrangbeziehungen ignoriert und möglicherweise nicht erreichbar ist.
+Vorrangbeziehungen ignoriert und möglicherweise nicht erreichbar ist. [Mit passender
+Hardware können die Ergebnisse des MIP-Solvers als Referenzwert einbezogen werden.
+Unabhängig davon können auch größere Instanzen betrachtet werden.]
+\\\\
+{[}Für den Zufallsstart kann eine andere Implementierung gewählt werden, bei der die
+Lösungen nicht so unausgewogen ausfallen. Bisher erhalten die letzten beiden Stationen
+den Großteil der Aufgaben. Da die Station mit der höchsten Last die Taktzeit bestimmt,
+ist diese sehr hoch (Abschnitt~\ref{sec:result}). Es gibt viele andere zufällige
+Startlösungen. Werden auch solche betrachtet, können die Ergebnisse anders ausfallen.]
 
-\vspace{\baselineskip}\enlargethispage{\baselineskip}
+\vspace{\baselineskip}
 [Der] Automobilbau ist kaum behandelt. [Eine reale Fertigungslinie im Automobilbau
 ist deutlich komplexer als das Modell. Theorie und Experiment verallgemeinern: Alle
 Stationen sind gleich ausgestattet, und jede Station kann jede Aufgabe ausführen
