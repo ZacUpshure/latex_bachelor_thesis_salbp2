@@ -164,9 +164,11 @@ OUTPUT: instance
         IF section is equal to "<number of tasks>"
             instance.n ← bar
         IF section is equal to "<task times>"
-            instance.tasktimes ← bar
+            task, time ← split bar
+            add time to instance.tasktimes with key task
         IF section is equal to "<precedence relations>"
-            instance.precedences ← bar
+            task, successor ← split bar
+            append (task, successor) to instance.precedences
 
     RETURN instance
 
