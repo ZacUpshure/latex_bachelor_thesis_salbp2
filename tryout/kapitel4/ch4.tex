@@ -910,7 +910,7 @@ Funktion, die [dort] eingerückt unter einer anderen steht, wird von dieser aufg
   \foreach \n/\x/\t in {ma/0/main, pc/2.5/Pipeline\\Controller, pf/5.4/Parse\\Folder,
                         er/8.1/Experiment\\Runner, ej/11.2/Evaluation\\Job, ex/14.0/Export} {
     \node[kopf] (\n) at (\x,0) {\t};
-    \draw[linie] (\n.south) -- (\x,-12.4);
+    \draw[linie] (\n.south) -- (\x,-13.0);
   }
   \node[draw, font=\scriptsize, align=center, above=0.45cm of er] (hin)
     {hier laufen RPW,\\ Zufallsstart und SA};
@@ -942,7 +942,9 @@ Funktion, die [dort] eingerückt unter einer anderen steht, wird von dieser aufg
   \draw[antwort] (11.2,-10.6) -- node[txt, above, pos=0.7] {Zusammenfassung} (2.5,-10.6);
 
   \draw[aufruf]  (2.5,-11.4) -- node[txt, above, pos=0.25] {Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.4);
-  \draw[antwort] (14.0,-12.0) -- (2.5,-12.0);
+  \draw[aufruf] (14.0,-11.7) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
+  \node[selbst, anchor=east, align=right] at (13.48,-11.9) {als CSV- und JSON-\\ Dateien speichern};
+  \draw[antwort] (14.0,-12.6) -- (2.5,-12.6);
 \end{tikzpicture}
   \caption[Ablauf eines Laufs]{[Ablauf eines Laufs (Skizze des Autors, TikZ-Code KI-generiert)]}
   \label{fig:calls_overview}
