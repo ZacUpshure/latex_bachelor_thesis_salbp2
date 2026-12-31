@@ -370,14 +370,15 @@ SOLVE\_SALBP2 prüft damit, ob ein Wert von $c$ ausreicht.]
 TASK\_ASSIGNMENT\_C erhält eine feste Taktzeit, mit der es die Stationen mit
 Aufgaben füllt, solange die Stationslast diesen Wert nicht überschreitet.
 Damit eine Aufgabe zugeordnet werden kann, müssen alle ihre Vorgänger vorher
-zugeordnet sein. Würde eine weitere Aufgabe beim Addieren ihrer
+zugeordnet sein [(Zeile~\ref{line:tac_check})]. Würde eine weitere Aufgabe beim Addieren ihrer
 Bearbeitungszeit zur Stationslast den Wert $c$ überschreiten, wird die Aufgabe
 übersprungen, und die Funktion durchsucht die verbleibenden Aufgaben danach,
 ob eine der folgenden Aufgaben noch in die aktuell belegte Station passt. Erst
 wenn keine der verbleibenden Aufgaben mehr passt, wird die Station
 geschlossen und eine neue geöffnet. Die Aufgaben werden in der Reihenfolge
 ihrer Priorität geprüft, von der höchsten zur niedrigsten. [Nach jeder
-zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste. Das bedeutet: Die
+zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste (BREAK in
+Zeile~\ref{line:tac_break}). Das bedeutet: Die
 zugeordnete Aufgabe wird aus der Liste entfernt, und die Funktion prüft die übrigen
 Aufgaben wieder ab der ersten.
 
@@ -412,13 +413,13 @@ OUTPUT: assignment of tasks to stations
 
             FOR task IN unassigned
                 tasktime ← tasktimes[task]
-                IF all predecessors[task] IN assigned AND load + tasktime <= c
+                IF all predecessors[task] IN assigned AND load + tasktime <= c(*@\label{line:tac_check}@*)
                     add task to assigned
                     add task to station
                     remove task from unassigned
                     load ← load + tasktime 
                     task_found ← TRUE
-                    BREAK
+                    BREAK(*@\label{line:tac_break}@*)
         add station to stations
     RETURN stations
 \end{lstlisting}
@@ -448,7 +449,7 @@ die Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugeordnet, würden folglich die Vorrangbeziehungen fast nie passen, was zu
 Komplikationen während SA führt.
 \\\\
-[ASSIGN\_RANDOM\_STATION hat jeder Aufgabe schon eine Station gegeben. Die beiden
+{[}ASSIGN\_RANDOM\_STATION hat jeder Aufgabe schon eine Station gegeben. Die beiden
 Schleifen ändern daran nichts, sie schreiben die Zuordnung nur in eine Liste von
 Stationen um, damit sie dieselbe Form hat wie die RPW-Lösung. Aus
 $\{A\colon 0,\ B\colon 0,\ C\colon 1,\ D\colon 2\}$ wird zum Beispiel
@@ -602,7 +603,7 @@ einmal für die RPW-Lösung und einmal für die Zufallslösung.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode SIMULATED\_ANNEALING (Python-Code siehe sa\_solver.py), label=lst:simulated_annealing]
 FUNCTION SIMULATED_ANNEALING(start, predecessors, successors, m, initial_temp, cooling_rate, min_temp, iterations_per_temp, tasktimes, max_tries)
-INPUT: initial solution as a list of stations: start,
+INPUT: initial solution as a dictionary of task to station: start,
        dictionaries: predecessors, successors, tasktimes,
        number of stations: m,
        temperature settings: initial_temp, cooling_rate, min_temp,
@@ -610,7 +611,9 @@ INPUT: initial solution as a list of stations: start,
        maximum number of attempts to find a neighbor: max_tries
 OUTPUT: best solution found: best, its cycle time: best_score
     #1 prepare
-    current ← LIST_TO_DICT(start)
+    IF NOT IS_FEASIBLE(start, successors)(*@\label{line:sa_feasible}@*)
+        stop with an error
+    current ← copy of start
     best ← copy of current
     current_score ← OBJECTIVE(current, tasktimes)
     best_score ← copy of current_score
@@ -621,25 +624,27 @@ OUTPUT: best solution found: best, its cycle time: best_score
     WHILE temp > min_temp
         #4 inner loop
         FOR every step FROM 1 TO iterations_per_temp
-            neighbor ← SHIFT_NEIGHBOR(current, predecessors, successors, m, max_tries)
+            neighbor ← SHIFT_NEIGHBOR(current, predecessors, successors, m, max_tries)(*@\label{line:sa_neighbor}@*)
             IF neighbor IS none
                 continue
-            neighbor_score ← OBJECTIVE(neighbor, tasktimes)
+            neighbor_score ← OBJECTIVE(neighbor, tasktimes)(*@\label{line:sa_score}@*)
             delta ← neighbor_score - current_score
-            IF delta <= 0 OR random number FROM 0 TO 1 that is < e^(-delta / temp)
+            IF delta <= 0 OR random number FROM 0 TO 1 that is < e^(-delta / temp)(*@\label{line:sa_accept}@*)
                 current ← neighbor
                 current_score ← neighbor_score
                 IF current_score < best_score
                     best ← copy of current
                     best_score ← copy of current_score
         #5 cool
-        temp ← temp * cooling_rate
+        temp ← temp * cooling_rate(*@\label{line:sa_cool}@*)
     #6 return
     RETURN best, best_score
 \end{lstlisting}
 
-Nachdem der Nachbar erzeugt und die Lösung bewertet ist, folgt als nächster
-Schritt die Entscheidung, die Änderung zu übernehmen oder nicht. Dies hängt
+Nachdem der Nachbar erzeugt [(Zeile~\ref{line:sa_neighbor})] und die Lösung bewertet
+ist [(Zeile~\ref{line:sa_score})], folgt als nächster
+Schritt die Entscheidung, die Änderung zu übernehmen oder nicht
+[(Zeile~\ref{line:sa_accept})]. Dies hängt
 davon ab, ob c kleiner geworden oder gleich geblieben ist; in diesem Fall
 akzeptiert SA immer. Ist c größer geworden, akzeptiert SA manchmal; wie oft,
 hängt von der Temperatur T ab. Diese Implementierung von SA kann in Maßen auch
@@ -651,7 +656,7 @@ wird zurückgegeben. Außerdem wird die bisher beste Lösung getrennt vom Prozes
 gespeichert, weil die aktuelle Lösung schlechter werden darf, die
 Gesamtlösung jedoch nicht.
 
-Nach jeweils 100 Iterationen kühlt SA ab. T wird kleiner (T mal 0,95).
+Nach jeweils 100 Iterationen kühlt SA ab [(Zeile~\ref{line:sa_cool})]. T wird kleiner (T mal 0,95).
 Begonnen wird mit T=100, beendet wird, wenn T unter 0,001 fällt.
 
 [LIST\_TO\_DICT bringt die Startlösung in die Form, mit der SA arbeitet.]
@@ -672,31 +677,20 @@ Also bleiben Station 1 und Station 3.]
 Das Dictionary macht [das Nachschlagen] sehr effizient, mit durchschnittlich $O(1)$ in der
 Big-O-Notation, was den Aufwand beim Prüfen von Nachbarn senkt, möglicherweise
 tausende Male in einer Schleife.
-Im Code ruft der Experiment Runner LIST\_TO\_DICT vor SA auf, während der
-Pseudocode dies innerhalb von SA tut.
+[Der Experiment Runner ruft LIST\_TO\_DICT auf, bevor er SA startet.]
 In diesem Szenario erhöht die Wahl eines Dictionarys die Effizienz, weil das
 Nachschlagen, wo eine bestimmte Aufgabe liegt, sofort geschieht.
 Das Verschieben einer Aufgabe ist eine einzige Zuweisung. Eine Datenstruktur,
 bei der die gesamte Folge durchlaufen werden muss, um etwas zu finden oder zu
 ändern, ist aufwendiger als nötig.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode LIST\_TO\_DICT (Python-Code siehe sa\_solver.py)]
-FUNCTION LIST_TO_DICT(assignment)
-INPUT: list of stations, each a list of tasks
-OUTPUT: dictionary of tasks, where each task has exactly one station
-    assignment_dict ← {}
-    FOR every station FROM 0 TO number of stations - 1
-        FOR every task IN assignment[station]
-            assignment_dict[task] ← station
-    RETURN assignment_dict
-\end{lstlisting}
-
 [IS\_FEASIBLE prüft, ob eine Lösung alle Vorrangbeziehungen einhält.]
 Die Funktion IS\_FEASIBLE erhält die Zuordnungen der Aufgaben zu den Stationen
 sowie ein Dictionary der Nachfolger und gibt einen booleschen Wert zurück,
 wahr oder falsch, je nachdem, ob die Lösung zulässig ist oder nicht.
 Die Funktion SIMULATED\_ANNEALING ruft IS\_FEASIBLE einmal zu Beginn auf, um die
-Zulässigkeit der Startlösung zu prüfen.
+Zulässigkeit der Startlösung zu prüfen [(Zeile~\ref{line:sa_feasible} von
+SIMULATED\_ANNEALING)].
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode IS\_FEASIBLE (Python-Code siehe sa\_solver.py)]
 FUNCTION IS_FEASIBLE(assignment, successors)
@@ -764,7 +758,7 @@ OUTPUT: neighbor or none
         remove assignment[random_task] FROM list_of_stations
         IF list_of_stations IS NOT empty
             neighbor ← copy of assignment
-            random_station ← Choose a random station FROM list_of_stations
+            random_station ← Choose a random station FROM list_of_stations(*@\label{line:shift_random}@*)
             neighbor[random_task] ← random_station
             RETURN neighbor
 
@@ -815,7 +809,7 @@ Hat eine Aufgabe zum Beispiel Vorgänger auf den Stationen 1 und 2 und
 Nachfolger auf 5 und 6, darf die Aufgabe in 2, 3, 4, 5 zugeordnet werden. Die
 Stationen 2 und 5 sind erlaubt, weil gleiche Stationen erlaubt sind. Schließlich
 wählt [SHIFT\_NEIGHBOR] eine zufällige Station aus den erlaubten Stationen, außer
-der aktuellen Station.
+der aktuellen Station [(Zeile~\ref{line:shift_random} von SHIFT\_NEIGHBOR)].
 Die vorherige Berechnung von lo und hi stellt sicher, dass jede neue Station
 erlaubt ist.
 \\\\
