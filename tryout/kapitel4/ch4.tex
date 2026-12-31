@@ -91,12 +91,15 @@ Vorrangbeziehungen haben. Die Liste wird später in Adjazenzlisten für die
 Nachfolger und Vorgänger umgewandelt.
 \begin{lstlisting}[language=Pseudocode, caption=Klasse Instanz (instance\_class.py)]
 CLASS Instance:
-    FUNCTION CONSTRUCTOR(name, n, task_time, precedence)
-    INPUT: the name of the instance: name, number of tasks: n, tasktimes that the tasks need to process: tasktime, the relations between the tasks: precedences.  
+    FUNCTION CONSTRUCTOR(name, n, tasktimes, precedences)
+    INPUT: name of the instance as a string: name,
+           number of tasks as an integer: n,
+           dictionary of task to its tasktime: tasktimes,
+           list of tuples (task, successor): precedences
         THIS name ← name
         THIS n ← n
-        THIS task_time ← task_time
-        THIS precedence ← precedence
+        THIS tasktimes ← tasktimes
+        THIS precedences ← precedences
 \end{lstlisting}
 
 
@@ -161,9 +164,9 @@ OUTPUT: instance
         IF section is equal to "<number of tasks>"
             instance.n ← bar
         IF section is equal to "<task times>"
-            instance.task_time ← bar
+            instance.tasktimes ← bar
         IF section is equal to "<precedence relations>"
-            instance.precedence ← bar
+            instance.precedences ← bar
 
     RETURN instance
 
@@ -228,7 +231,7 @@ Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
     OUTPUT: initial solution (c, assignments)
     
         tasktimes ← instance.tasktimes
-        precedences ← instance.precedence
+        precedences ← instance.precedences
         
         # vorränge in vorgänger und nachfolger umwandeln
         successors ← convert precedences to successors
