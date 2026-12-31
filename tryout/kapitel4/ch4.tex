@@ -325,9 +325,8 @@ erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
         RETURN positional_weight_list
 \end{lstlisting}
 
-Solve SALBP-2 berechnet sowohl die untere Schranke lc (das Maximum aus der
-längsten Bearbeitungszeit und der durch m geteilten Gesamtzeit, aufgerundet)
-als auch die obere Schranke uc (lc mal 2), um über jeden Wert von c in diesem
+Solve SALBP-2 berechnet sowohl die untere Schranke $LC$ als auch die
+obere Schranke $UC$ [(Formeln in Abschnitt~\ref{subsec:basic_model})], um über jeden Wert von c in diesem
 Intervall zu iterieren, und stoppt beim ersten, der eine zulässige Lösung
 liefert. Für jeden Wert von c erzeugt es eine Zuordnung mit der Funktion Task
 Assignment C, die den jeweiligen Wert als Eingabe erhält, um eine Liste von
