@@ -629,8 +629,17 @@ Die Funktion LIST\_TO\_DICT erhält eine Liste von Stationen, die jeweils eine
 Liste von Aufgaben enthalten, und wandelt sie in ein Dictionary der Aufgaben
 um, in dem jeder Aufgabe genau eine Station zugeordnet ist. Die Verwendung
 eines Dictionarys hat bei SA den Vorteil, die Station einer bestimmten Aufgabe
-flexibel nachschlagen zu können, weil dies für verschiedene Dinge nötig ist.
-Das Dictionary macht dies sehr effizient, mit durchschnittlich $O(1)$ in der
+flexibel nachschlagen zu können. [Das ist zum Beispiel nötig, bevor SA eine Aufgabe
+verschiebt. SA muss dann wissen, in welchen Stationen ihre Vorgänger und Nachfolger
+liegen, um die erlaubten Stationen zu finden.
+
+Im Beispiel aus Kapitel 2 liegen A und B in Station 1, C in Station 2 und D in
+Station 3. Will SA die Aufgabe C verschieben, schlägt es die Stationen von A, B und D
+nach. C darf nicht vor A und B und nicht hinter D liegen. Dieselbe Station wie ein
+Vorgänger oder Nachfolger ist erlaubt. Station 2 fällt weg, weil C dort schon liegt.
+Also bleiben Station 1 und Station 3.]
+
+Das Dictionary macht [das Nachschlagen] sehr effizient, mit durchschnittlich $O(1)$ in der
 Big-O-Notation, was den Aufwand beim Prüfen von Nachbarn senkt, möglicherweise
 tausende Male in einer Schleife.
 Im Code ruft der Experiment Runner LIST\_TO\_DICT vor SA auf, während der
