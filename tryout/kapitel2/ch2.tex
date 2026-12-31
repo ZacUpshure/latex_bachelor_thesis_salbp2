@@ -61,7 +61,9 @@ sein muss, bevor die Aufgabe $a_j$ beginnen kann. Ist die Beziehung unmittelbar
 vorgegeben, ist $a_j$ ein direkter Nachfolger von $a_h$. Ergibt sie sich erst
 über eine Kette von Beziehungen, ist $a_j$ ein indirekter Nachfolger von $a_h$.
 Alle Stationen $s_1,\dots,s_m$ sind gleich ausgestattet, sodass jede Station
-jede Aufgabe ausführen kann. Eine 
+jede Aufgabe ausführen kann. [Jedes Werkstück durchläuft die Stationen der Reihe
+nach: Für alle $i < j$ werden seine Aufgaben in Station $s_i$ vor seinen Aufgaben
+in Station $s_j$ ausgeführt.] Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
 Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt (Exakte Verfahren \& MIP Modell).
