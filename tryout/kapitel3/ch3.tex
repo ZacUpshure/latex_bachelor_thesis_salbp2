@@ -58,7 +58,7 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
 
     % Controller-Ebene
     \node[ctrl, below=of parser]    (ctrl) {Pipeline Controller};
-    \node[box, left=of ctrl]        (conf) {Configuration\\(budget, seed)};  % NEU
+    \node[box, left=of ctrl]        (conf) {Configuration\\($m$, seed)};  % NEU
     \node[box] (log) at (instance |- ctrl) {Logger};                        % verschoben
     \node[note, below=1mm of log] {protokolliert alle\\Komponenten};                    % NEU
 

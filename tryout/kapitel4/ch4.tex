@@ -44,12 +44,13 @@ Die Software ist in Python 3.13 geschrieben und benötigt mindestens Version
 Mehrzweck-Programmiersprache, die flexibel ist und alle relevanten Bibliotheken
 besitzt. Die Implementierung ist als Python-Paket gedacht, das im Terminal
 aufgerufen wird und keine grafische Benutzeroberfläche besitzt.
+
 TOML ist ein einfaches Textformat für Konfigurationsdateien~\cite{toml}.
 Die "'experiment.toml"' konfiguriert die Parameter, mit denen das Experiment
 ausgeführt wird. Dazu gehören der Datenpfad, die Anzahl der Stationen, der
-Random Seed und der Exportort. Die Konfigurationsdatei enthält auch ein
-Zeitbudget, SA verwendet es jedoch nicht; SA stoppt, sobald die Temperatur
-unter die Mindesttemperatur fällt. In der finalen Version ist der Code für den
+Random Seed und der Exportort.
+
+In der finalen Version ist der Code für den
 MIP-Löser auskommentiert, weil die von der Software benötigte Zeit so stark
 ansteigen würde, dass es zu lange dauern würde, die Experimente der Instanzen
 in einer Schleife durchzuführen. Der auskommentierte Code ist daher Teil des
