@@ -158,6 +158,7 @@ OUTPUT: instance
     section ← "<number of tasks>"
 
     FOR every line bar IN foo
+        remove line break from bar
         IF bar starts with "<"
             read bar 
             section ← bar
