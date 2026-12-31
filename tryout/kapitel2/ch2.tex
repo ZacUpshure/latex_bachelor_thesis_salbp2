@@ -62,8 +62,12 @@ vorgegeben, ist $a_j$ ein direkter Nachfolger von $a_h$. Ergibt sie sich erst
 über eine Kette von Beziehungen, ist $a_j$ ein indirekter Nachfolger von $a_h$.
 Alle Stationen $s_1,\dots,s_m$ sind gleich ausgestattet, sodass jede Station
 jede Aufgabe ausführen kann. [Jedes Werkstück durchläuft die Stationen der Reihe
-nach: Für alle $i < j$ werden seine Aufgaben in Station $s_i$ vor seinen Aufgaben
-in Station $s_j$ ausgeführt.] Eine 
+nach: Für alle $k < l$ werden seine Aufgaben in Station $s_k$ vor seinen Aufgaben
+in Station $s_l$ ausgeführt.] [Der Index $j$ steht in dieser Arbeit für eine Aufgabe
+und läuft von $1$ bis $n$, geschrieben $j=1,\dots,n$. Der Index $k$ steht für eine
+Station und läuft von $1$ bis $m$, geschrieben $k=1,\dots,m$. Die Anzahlen $n$ und
+$m$ hängen von der jeweiligen Instanz ab. Diese Schreibweise folgt Scholl und
+Becker~\cite[Abschn.~2]{scholl2006}.] Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
 Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt (Exakte Verfahren \& MIP Modell).
@@ -148,13 +152,13 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
     \toprule
     Notation  & Bezeichnung (eng.)       & Bezeichnung (de.)                        \\
     \midrule
-    $n$   & Number of tasks; index $j=n_1,\dots,n$ & Anzahl der Aufgaben \\
+    $n$   & Number of tasks; index $j=1,\dots,n$ & Anzahl der Aufgaben \\
     $V$   & Set of tasks; $V = \{a_1,\dots,a_n\}$ & Menge der Aufgaben \\
-    $m$   & Number of stations $s_1,\dots,s_m$; index $k=m_1,\dots,m$ & Anzahl der Stationen \\
+    $m$   & Number of stations $s_1,\dots,s_m$; index $k=1,\dots,m$ & Anzahl der Stationen \\
     $c$, $c^*$   & Cycle time, Optimal cycle time & Taktzeit, optimale Taktzeit  \\
     $LC$, $UC$   & Lower bound, Upper bound on $c$ & Untergrenze, Obergrenze für $c$  \\
     $E$   & Line efficiency & Bandwirkungsgrad  \\
-    $t_j$   & Tasktime of task $j=n_1,\dots,n$ & Bearbeitungszeit eines Vorgangs  \\
+    $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit eines Vorgangs  \\
     $t_{min}$, $t_{max}$, $\sum t$   & Minimal, maximal, total tasktime & Minimale, maximale, gesamte Bearbeitungszeit \\
     $p_j$   & Station requirement of task $j$; $p_j = \frac{t_j}{c}$ & Stationsanforderung für Aufgabe $j$  \\
     $P_j$, $P_j^*$ & Set of direct (all) predecessors of task $j$ & Menge der direkten (aller) Vorgänger von $j$ \\
@@ -453,16 +457,16 @@ Das folgende Modell orientiert sich an Ritt und Costa~\cite{ritt2018}.\\
 (2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\leq$ $\text{Station}_j$. \\
 (3) $t(S_k) \leq  c$ für alle Stationen k. 
 \[
-  (1) \hspace{5mm} \sum_{k\in K} x_{jk}= 1 \hspace{5mm} \forall j=n_1,\dots,n
+  (1) \hspace{5mm} \sum_{k\in K} x_{jk}= 1 \hspace{5mm} \forall j=1,\dots,n
 \]
 \[
   (2) \hspace{5mm} \sum_{k} kx_{ik} \leq \sum_{k} kx_{jk} \hspace{5mm} \forall (i, j) \in A
 \]
 \[
-  (3) \hspace{5mm} \sum_{j=n_1}^{n} t_j x_{jk} \leq c \hspace{5mm} \forall k
+  (3) \hspace{5mm} \sum_{j=1}^{n} t_j x_{jk} \leq c \hspace{5mm} \forall k
 \]
-Zuordnungsvariablen: $x_{jk} \in \{0,1\}$\hspace{5mm} $j=n_1,\dots,n,\ \forall k\in K$\\
-Dabei ist $K$ die Menge der Stationen und $A$ die Menge der
+Zuordnungsvariablen: $x_{jk} \in \{0,1\}$\hspace{5mm} $j=1,\dots,n,\ \forall k\in K$\\
+Dabei ist $K = \{1,\dots,m\}$ die Menge der Stationen und $A$ die Menge der
 Vorrangbeziehungen.
 
 Um die Zuweisung von Aufgaben an Stationen abzubilden, werden Impulsvariablen 
@@ -470,7 +474,7 @@ verwendet.
 \[
   x_{jk} = \bigg\{_{0, sonst}^{1, \text{falls Vorgang j, Station k zugeordnet wird.}} 
 \]
-Für $j=n_1,\dots,n$ und $k=m_1,\dots,m$ sowie eine ganzzahlige Variable $c \geq 0$ 
+Für $j=1,\dots,n$ und $k=1,\dots,m$ sowie eine ganzzahlige Variable $c \geq 0$ 
 gilt. Die Modellformulierung geht auf Scholl (1999), Kap. 2.2.1.2, zurück,
 zitiert nach Scholl und Becker \cite[Abschn.~2]{scholl2006}.
 Das Minimum und Maximum wird durch die Zielfunktion und der Taktzeitrestriktion 
@@ -480,7 +484,7 @@ Wenn c minimiert wird, wird c also genau auf die größte Stationszeit gedrückt
 Die Schranken für SALBP-2 sind nach Ritt und Costa~\cite{ritt2018} wie folgt
 definiert.
 \[
-  LC = \text{max}\{ \text{max}_{j=n_1,\dots,n} t_j, \bigg\lceil\sum_{j=n_1}^{n} \frac{t_j}{m}\bigg\rceil  \}
+  LC = \text{max}\{ \text{max}_{j=1,\dots,n} t_j, \bigg\lceil\sum_{j=1}^{n} \frac{t_j}{m}\bigg\rceil  \}
 \]
 \[
   UC = 2LC
