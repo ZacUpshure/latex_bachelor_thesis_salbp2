@@ -490,7 +490,10 @@ höchsten Vorgänger und bietet ihn als niedrigste Station an, der die Aufgabe
 zugeordnet werden kann. Jede Aufgabe wird einer Station ab lo zugeordnet; da lo
 die höchste Station ihrer Vorgänger ist, liegt die Station nie vor einem
 Vorgänger. hi ist die höchste Station, die für die Zuordnung einer Aufgabe zur
-Verfügung steht, was immer die letzte Station m - 1 ist.
+Verfügung steht, was immer die letzte Station m - 1 ist. [Der Pseudocode zählt die
+Stationen wie der Code ab 0, also von $0$ bis $m-1$ statt wie in
+Kapitel 2 von $1$ bis $m$. Das gilt auch für die Funktionen von Simulated
+Annealing.]
 
 Die Reihenfolge muss zuerst festgelegt werden, weil, wie oben erwähnt, lo auf
 dem höchsten Vorgänger beruht, was nur möglich ist, wenn die Vorgänger bereits
