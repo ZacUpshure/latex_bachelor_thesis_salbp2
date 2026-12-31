@@ -364,11 +364,8 @@ Bearbeitungszeit zur Stationslast den Wert $c$ überschreiten, wird die Aufgabe
 ob eine der folgenden Aufgaben noch in die aktuell belegte Station passt. Erst
 wenn keine der verbleibenden Aufgaben mehr passt, wird die Station
 geschlossen und eine neue geöffnet. Die Aufgaben werden in der Reihenfolge
-ihrer Priorität geprüft, von der höchsten zur niedrigsten. [Sobald eine Aufgabe
-zugeordnet ist, beginnt die Suche wieder am Anfang der Prioritätsliste. Die Prüfung
-der Vorgänger ist nötig, obwohl Vorgänger in der Prioritätsliste weiter oben stehen:
-Passt ein Vorgänger nicht mehr in die Station, wird er übersprungen, und sein
-Nachfolger könnte sonst vor ihm zugeordnet werden.]
+ihrer Priorität geprüft, von der höchsten zur niedrigsten. [Nach jeder
+zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste.]
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion TASK\_ASSIGNMENT\_C (rpw\_solver.py), label=lst:task_assignment_c]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
