@@ -934,8 +934,8 @@ for c in range (obere_schranke, untere_schranke):
    if len(ergebnis) >= m
       return c
 \end{lstlisting}
-Die Grenzen sind vertauscht. Da range nur aufwärts zählt, läuft die Schleife
-nicht. Der richtige Aufruf ist \texttt{range(LC, UC+1)}, da range den Endwert
+Die Grenzen sind vertauscht. Da range [ohne negative Schrittweite] nur aufwärts
+zählt, läuft die Schleife nicht. Der richtige Aufruf ist \texttt{range(LC, UC+1)}, da range den Endwert
 ausschließt. Auch die Bedingung \texttt{len(ergebnis) >= m} ist falsch. Eine
 Lösung ist nur mit \texttt{len(ergebnis) <= m} zulässig.
 \\\\
