@@ -387,6 +387,11 @@ passt mit 2\,s noch dazu, die Last ist nun 6\,s. Die Suche beginnt erneut oben, 
 bei C. C passt mit 3\,s nicht mehr, und D darf erst nach C zugeordnet werden. Deshalb
 wird Station 1 geschlossen und Station 2 geöffnet.]
 
+[Die Anzahl der Stationen $m$ wird hier nicht übergeben. TASK\_ASSIGNMENT\_C öffnet so
+viele Stationen, wie es für das gegebene $c$ braucht. Im Beispiel aus Kapitel 2 sind das
+bei $c = 7$ drei Stationen. Ob das höchstens $m$ sind, prüft danach SOLVE\_SALBP2. Sind
+es zu viele, wird das nächste $c$ ausprobiert.]
+
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode TASK\_ASSIGNMENT\_C (Python-Code siehe rpw\_solver.py), label=lst:task_assignment_c]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
 INPUT: cycletime: c, priority_list, tasktimes, predecessors
@@ -549,7 +554,8 @@ Startlösung.]
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode ASSIGN\_RANDOM\_STATION (Python-Code siehe assign\_random\_stations in random\_solver.py)]
     FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
-    INPUT: randomly sorted sequence of tasks, dictionary of predecessors, number of stations: m.
+    INPUT: random sequence of tasks, every task comes after its predecessors: sequence,
+           dictionary of predecessors, number of stations: m.
     OUTPUT: dictionary of assignments between, task and station.
 
         assignment ← {}
