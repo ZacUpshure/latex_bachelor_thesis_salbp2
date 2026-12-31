@@ -312,6 +312,12 @@ zu ihm führen. Sie ermöglicht es der DFS auch, einen bereits besuchten
 Nachfolger zu erkennen und dessen Nachfolger nicht erneut zu untersuchen, was
 Redundanz vermeidet.
 
+[Die Startaufgabe selbst wird nicht in visited eingetragen. Das ist kein Problem, weil die
+Suche nie zu ihr zurückkommt. Im Beispiel aus Kapitel 2 muss A vor C fertig sein und C vor
+D. Käme man von D wieder zu A, müsste D auch vor A fertig sein. Dann würden A und D
+gegenseitig aufeinander warten, und keine der beiden Aufgaben könnte beginnen. Eine
+solche Instanz hätte keine zulässige Lösung.]
+
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode ITERATIVE\_DFS (Python-Code siehe rpw\_solver.py)]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
 FUNCTION ITERATIVE_DFS(successors, start)
