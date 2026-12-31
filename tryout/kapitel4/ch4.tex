@@ -160,8 +160,8 @@ OUTPUT: instance
     FOR every line bar IN foo
         remove line break from bar
         IF bar starts with "<"
-            read bar 
             section ← bar
+            continue
         IF section is equal to "<number of tasks>"
             instance.n ← bar
         IF section is equal to "<task times>"
