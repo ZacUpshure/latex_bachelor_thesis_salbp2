@@ -458,19 +458,6 @@ jedoch wegen seiner Laufzeit nicht verwendet. Weitere Details beschreiben Scholl
 \cite[Abschn.~3.2--3.4 und 3.6]{scholl2006}.
 \subsection{Grundlegendes Modell für SALBP}
 Das folgende Modell orientiert sich an Ritt und Costa~\cite{ritt2018}.\\
-\textbf{Zielfunktion:} min c \\
-(1) Jeder Vorgang ist genau einer Station zugeordnet. \\ 
-(2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\leq$ $\text{Station}_j$. \\
-(3) $t(S_k) \leq  c$ für alle Stationen k. 
-\[
-  (1) \hspace{5mm} \sum_{k\in K} x_{jk}= 1 \hspace{5mm} \forall j=1,\dots,n
-\]
-\[
-  (2) \hspace{5mm} \sum_{k} kx_{ik} \leq \sum_{k} kx_{jk} \hspace{5mm} \forall (i, j) \in A
-\]
-\[
-  (3) \hspace{5mm} \sum_{j=1}^{n} t_j x_{jk} \leq c \hspace{5mm} \forall k
-\]
 Zuordnungsvariablen: $x_{jk} \in \{0,1\}$\hspace{5mm} $j=1,\dots,n,\ \forall k\in K$\\
 Dabei ist $K = \{1,\dots,m\}$ die Menge der Stationen und $A$ die Menge der
 Vorrangbeziehungen.
@@ -481,7 +468,25 @@ verwendet.
   x_{jk} = \bigg\{_{0, sonst}^{1, \text{falls Vorgang j, Station k zugeordnet wird.}} 
 \]
 Für $j=1,\dots,n$ und $k=1,\dots,m$ sowie eine ganzzahlige Variable $c \geq 0$ 
-gilt. Die Modellformulierung geht auf Scholl (1999), Kap. 2.2.1.2, zurück,
+gilt:\\
+\textbf{Zielfunktion:} min c \\
+(1) Jeder Vorgang ist genau einer Station zugeordnet. \\ 
+(2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\leq$ $\text{Station}_j$. \\
+(3) $t(S_k) \leq  c$ für alle Stationen k. 
+\[
+  (1) \hspace{5mm} \sum_{k\in K} x_{jk}= 1 \hspace{5mm} \forall j=1,\dots,n
+\]
+\[
+  (2) \hspace{5mm} \sum_{k} kx_{hk} \leq \sum_{k} kx_{jk} \hspace{5mm} \forall (h, j) \in A
+\]
+\[
+  (3) \hspace{5mm} \sum_{j=1}^{n} t_j x_{jk} \leq c \hspace{5mm} \forall k
+\]
+[In Bedingung (2) ergibt $\sum_{k} kx_{jk}$ die Nummer der Station, in der Aufgabe
+$j$ liegt, weil $x_{jk}$ nur für diese Station $1$ ist. Bedingung (2) bedeutet also:
+Ein Vorgänger liegt in derselben oder einer früheren Station als sein Nachfolger.]
+
+Die Modellformulierung geht auf Scholl (1999), Kap. 2.2.1.2, zurück,
 zitiert nach Scholl und Becker \cite[Abschn.~2]{scholl2006}.
 Das Minimum und Maximum wird durch die Zielfunktion und der Taktzeitrestriktion 
 gebildet. c muss mindestens so groß sein wie die größte Station.
