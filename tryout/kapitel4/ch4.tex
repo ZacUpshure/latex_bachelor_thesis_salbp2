@@ -190,8 +190,8 @@ Da SA sowohl Vorgänger als auch Nachfolger benötigt und die RPW-Implementierun
 die Nachfolger zum Aufbau der Liste der Positionsgewichte und die Vorgänger zum
 abschließenden Lösen von SALBP-2 verwendet, gibt es in der Datei utils.py auch
 einige Hilfsfunktionen; darunter zwei Funktionen, die die Tupelliste in eine
-Dictionary-Adjazenzliste umwandeln[: convert\_successors erzeugt die Adjazenzliste
-für die Nachfolger, convert\_predeccessor die für die Vorgänger]. Beide
+Dictionary-Adjazenzliste umwandeln[, convert\_successors für die Nachfolger und
+convert\_predeccessor für die Vorgänger]. Beide
 Funktionen erzeugen ein neues Dictionary und durchlaufen dann die Liste der
 Tupel. Wenn der Schlüssel `i` zum ersten Mal in der Liste auftritt, setzt
 `defaultdict` automatisch `succ[i] = []` und hängt dann `j` an dieser Stelle
@@ -203,7 +203,6 @@ Sie erhalten die Vorrangbeziehungen und geben daraus die Nachfolger und
 Vorgänger zurück.
 
 
-\newpage
 \section{Startlösungen} 
 \subsection{RPW-Solver mit Suche über c}
 Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
