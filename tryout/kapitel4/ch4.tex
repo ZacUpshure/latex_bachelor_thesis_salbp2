@@ -448,9 +448,14 @@ die Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugeordnet, würden folglich die Vorrangbeziehungen fast nie passen, was zu
 Komplikationen während SA führt.
 \\\\
-Für jede Station erzeugt der Random-Solver eine leere Liste und fügt die Liste
-den Stationen hinzu. Jede Aufgabe wird in die Liste ihrer zugeordneten Station
-eingetragen. Dann ruft er die Zielfunktion auf und gibt die größte Stationslast
+[ASSIGN\_RANDOM\_STATION hat jeder Aufgabe schon eine Station gegeben. Die beiden
+Schleifen ändern daran nichts, sie schreiben die Zuordnung nur in eine Liste von
+Stationen um, damit sie dieselbe Form hat wie die RPW-Lösung. Aus
+$\{A\colon 0,\ B\colon 0,\ C\colon 1,\ D\colon 2\}$ wird zum Beispiel
+$[[A, B], [C], [D]]$. Die erste Schleife legt für jede Station eine leere Liste an. Die
+zweite liest für jede Aufgabe ihre Station aus assignment ab (assigned\_station) und
+trägt die Aufgabe dort ein.]
+Dann ruft der Random-Solver die Zielfunktion auf und gibt die größte Stationslast
 als Wert c zurück. [Die Zielfunktion OBJECTIVE wird in
 Abschnitt~\ref{sec:sa_impl} erklärt, weil auch Simulated Annealing sie verwendet.] [Der Pseudocode zählt die
 Stationen wie der Code ab 0, also von $0$ bis $m-1$ statt wie in
