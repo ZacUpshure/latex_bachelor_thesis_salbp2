@@ -365,7 +365,15 @@ ob eine der folgenden Aufgaben noch in die aktuell belegte Station passt. Erst
 wenn keine der verbleibenden Aufgaben mehr passt, wird die Station
 geschlossen und eine neue geöffnet. Die Aufgaben werden in der Reihenfolge
 ihrer Priorität geprüft, von der höchsten zur niedrigsten. [Nach jeder
-zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste.]
+zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste. Das bedeutet: Die
+zugeordnete Aufgabe wird aus der Liste entfernt, und die Funktion prüft die übrigen
+Aufgaben wieder ab der ersten.
+
+Im Beispiel aus Kapitel 2 ist $c = 7$ und die Liste $\{A, B, C, D\}$. Zuerst kommt A
+mit 4\,s in Station 1. Danach beginnt die Suche wieder oben, und dort steht jetzt B. B
+passt mit 2\,s noch dazu, die Last ist nun 6\,s. Die Suche beginnt erneut oben, jetzt
+bei C. C passt mit 3\,s nicht mehr, und D darf erst nach C zugeordnet werden. Deshalb
+wird Station 1 geschlossen und Station 2 geöffnet.]
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion TASK\_ASSIGNMENT\_C (rpw\_solver.py), label=lst:task_assignment_c]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
