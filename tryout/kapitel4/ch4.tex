@@ -888,7 +888,7 @@ die untere Schranke nicht in das Experiment einbezogen ist.
 \label{sec:calls}
 [Abbildung~\ref{fig:calls_overview} zeigt links den Ablauf eines Laufs als Sequenzdiagramm. Die
 Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
-nennt die übergebenen Daten. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
+nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
 selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
 Aufrufe mit den Funktionsnamen aus dem Code.] Die
 Abbildungen~\ref{fig:calls_rpw}, \ref{fig:calls_random}
@@ -913,7 +913,7 @@ Funktion, die eingerückt unter einer anderen steht, wird von dieser aufgerufen.
   \foreach \n/\x/\t in {ma/0/main, pc/2.5/Pipeline\\Controller, pf/5.4/Parse\\Folder,
                         er/8.1/Experiment\\Runner, ej/11.2/Evaluation\\Job, ex/14.0/Export} {
     \node[kopf] (\n) at (\x,0) {\t};
-    \draw[linie] (\n.south) -- (\x,-12.5);
+    \draw[linie] (\n.south) -- (\x,-13.0);
   }
   \node[draw, font=\scriptsize, align=center, above=0.45cm of er] (hin)
     {hier laufen RPW,\\ Zufallsstart und SA};
@@ -926,27 +926,27 @@ Funktion, die eingerückt unter einer anderen steht, wird von dieser aufgerufen.
 
   \draw[aufruf]  (0,-1.1)   -- node[txt, above] {startet Pipeline} (2.5,-1.1);
 
-  \draw[aufruf]  (2.5,-1.9) -- node[txt, above] {Pfad zum Ordner} (5.4,-1.9);
-  \selbstaufruf{5.4}{-2.2}{parse für\\ jede Datei}
-  \draw[antwort] (5.4,-3.2) -- node[txt, above] {Liste der Instanzen} (2.5,-3.2);
+  \draw[aufruf]  (2.5,-2.1) -- node[txt, above] {Eingabe:\\ Pfad zum Ordner} (5.4,-2.1);
+  \selbstaufruf{5.4}{-2.4}{parse für\\ jede Datei}
+  \draw[antwort] (5.4,-3.6) -- node[txt, above] {Rückgabe:\\ Liste der Instanzen} (2.5,-3.6);
 
-  \draw[aufruf]  (2.5,-4.0) -- node[txt, above] {Liste der Instanzen, $m$, Seed} (8.1,-4.0);
-  \selbstaufruf{8.1}{-4.3}{Startlösungen\\ erzeugen}
-  \selbstaufruf{8.1}{-5.1}{SA mit beiden\\ Startlösungen}
-  \selbstaufruf{8.1}{-5.9}{Ergebnisse\\ prüfen}
-  \node[selbst, font=\scriptsize\itshape] at (8.62,-6.6) {(für jede Instanz)};
-  \draw[antwort] (8.1,-7.0) -- node[txt, above] {Ergebnisse} (2.5,-7.0);
+  \draw[aufruf]  (2.5,-4.5) -- node[txt, above] {Eingabe: Liste der Instanzen, $m$, Seed} (8.1,-4.5);
+  \selbstaufruf{8.1}{-4.8}{Startlösungen\\ erzeugen}
+  \selbstaufruf{8.1}{-5.6}{SA mit beiden\\ Startlösungen}
+  \selbstaufruf{8.1}{-6.4}{Ergebnisse\\ prüfen}
+  \node[selbst, font=\scriptsize\itshape] at (8.62,-7.1) {(für jede Instanz)};
+  \draw[antwort] (8.1,-7.5) -- node[txt, above] {Rückgabe: Ergebnisse} (2.5,-7.5);
 
-  \draw[aufruf]  (2.5,-7.8) -- node[txt, above, pos=0.3] {Ergebnisse} (11.2,-7.8);
-  \selbstaufruf{11.2}{-8.1}{beide Einträge\\ einer Instanz\\ in eine Zeile}
-  \draw[antwort] (11.2,-8.9) -- node[txt, above, pos=0.7] {Zeilen} (2.5,-8.9);
-  \draw[aufruf]  (2.5,-9.6) -- node[txt, above, pos=0.3] {Zeilen} (11.2,-9.6);
-  \selbstaufruf{11.2}{-9.9}{besser, gleich und\\ schlechter zählen}
-  \draw[antwort] (11.2,-10.6) -- node[txt, above, pos=0.7] {Zusammenfassung} (2.5,-10.6);
+  \draw[aufruf]  (2.5,-8.3) -- node[txt, above, pos=0.32] {Eingabe: Ergebnisse} (11.2,-8.3);
+  \selbstaufruf{11.2}{-8.6}{beide Einträge\\ einer Instanz\\ in eine Zeile}
+  \draw[antwort] (11.2,-9.4) -- node[txt, above, pos=0.68] {Rückgabe: Zeilen} (2.5,-9.4);
+  \draw[aufruf]  (2.5,-10.1) -- node[txt, above, pos=0.32] {Eingabe: Zeilen} (11.2,-10.1);
+  \selbstaufruf{11.2}{-10.4}{besser, gleich und\\ schlechter zählen}
+  \draw[antwort] (11.2,-11.1) -- node[txt, above, pos=0.68] {Rückgabe: Zusammenfassung} (2.5,-11.1);
 
-  \draw[aufruf]  (2.5,-11.4) -- node[txt, above, pos=0.25] {Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.4);
-  \draw[aufruf] (14.0,-11.7) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
-  \node[selbst, anchor=east, align=right] at (13.48,-11.9) {als CSV- und JSON-\\ Dateien speichern};
+  \draw[aufruf]  (2.5,-11.9) -- node[txt, above, pos=0.31] {Eingabe: Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.9);
+  \draw[aufruf] (14.0,-12.2) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
+  \node[selbst, anchor=east, align=right] at (13.48,-12.4) {als CSV- und JSON-\\ Dateien speichern};
 \end{tikzpicture}}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.27\linewidth}\centering
