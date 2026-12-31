@@ -169,10 +169,10 @@ OUTPUT: instance
 
 \end{lstlisting}
 Um jede Datei im Ordner zu parsen, ruft die zweite Funktion iterativ die
-Parse-Funktion für jede Datei im Verzeichnis auf. Außerdem hängt sie die in
+Funktion PARSE für jede Datei im Verzeichnis auf. Außerdem hängt sie die in
 jeder Iteration zurückgegebene Instanz an die Liste der Instanzen an, die nach
 dem Ende der Schleife zurückgegeben wird.
-Der Pipeline-Controller ruft parse\_folder mit dem Datenpfad aus
+Der Pipeline-Controller ruft PARSE\_FOLDER mit dem Datenpfad aus
 experiment.toml auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion Parse Folder (parser.py)]
@@ -230,11 +230,11 @@ OUTPUT: set of all direct and indirect successors
     
 \end{lstlisting}
 
-Task Assignment C erhält eine feste Taktzeit, mit der es die Stationen mit
+TASK\_ASSIGNMENT\_C erhält eine feste Taktzeit, mit der es die Stationen mit
 Aufgaben füllt, solange die Stationslast diesen Wert nicht überschreitet.
 Damit eine Aufgabe zugeordnet werden kann, müssen alle ihre Vorgänger vorher
 zugeordnet sein. Würde eine weitere Aufgabe beim Addieren ihrer
-Bearbeitungszeit zur Stationslast den Wert C überschreiten, wird die Aufgabe
+Bearbeitungszeit zur Stationslast den Wert $c$ überschreiten, wird die Aufgabe
 übersprungen, und die Funktion durchsucht die verbleibenden Aufgaben danach,
 ob eine der folgenden Aufgaben noch in die aktuell belegte Station passt. Erst
 wenn keine der verbleibenden Aufgaben mehr passt, wird die Station
@@ -276,19 +276,19 @@ OUTPUT: assignment of tasks to stations
 \end{lstlisting}
 % list of positional weights sorted descending, starting from the largest position.
 
-Die Funktion Positional Weight nimmt eine gegebene aktuelle Aufgabe und
+Die Funktion POSITIONAL\_WEIGHT nimmt eine gegebene aktuelle Aufgabe und
 durchläuft alle ihre Nachfolger mit der iterativen Tiefensuche. Anschließend
 iteriert sie über jeden einzelnen Nachfolger und addiert dessen
 Bearbeitungszeit zum Positionsgewicht der aktuellen Aufgabe, das bereits ihre
 eigene Bearbeitungszeit enthält. Die Funktion gibt dann das Positionsgewicht
-zurück. Die iterative DFS gibt eine Menge zurück, die verhindert, dass ein
+zurück. ITERATIVE\_DFS gibt eine Menge zurück, die verhindert, dass ein
 Nachfolger mehrfach zum Positionsgewicht addiert wird, auch wenn mehrere Pfade
 zu ihm führen. Sie ermöglicht es der DFS auch, einen bereits besuchten
 Nachfolger zu erkennen und dessen Nachfolger nicht erneut zu untersuchen, was
 Redundanz vermeidet.
-Die Funktion Positional Weight List ruft die Funktion Positional Weight mit
+Die Funktion POSITIONAL\_WEIGHT\_LIST ruft die Funktion POSITIONAL\_WEIGHT mit
 einer Aufgabe, den Bearbeitungszeiten und den Nachfolgern auf. Die Funktion
-Positional Weight ruft die iterative DFS mit den Nachfolgern und der
+POSITIONAL\_WEIGHT ruft ITERATIVE\_DFS mit den Nachfolgern und der
 Startaufgabe auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion Positional Weight (rpw in rpw\_solver.py)]
@@ -305,11 +305,11 @@ Startaufgabe auf.
 \end{lstlisting}
 
 
-Die Funktion Positional Weight List durchläuft eine Liste von Aufgaben, ruft
-für jede Aufgabe die Funktion Positional Weight auf, um deren Positionsgewicht
+Die Funktion POSITIONAL\_WEIGHT\_LIST durchläuft eine Liste von Aufgaben, ruft
+für jede Aufgabe die Funktion POSITIONAL\_WEIGHT auf, um deren Positionsgewicht
 zu berechnen, und speichert es unter dieser Aufgabe im Dictionary der
 Positionsgewichte, das anschließend zurückgegeben wird.
-Die Funktion Positional Weight List wird vom RPW-Solver aufgerufen, der die
+Die Funktion POSITIONAL\_WEIGHT\_LIST wird vom RPW-Solver aufgerufen, der die
 Bearbeitungszeiten aus der Instanz und die von der Konvertierungsfunktion
 erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
 
@@ -325,16 +325,15 @@ erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
         RETURN positional_weight_list
 \end{lstlisting}
 
-Solve SALBP-2 berechnet sowohl die untere Schranke $LC$ als auch die
+SOLVE\_SALBP2 berechnet sowohl die untere Schranke $LC$ als auch die
 obere Schranke $UC$ [(Formeln in Abschnitt~\ref{subsec:basic_model})], um über jeden Wert von c in diesem
 Intervall zu iterieren, und stoppt beim ersten, der eine zulässige Lösung
-liefert. Für jeden Wert von c erzeugt es eine Zuordnung mit der Funktion Task
-Assignment C, die den jeweiligen Wert als Eingabe erhält, um eine Liste von
+liefert. Für jeden Wert von c erzeugt es eine Zuordnung mit der Funktion TASK\_ASSIGNMENT\_C, die den jeweiligen Wert als Eingabe erhält, um eine Liste von
 Stationen zu erzeugen. Die erste Zuordnung, die die Anzahl der verfügbaren
 Stationen nicht überschreitet, wird zusammen mit dem Wert c zurückgegeben, mit
 dem sie erzeugt ist.
-Der RPW-Solver ruft Solve SALBP-2 mit $m$, der Prioritätsliste, den
-Bearbeitungszeiten und den Vorgängern auf. Solve SALBP-2 ruft Task Assignment C
+Der RPW-Solver ruft SOLVE\_SALBP2 mit $m$, der Prioritätsliste, den
+Bearbeitungszeiten und den Vorgängern auf. SOLVE\_SALBP2 ruft TASK\_ASSIGNMENT\_C
 mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion Solve SALBP-2 (rpw\_solver.py)]
@@ -353,11 +352,11 @@ mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \end{lstlisting}
 
-Die Funktion RPW-Solver verbindet alle zuvor genannten Funktionen und wendet sie
+Die Funktion RPW\_SOLVER verbindet alle zuvor genannten Funktionen und wendet sie
 der Reihe nach an. Sie holt die Bearbeitungszeiten und Vorrangbeziehungen aus
 der Instanz, wandelt die Vorrangbeziehungen in Nachfolger und Vorgänger um,
 berechnet dann die Positionsgewichte und sortiert sie absteigend, um eine
-Rangfolge zu erstellen. Anschließend ruft sie Solve SALBP-2 mit der
+Rangfolge zu erstellen. Anschließend ruft sie SOLVE\_SALBP2 mit der
 Prioritätsliste auf, was die voroptimierte Lösung liefert, die dann als
 Startlösung zurückgegeben wird.
 Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
@@ -399,12 +398,12 @@ erhält die Vorgänger vom Konverter, die Bearbeitungszeiten aus der Instanz und
 die Anzahl der Stationen $m$. Während der tatsächliche Code einen Seed
 verwendet, um die Läufe wiederholbar zu machen, lässt der Pseudocode diesen
 bewusst weg.
-Der Random-Solver ruft Random Order mit den Aufgaben und Vorgängern auf. Die
-Funktion Assign Random Station wird vom Random-Solver aufgerufen, der die
+Der Random-Solver ruft RANDOM\_ORDER mit den Aufgaben und Vorgängern auf. Die
+Funktion ASSIGN\_RANDOM\_STATION wird vom Random-Solver aufgerufen, der die
 Reihenfolge, die Vorgänger und die Anzahl der Stationen $m$ übergibt. Sie gibt
 eine Zuordnung der Aufgaben zu den Stationen als Dictionary zurück.
 \\\\
-random\_order baut eine zufällige topologische Reihenfolge auf. In jeder
+RANDOM\_ORDER baut eine zufällige topologische Reihenfolge auf. In jeder
 Iteration stehen nur die Aufgaben zur Verfügung, die noch nicht gewählt sind,
 deren Vorgänger aber alle gewählt sind. Aus diesen Aufgaben wird eine gewählt.
 Um lo zu berechnen, wird eine topologische Reihenfolge benötigt, sodass beim
@@ -486,7 +485,7 @@ Einplanen einer Aufgabe alle Vorgänger bereits einer Station zugeordnet sind.
     RETURN c, stations
 \end{lstlisting}
 
-assign\_random\_station erhält die Aufgaben nacheinander und ordnet jede einer
+ASSIGN\_RANDOM\_STATION erhält die Aufgaben nacheinander und ordnet jede einer
 zufälligen Station zu. Die Funktion weist zwischen lo und hi zu. lo ist die
 niedrigste Station, der eine Aufgabe zugeordnet werden kann. [Das ist die
 höchste Station ihrer Vorgänger, weil die Aufgabe nicht vor ihnen liegen darf.] Liegen zum
@@ -539,7 +538,7 @@ SA verschiebt immer wieder eine Aufgabe in eine andere Station; wenn sich das
 Ergebnis verbessert oder gleich bleibt, wird die Änderung übernommen. Manchmal
 wird die Änderung auch übernommen, wenn sie schlechter ist.
 
-Die Funktion List to Dict erhält eine Liste von Stationen, die jeweils eine
+Die Funktion LIST\_TO\_DICT erhält eine Liste von Stationen, die jeweils eine
 Liste von Aufgaben enthalten, und wandelt sie in ein Dictionary der Aufgaben
 um, in dem jeder Aufgabe genau eine Station zugeordnet ist. Die Verwendung
 eines Dictionarys hat bei SA den Vorteil, die Station einer bestimmten Aufgabe
@@ -547,7 +546,7 @@ flexibel nachschlagen zu können, weil dies für verschiedene Dinge nötig ist.
 Das Dictionary macht dies sehr effizient, mit durchschnittlich $O(1)$ in der
 Big-O-Notation, was den Aufwand beim Prüfen von Nachbarn senkt, möglicherweise
 tausende Male in einer Schleife.
-Im Code ruft der Experiment Runner List to Dict vor SA auf, während der
+Im Code ruft der Experiment Runner LIST\_TO\_DICT vor SA auf, während der
 Pseudocode dies innerhalb von SA tut.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion LIST\_TO\_DICT (sa\_solver.py)]
@@ -561,10 +560,10 @@ OUTPUT: dictionary of tasks, where each task has exactly one station
     RETURN assignment_dict
 \end{lstlisting}
 
-Die Funktion Is Feasible erhält die Zuordnungen der Aufgaben zu den Stationen
+Die Funktion IS\_FEASIBLE erhält die Zuordnungen der Aufgaben zu den Stationen
 sowie ein Dictionary der Nachfolger und gibt einen booleschen Wert zurück,
 wahr oder falsch, je nachdem, ob die Lösung zulässig ist oder nicht.
-Die Funktion Simulated Annealing ruft Is Feasible einmal zu Beginn auf, um die
+Die Funktion SIMULATED\_ANNEALING ruft IS\_FEASIBLE einmal zu Beginn auf, um die
 Zulässigkeit der Startlösung zu prüfen.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion IS\_FEASIBLE (sa\_solver.py)]
@@ -580,11 +579,10 @@ OUTPUT: boolean of feasibility
 
 Lo ist die Station des spätesten Vorgängers oder die erste Station, wenn es
 keine Vorgänger gibt; hi ist die Station des frühesten Nachfolgers oder die
-letzte Station $m-1$, wenn es keine gibt. Shift Neighbor und Bounds arbeiten in
-dieser Hinsicht gleich. Bounds erhält die aktuelle Zuordnung, sodass alle
-anderen Aufgaben bereits eine Station haben. Shift Neighbor entfernt dann die
-eigene Station der Aufgabe aus den Stationen von lo bis hi. Die Funktion Shift
-Neighbor ruft die Funktion Bounds auf.
+letzte Station $m-1$, wenn es keine gibt. SHIFT\_NEIGHBOR und BOUNDS arbeiten in
+dieser Hinsicht gleich. BOUNDS erhält die aktuelle Zuordnung, sodass alle
+anderen Aufgaben bereits eine Station haben. SHIFT\_NEIGHBOR entfernt dann die
+eigene Station der Aufgabe aus den Stationen von lo bis hi. Die Funktion SHIFT\_NEIGHBOR ruft die Funktion BOUNDS auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion BOUNDS (sa\_solver.py)]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
@@ -612,17 +610,17 @@ OUTPUT: lo, hi
     RETURN lo, hi
 \end{lstlisting}
 
-Die Funktion Shift Neighbor erzeugt eine neue Lösung, indem sie eine Aufgabe in
+Die Funktion SHIFT\_NEIGHBOR erzeugt eine neue Lösung, indem sie eine Aufgabe in
 eine andere erlaubte Station verschiebt. Sie erhält als Argumente die
 Zuordnung, die Vorgänger, die Nachfolger, die Anzahl der Stationen sowie die
 maximale Anzahl der Versuche und gibt entweder einen zulässigen Nachbarn zurück
 oder nichts, falls sie keinen zulässigen Nachbarn findet. Sie wählt eine
-zufällige Aufgabe, holt lo und hi aus der Funktion Bounds und listet dann die
+zufällige Aufgabe, holt lo und hi aus der Funktion BOUNDS und listet dann die
 Stationen von lo bis hi ohne die aktuelle Station auf. Wenn etwas übrig ist,
 kopiert sie die Zuordnung und verschiebt die Aufgabe in eine zufällige davon.
 Wenn nichts übrig ist, versucht sie es erneut mit einer anderen zufälligen
 Aufgabe. Nach der maximalen Anzahl der Versuche bricht sie ab und gibt nichts
-zurück. Die Funktion Simulated Annealing ruft diese Funktion auf.
+zurück. Die Funktion SIMULATED\_ANNEALING ruft diese Funktion auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Funktion SHIFT\_NEIGHBOR (sa\_solver.py)]
 FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
@@ -649,7 +647,7 @@ OUTPUT: neighbor or none
 \end{lstlisting}
 Die Zielfunktion berechnet die Stationslast jeder Station, wobei die größte
 Last c ist.
-Der Random-Solver und Simulated Annealing rufen Objective mit der Zuordnung und
+Der Random-Solver und SIMULATED\_ANNEALING rufen OBJECTIVE mit der Zuordnung und
 den Bearbeitungszeiten auf, und die Funktion gibt c zurück.
 \begin{lstlisting}[language=Pseudocode, caption=Funktion OBJECTIVE (sa\_solver.py)]
 FUNCTION OBJECTIVE(assignment, tasktimes)
@@ -669,7 +667,7 @@ OUTPUT: max load
 
     RETURN max_load
 \end{lstlisting}
-Der Experiment Runner ruft Simulated Annealing mit der Startlösung, den
+Der Experiment Runner ruft SIMULATED\_ANNEALING mit der Startlösung, den
 Vorgängern, den Nachfolgern, $m$ und den Bearbeitungszeiten auf. Er tut dies
 einmal für die RPW-Lösung und einmal für die Zufallslösung.
 
