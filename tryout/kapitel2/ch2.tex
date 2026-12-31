@@ -139,6 +139,15 @@ Somit ist der Bandwirkungsgrad: $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s
 Wobei $100\%$ bedeutet, keine Leerzeit.\\
 Untere Schranke: $\max\bigl\{ \max_j t_j,\ \bigl\lceil \frac{\sum t_j}{m} \bigr\rceil \bigr\} = \max\{6, 8\} = \underline{8}$\\
 \ki[1LE3-HO8K-SU6R-D14D]{K03}
+
+[Der Titel dieser Arbeit nennt die Durchlaufzeit, minimiert wird aber die Taktzeit. Beide
+hängen direkt zusammen: Ein Werkstück bleibt in jeder der $m$ Stationen einen Takt lang,
+deshalb beträgt seine Durchlaufzeit $m \cdot c$. Da $m$ bei SALBP-2 fest ist, sinkt die
+Durchlaufzeit, wenn $c$ sinkt. Außerdem verlässt alle $c$ Zeiteinheiten ein fertiges
+Werkstück die Linie, die Produktionsrate ist also $\frac{1}{c}$ und steigt, wenn $c$
+sinkt~\cite[Abschn.~2]{scholl2006}. Aus demselben Grund steigt auch der
+Bandwirkungsgrad $E$, denn $c$ steht dort ebenfalls im Nenner.]
+
 \subsection{Notation}
 \label{subsec:notation}
 Die folgende Tabelle~\ref{tab:notation_salbp} dient als Nachschlagewerk. Sie fasst
