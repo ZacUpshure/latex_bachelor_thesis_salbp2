@@ -337,7 +337,7 @@ Der RPW-Solver ruft SOLVE\_SALBP2 mit $m$, der Prioritätsliste, den
 Bearbeitungszeiten und den Vorgängern auf. SOLVE\_SALBP2 ruft TASK\_ASSIGNMENT\_C
 mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Funktion Solve SALBP-2 (rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Funktion Solve SALBP-2 (rpw\_solver.py), label=lst:solve_salbp2]
     FUNCTION SOLVE_SALBP2(m, priority_list, tasktimes, predecessors)
     INPUT: number of stations: m, list of positional weight descending: priority_list, tasktimes, predecessors.
     OUTPUT: feasable solution (c, assignments).
