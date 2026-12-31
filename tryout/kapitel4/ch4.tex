@@ -775,6 +775,9 @@ Startlösungen aus. Dann wird beide Male das Ergebnis von SA auf Zulässigkeit
 geprüft, und anschließend wird das Ergebnis, falls zulässig, mit einem eigenen
 Eintrag angehängt, der den Instanznamen, die SA-Variante usw. enthält. Ist ein
 Ergebnis nicht zulässig, bricht der gesamte Lauf mit einem Fehler ab.
+[Diese Prüfung ist nur eine Absicherung, denn Simulated Annealing startet mit
+einer zulässigen Lösung und verschiebt Aufgaben nur innerhalb der erlaubten
+Stationen.]
 Schließlich gibt der gesamte Lauf 2 Einträge zurück, nämlich die genauen
 Konfigurationen und die Liste der Ergebnisse.
 \subsection{evaluation\_job}
