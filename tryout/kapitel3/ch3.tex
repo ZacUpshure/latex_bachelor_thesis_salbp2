@@ -30,7 +30,9 @@ Im Experiment wird jede Instanz zweimal mit dem SA-Löser gelöst, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
 der vom RPW erzeugten Startlösung, der andere Durchlauf
 verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen seiner Laufzeit nicht verwendet.
-\begin{center}
+[Abbildung~\ref{fig:architecture} zeigt die Architektur der Software.]
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[
         scale=0.9, transform shape,
         node distance=1.4cm and 1.6cm,
@@ -88,8 +90,10 @@ verwendet eine zufällige Startlösung. Der MIP-Löser wird im Experiment wegen 
     \draw[flow, gray, dashed] (exp.south) -- (mip.north);      % jetzt Pfeile
 
 \end{tikzpicture}
-\end{center}
+\caption{Architektur der Software}
+\label{fig:architecture}
 \ki[AXEA-X7NV-IUTT-YU7D]{K05}
+\end{figure}
 \section{Argumentation und Begründung für Design-Entscheidungen}
 Tabelle~\ref{tab:ordnerstruktur} zeigt die Ordnerstruktur des Pakets und die
 Funktion jedes Ordners.

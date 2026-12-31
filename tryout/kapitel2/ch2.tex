@@ -396,7 +396,8 @@ Tabelle \ref{tab:notation_nachbarschaft} verwendet.
 Ein Shift der Aufgabe $a_j$ auf die Station $k_2$ ist zulässig, wenn
 $LP_j \leq k_2 \leq ES_j$ gilt.
 % tikz bild
-\begin{center}
+\begin{figure}[htbp]
+  \centering
   \begin{tikzpicture}[scale=0.7, transform shape]
 
   % ---------- Vorbereitung ----------
@@ -442,8 +443,10 @@ $LP_j \leq k_2 \leq ES_j$ gilt.
   \end{scope}
 
   \end{tikzpicture}
-\end{center}
-Die Abbildung dient der Erklärung des Ablaufs. (Idee und Darstellung vollständig KI-generiert, \ki{K09})
+  \caption{Ablauf von Simulated Annealing}
+  \label{fig:sa_flow}
+\end{figure}
+Abbildung~\ref{fig:sa_flow} dient der Erklärung des Ablaufs. (Idee und Darstellung vollständig KI-generiert, \ki{K09})
 
 \section{Exakte Verfahren \& MIP Modell}
 
