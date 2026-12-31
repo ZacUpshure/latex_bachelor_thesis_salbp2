@@ -447,6 +447,17 @@ $LP_j \leq k_2 \leq ES_j$ gilt.
   \label{fig:sa_flow}
 \end{figure}
 Abbildung~\ref{fig:sa_flow} dient der Erklärung des Ablaufs. (Idee und Darstellung vollständig KI-generiert, \ki{K09})
+\\\\
+{[}Eine andere Metaheuristik ist die Tabu-Suche, die auf Glover
+zurückgeht~\cite[S.~541]{glover1986}. Sie wählt in jedem Schritt den besten erlaubten
+Zug, auch wenn die Lösung dadurch schlechter wird~\cite[S.~192]{glover1989}. Damit die
+Suche nicht im Kreis läuft, stehen die letzten Züge in einer Tabu-Liste und dürfen für
+eine Weile nicht rückgängig gemacht werden~\cite[S.~541]{glover1986}. SA erzeugt
+dagegen zufällige Züge und akzeptiert Verschlechterungen mit einer Wahrscheinlichkeit,
+die von der Temperatur abhängt. Scholl und Becker beschreiben ein Tabu-Verfahren von
+Scholl und Voß (1996) für SALBP-2 und berichten, dass die Güte der Startlösung für das
+Ergebnis nicht sehr wichtig ist~\cite[Abschn.~5.3.2]{scholl2006}. Ob das auch für SA
+gilt, untersucht diese Arbeit.]
 
 \section{Exakte Verfahren \& MIP Modell}
 
