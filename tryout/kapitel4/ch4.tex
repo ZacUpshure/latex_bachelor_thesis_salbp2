@@ -793,11 +793,15 @@ Wie oben erwähnt, zählt die Auswertung, wie oft die RPW-basierte Lösung besse
 gleich oder schlechter ist, und berechnet die mittlere prozentuale Differenz.
 Ist zum Beispiel c\_random = 1100 und c\_rpw = 1045, so ist RPW in diesem Fall
 um (1100 - 1045) / 1100 = \underbar{5\%} besser.
+
+[Als Vergleichswert könnte man auch die untere Schranke $LC$ verwenden, zum
+Beispiel als Ersatz für die exakte Lösung des MIP-Solvers. $LC$ gibt aber nur an,
+welche Taktzeit rechnerisch nicht unterschritten werden kann.]
 Die untere Schranke ist möglicherweise nicht das absolute Optimum, weil sie die
 Vorrangbeziehungen nicht berücksichtigt. Zum Beispiel kann es eine Linie geben,
-bei der keine Kombination die untere Schranke erreicht, sodass das tatsächliche
-absolute Optimum nicht immer gleich der unteren Schranke ist, die nur der
-niedrigste Wert ist, der erreicht werden kann. Das ist auch der Grund, warum
+bei der keine Kombination die untere Schranke erreicht. [Der Abstand zu $LC$ zeigt
+also nicht sicher, wie weit eine Lösung vom tatsächlichen Optimum entfernt ist.]
+Das ist auch der Grund, warum
 die untere Schranke nicht in das Experiment einbezogen ist.
 
 \newpage
