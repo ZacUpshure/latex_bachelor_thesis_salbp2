@@ -51,7 +51,7 @@ ausgeführt wird. Dazu gehören der Datenpfad, die Anzahl der Stationen, der
 Random Seed und der Exportort.
 
 In der finalen Version ist der Code für den
-MIP-Löser auskommentiert, weil die von der Software benötigte Zeit so stark
+MIP-Solver auskommentiert, weil die von der Software benötigte Zeit so stark
 ansteigen würde, dass es zu lange dauern würde, die Experimente der Instanzen
 in einer Schleife durchzuführen. Der auskommentierte Code ist daher Teil des
 Code-Repositorys.
@@ -60,16 +60,16 @@ Die Software besteht aus folgenden Teilen: erstens dem Parser und der
 Datenstruktur, die die Instanzen hält, sobald sie aus den Dateien gelesen sind,
 sowie einem Pipeline-Controller, der die Abfolge der nacheinander
 stattfindenden Prozesse steuert. Er ruft den Experiment Runner auf, der dann
-jeden der Löser aufruft und die Daten aus den Ergebnissen sammelt. Der
+jeden der Solver aufruft und die Daten aus den Ergebnissen sammelt. Der
 Pipeline-Controller übergibt sie anschließend an den Auswertungs-Job und
 exportiert schließlich alle Ergebnisse zusammen.
 
 Der Entwurf dieser Architektur ist der Beitrag des Autors. Dazu gehören die
-Idee des Pipeline-Mechanismus, welche Löser zu implementieren sind, wie das
+Idee des Pipeline-Mechanismus, welche Solver zu implementieren sind, wie das
 Experiment strukturiert sein soll und welche Algorithmen zu implementieren
 sind. Der Code des Pipeline-Controllers ist KI-generiert, die Idee hinter dem
 Entwurf stammt jedoch vom Autor. Der Entwurf ist ein Pipeline-Konstrukt, das
-das Experiment, die Löser und die Auswertung wie eine Abfolge von Aufgaben
+das Experiment, die Solver und die Auswertung wie eine Abfolge von Aufgaben
 ausführt, genau wie eine Datenpipeline. Der Parser und die Instanz-Klasse sind
 ebenfalls der Beitrag des Autors. Ein großer Teil des Codes, mit dem das
 eigentliche Experiment durchgeführt wird, ist teils KI-generiert und teils von
@@ -192,14 +192,14 @@ Tupel. Wenn der Schlüssel `i` zum ersten Mal in der Liste auftritt, setzt
 an. In der Funktion für die Vorgänger sind `i` und `j` vertauscht; mit
 `pred[j].append(i)` erhält man genau den Vorgänger.
 Die beiden Funktionen, die aus den Vorrangbeziehungen die Nachfolger und
-Vorgänger erzeugen, werden vom Experiment Runner und vom RPW-Löser aufgerufen.
+Vorgänger erzeugen, werden vom Experiment Runner und vom RPW-Solver aufgerufen.
 Sie erhalten die Vorrangbeziehungen und geben daraus die Nachfolger und
 Vorgänger zurück.
 
 
 \newpage
 \section{Startlösungen} 
-\subsection{RPW-Löser mit Suche über c}
+\subsection{RPW-Solver mit Suche über c}
 Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
 ihrer direkten und indirekten Nachfolger.
@@ -303,7 +303,7 @@ Die Funktion Positional Weight List durchläuft eine Liste von Aufgaben, ruft
 für jede Aufgabe die Funktion Positional Weight auf, um deren Positionsgewicht
 zu berechnen, und speichert es unter dieser Aufgabe im Dictionary der
 Positionsgewichte, das anschließend zurückgegeben wird.
-Die Funktion Positional Weight List wird vom RPW-Löser aufgerufen, der die
+Die Funktion Positional Weight List wird vom RPW-Solver aufgerufen, der die
 Bearbeitungszeiten aus der Instanz und die von der Konvertierungsfunktion
 erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
 
@@ -328,7 +328,7 @@ Assignment C, die den jeweiligen Wert als Eingabe erhält, um eine Liste von
 Stationen zu erzeugen. Die erste Zuordnung, die die Anzahl der verfügbaren
 Stationen nicht überschreitet, wird zusammen mit dem Wert c zurückgegeben, mit
 dem sie erzeugt ist.
-Der RPW-Löser ruft Solve SALBP-2 mit $m$, der Prioritätsliste, den
+Der RPW-Solver ruft Solve SALBP-2 mit $m$, der Prioritätsliste, den
 Bearbeitungszeiten und den Vorgängern auf. Solve SALBP-2 ruft Task Assignment C
 mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
@@ -348,16 +348,16 @@ mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \end{lstlisting}
 
-Die Funktion RPW-Löser verbindet alle zuvor genannten Funktionen und wendet sie
+Die Funktion RPW-Solver verbindet alle zuvor genannten Funktionen und wendet sie
 der Reihe nach an. Sie holt die Bearbeitungszeiten und Vorrangbeziehungen aus
 der Instanz, wandelt die Vorrangbeziehungen in Nachfolger und Vorgänger um,
 berechnet dann die Positionsgewichte und sortiert sie absteigend, um eine
 Rangfolge zu erstellen. Anschließend ruft sie Solve SALBP-2 mit der
 Prioritätsliste auf, was die voroptimierte Lösung liefert, die dann als
 Startlösung zurückgegeben wird.
-Der Experiment Runner ruft den RPW-Löser mit der Instanz und $m$ auf.
+Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Funktion RPW-Löser (rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Funktion RPW-Solver (rpw\_solver.py)]
     FUNCTION RPW_SOLVER(instance, m)
     INPUT:  Instance object: instance, number of stations m.
     OUTPUT: initial solution (c, assignments)
@@ -385,17 +385,17 @@ Der Experiment Runner ruft den RPW-Löser mit der Instanz und $m$ auf.
 \newpage
 \subsection{Zufallsstart}
 
-Der Random-Löser baut eine zulässige Startlösung auf, ignoriert dabei jedoch
+Der Random-Solver baut eine zulässige Startlösung auf, ignoriert dabei jedoch
 vollständig das Positionsgewicht der Aufgaben. Das Experiment verwendet sie als
 schlechtere Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
 Gerüst der Funktion.
-Auch die Funktion des Random-Lösers wird vom Experiment Runner aufgerufen. Sie
+Auch die Funktion des Random-Solvers wird vom Experiment Runner aufgerufen. Sie
 erhält die Vorgänger vom Konverter, die Bearbeitungszeiten aus der Instanz und
 die Anzahl der Stationen $m$. Während der tatsächliche Code einen Seed
 verwendet, um die Läufe wiederholbar zu machen, lässt der Pseudocode diesen
 bewusst weg.
-Der Random-Löser ruft Random Order mit den Aufgaben und Vorgängern auf. Die
-Funktion Assign Random Station wird vom Random-Löser aufgerufen, der die
+Der Random-Solver ruft Random Order mit den Aufgaben und Vorgängern auf. Die
+Funktion Assign Random Station wird vom Random-Solver aufgerufen, der die
 Reihenfolge, die Vorgänger und die Anzahl der Stationen $m$ übergibt. Sie gibt
 eine Zuordnung der Aufgaben zu den Stationen als Dictionary zurück.
 \\\\
@@ -503,7 +503,7 @@ noch nicht zugeordnet sind, sondern erst später folgen. Wenn eine dieser
 Aufgaben an der Reihe ist, erhält sie selbst eine Station, beginnend bei dieser
 Station. So werden die Vorrangbeziehungen nie verletzt, das Ergebnis ist also
 zulässig. Außerdem ist später bei SA eine Unterscheidung zu treffen: Im
-Random-Löser genügt es, dass hi immer m - 1 ist, da die Nachfolger noch nicht
+Random-Solver genügt es, dass hi immer m - 1 ist, da die Nachfolger noch nicht
 zugeordnet sind. In SA sind sie jedoch bereits zugeordnet, daher darf eine
 Aufgabe nicht hinter einen Nachfolger verschoben werden.
 \\\\
@@ -512,7 +512,7 @@ die Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugeordnet, würden folglich die Vorrangbeziehungen fast nie passen, was zu
 Komplikationen während SA führt.
 \\\\
-Für jede Station erzeugt der Random-Löser eine leere Liste und fügt die Liste
+Für jede Station erzeugt der Random-Solver eine leere Liste und fügt die Liste
 den Stationen hinzu. Jede Aufgabe wird in die Liste ihrer zugeordneten Station
 eingetragen. Dann ruft er die Zielfunktion auf und gibt die größte Stationslast
 als Wert c zurück.
@@ -644,7 +644,7 @@ OUTPUT: neighbor or none
 \end{lstlisting}
 Die Zielfunktion berechnet die Stationslast jeder Station, wobei die größte
 Last c ist.
-Der Random-Löser und Simulated Annealing rufen Objective mit der Zuordnung und
+Der Random-Solver und Simulated Annealing rufen Objective mit der Zuordnung und
 den Bearbeitungszeiten auf, und die Funktion gibt c zurück.
 \begin{lstlisting}[language=Pseudocode, caption=Funktion OBJECTIVE (sa\_solver.py)]
 FUNCTION OBJECTIVE(assignment, tasktimes)
@@ -735,7 +735,7 @@ Gesamtlösung jedoch nicht.
 Ein Beispiellauf ist T, das in 225 Schritten von 100 auf 0,001 fällt.
 Multipliziert mit 100 Versuchen ergibt dies 22.500 Schritte.
 Einige Punkte sind zu beachten, weil die Implementierung ein ähnliches Detail
-wie der Random-Löser hat. Wenn SA nicht zuerst die verfügbaren Stationen
+wie der Random-Solver hat. Wenn SA nicht zuerst die verfügbaren Stationen
 zwischen lo und hi berechnet, gehen viele Versuche verloren, wenn SA zufällige
 Stationen wählt, bei denen unbekannt ist, ob sie überhaupt für eine zulässige
 Lösung gültig sind.
@@ -758,7 +758,7 @@ ziellos umherwandert.
 \section{Versuchsablauf}
 \subsection{experiment\_runner}
 Die Software verwendet die Komponente experiment\_runner, um das Experiment
-tatsächlich durchzuführen, indem sie die Löser nacheinander aufruft und ihre
+tatsächlich durchzuführen, indem sie die Solver nacheinander aufruft und ihre
 Ergebnisse sammelt. Die Komponente ist so gestaltet, dass sie über den
 Benchmark iterieren und das Experiment in einer Schleife durchführen kann,
 während die Komponente pipeline\_controller sie einmal aufruft. Wichtig ist die
