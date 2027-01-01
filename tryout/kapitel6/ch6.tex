@@ -4,13 +4,15 @@ Ziel, die Taktzeit $c$ zu minimieren.
 \\\\
 Die Frage ist, ob die Güte der Startlösung einen großen Einfluss auf das
 Ergebnis von Simulated Annealing hat. Sie ergibt sich aus den Befunden von
-\cite[Abschn.~5.3.2--5.3.3]{scholl2006} zur selben Frage bei der Tabu-Suche,
+\cite[Abschn.~5.3.2--5.3.3]{scholl2006} zur selben Frage bei der Tabu-Suche
+[für SALBP-2],
 und die Ergebnisse stützen deren Aussagen weiter.
 \\\\
 Das Experiment verwendet 525 Instanzen mit n=50 Aufgaben, m=7 Stationen und
 einen Random Seed von 42. Der RPW-Start führt in 325 Fällen zu einem besseren,
 in 164 Fällen zu einem schlechteren und in 36 Fällen zu einem gleichen
 Ergebnis. Die mittlere Differenz beträgt 0,33\,\% zugunsten des RPW-Starts.
+[Ein zweiter Lauf mit Seed 1 bestätigt das mit einer mittleren Differenz von 0,28\,\%.]
 RPW hat zu Beginn einen großen Vorsprung, aber SA holt größtenteils auf, sodass
 nur ein kleiner Vorteil bleibt.
 \\\\
@@ -40,7 +42,9 @@ Unabhängig davon können auch größere Instanzen betrachtet werden.]
 Lösungen nicht so unausgewogen ausfallen. Bisher erhalten die letzten beiden Stationen
 den Großteil der Aufgaben. Da die Station mit der höchsten Last die Taktzeit bestimmt,
 ist diese sehr hoch (Abschnitt~\ref{sec:result}). Es gibt viele andere zufällige
-Startlösungen. Werden auch solche betrachtet, können die Ergebnisse anders ausfallen.]
+Startlösungen. Werden auch solche betrachtet, können die Ergebnisse anders ausfallen.
+Auch SA kann erweitert werden, indem neben Shifts auch Swaps verwendet werden. Dadurch
+gibt es mehr Möglichkeiten, die Lasten zwischen den Stationen auszugleichen.]
 
 \vspace{\baselineskip}
 [Der] Automobilbau ist kaum behandelt. [Eine reale Fertigungslinie im Automobilbau
