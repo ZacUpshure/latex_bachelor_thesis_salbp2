@@ -890,10 +890,14 @@ die untere Schranke nicht in das Experiment einbezogen ist.
 Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
 nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
 selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
-Aufrufe mit den Funktionsnamen aus dem Code.] Die
-Abbildungen~\ref{fig:calls_rpw}, \ref{fig:calls_random}
-und~\ref{fig:calls_sa} zeigen die Aufrufe innerhalb der drei Verfahren. Eine
-Funktion, die eingerückt unter einer anderen steht, wird von dieser aufgerufen.
+Aufrufe mit den Funktionsnamen aus dem Code. Eine Funktion, die eingerückt unter einer
+anderen steht, wird von dieser aufgerufen.]
+\\\\
+{[}Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
+Die Namen in Großbuchstaben sind die Funktionen aus dem Pseudocode. Ein Kasten ist eine
+Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
+Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
+die Temperatur, und die nächsten 100 Versuche beginnen.]
 \begin{figure}[htbp]
   \centering
 \begin{minipage}[c]{0.70\linewidth}\centering
@@ -990,59 +994,65 @@ Funktion, die eingerückt unter einer anderen steht, wird von dieser aufgerufen.
 \end{figure}
 \begin{figure}[htbp]
   \centering
-\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
-  \node (n0) at (0.00,0.00) {rpw\_solver};
-  \node (n1) at (0.90,-0.48) {convert\_successors};
-  \draw ([xshift=3mm]n0.south west) |- (n1.west);
-  \node (n2) at (0.90,-0.96) {convert\_predeccessor};
-  \draw ([xshift=3mm]n0.south west) |- (n2.west);
-  \node (n3) at (0.90,-1.44) {rpw\_all};
-  \draw ([xshift=3mm]n0.south west) |- (n3.west);
-  \node (n4) at (1.80,-1.92) {rpw};
-  \draw ([xshift=3mm]n3.south west) |- (n4.west);
-  \node (n5) at (2.70,-2.40) {iterative\_dfs};
-  \draw ([xshift=3mm]n4.south west) |- (n5.west);
-  \node (n6) at (0.90,-2.88) {custom\_sort};
-  \draw ([xshift=3mm]n0.south west) |- (n6.west);
-  \node (n7) at (0.90,-3.36) {solve\_salbp2};
-  \draw ([xshift=3mm]n0.south west) |- (n7.west);
-  \node (n8) at (1.80,-3.84) {task\_assignment\_c};
-  \draw ([xshift=3mm]n7.south west) |- (n8.west);
-\end{tikzpicture}
-  \caption[Aufrufe im RPW Solver]{Aufrufe im RPW Solver (KI-generiert, \ki{K22})}
-  \label{fig:calls_rpw}
-\end{figure}
-\begin{figure}[htbp]
-  \centering
-\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
-  \node (n0) at (0.00,0.00) {random\_solver};
-  \node (n1) at (0.90,-0.48) {create\_tasks};
-  \draw ([xshift=3mm]n0.south west) |- (n1.west);
-  \node (n2) at (0.90,-0.96) {random\_order};
-  \draw ([xshift=3mm]n0.south west) |- (n2.west);
-  \node (n3) at (0.90,-1.44) {assign\_random\_stations};
-  \draw ([xshift=3mm]n0.south west) |- (n3.west);
-  \node (n4) at (0.90,-1.92) {objective};
-  \draw ([xshift=3mm]n0.south west) |- (n4.west);
-\end{tikzpicture}
-  \caption[Aufrufe im Zufallsstart]{Aufrufe im Zufallsstart (KI-generiert, \ki{K22})}
-  \label{fig:calls_random}
-\end{figure}
-\begin{figure}[htbp]
-  \centering
-\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
-  \node (n0) at (0.00,0.00) {simulated\_annealing};
-  \node (n1) at (0.90,-0.48) {is\_feasible};
-  \draw ([xshift=3mm]n0.south west) |- (n1.west);
-  \node (n2) at (0.90,-0.96) {objective};
-  \draw ([xshift=3mm]n0.south west) |- (n2.west);
-  \node (n3) at (0.90,-1.44) {shift\_neighbor};
-  \draw ([xshift=3mm]n0.south west) |- (n3.west);
-  \node (n4) at (1.80,-1.92) {bounds};
-  \draw ([xshift=3mm]n3.south west) |- (n4.west);
-\end{tikzpicture}
-  \caption[Aufrufe in Simulated Annealing]{Aufrufe in Simulated Annealing (KI-generiert, \ki{K22})}
-  \label{fig:calls_sa}
+\resizebox{\linewidth}{!}{%
+% Sequenzdiagramm: RPW Solver, Random Solver und SA Solver im Experiment Runner
+% TikZ-Code KI-generiert (Claude) nach Handskizzen des Autors vom 31.12.2026 und 01.01.2027
+\begin{tikzpicture}[
+    kopf/.style   = {draw, thick, align=center, font=\footnotesize, fill=white,
+                     minimum width=1.9cm, minimum height=0.95cm},
+    linie/.style  = {dashed, black!60},
+    aufruf/.style = {-{Stealth[length=2.2mm]}, thick},
+    antwort/.style= {-{Stealth[length=2.2mm]}, thick, dashed},
+    txt/.style    = {font=\scriptsize, align=center, fill=white, inner sep=1.5pt},
+    selbst/.style = {font=\scriptsize, align=left, anchor=west, fill=white, inner sep=1.5pt},
+    titel/.style  = {font=\scriptsize\itshape, align=left, anchor=north west, fill=white,
+                     draw, inner sep=2pt},
+  ]
+  \foreach \n/\x/\t in {er/0/Experiment\\Runner, rp/3.2/RPW\\Solver, ra/6.2/Random\\Solver,
+                        sa/9.3/SA\\Solver} {
+    \node[kopf] (\n) at (\x,0) {\t};
+    \draw[linie] (\n.south) -- (\x,-17.9);
+  }
+  \newcommand{\selbstaufruf}[3]{%
+    \draw[aufruf] (#1,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
+    \node[selbst] at ($(#1,#2)+(0.52,-0.2)$) {#3};}
+
+  % RPW
+  \draw[aufruf] (0,-1.1) -- node[txt, above] {Eingabe: Instanz, $m$} (3.2,-1.1);
+  \selbstaufruf{3.2}{-1.35}{Bearbeitungszeiten und Vorrang-\\ beziehungen aus der Instanz holen}
+  \selbstaufruf{3.2}{-2.15}{Vorgänger und Nachfolger\\ aus den Vorrangbeziehungen bilden}
+  \selbstaufruf{3.2}{-2.95}{Positionsgewichte berechnen\\ (POSITIONAL\_WEIGHT\_LIST)}
+  \selbstaufruf{3.2}{-3.75}{Aufgaben absteigend sortieren:\\ Prioritätsliste}
+  \selbstaufruf{3.2}{-4.55}{Startlösung erzeugen\\ (SOLVE\_SALBP2)}
+  \draw[antwort] (3.2,-5.3) -- node[txt, above] {Rückgabe:\\ $c$, RPW-Startlösung} (0,-5.3);
+
+  % Zufall
+  \draw[aufruf] (0,-6.1) -- node[txt, above] {Eingabe: Vorgänger, Bearbeitungszeiten, $m$, Seed} (6.2,-6.1);
+  \selbstaufruf{6.2}{-6.35}{Liste der Aufgaben erstellen}
+  \selbstaufruf{6.2}{-7.15}{zufällige Reihenfolge bilden\\ (RANDOM\_ORDER)}
+  \selbstaufruf{6.2}{-7.95}{zufällige Stationen zuordnen\\ (ASSIGN\_RANDOM\_STATION)}
+  \selbstaufruf{6.2}{-8.75}{leere Liste für jede der\\ $m$ Stationen anlegen}
+  \selbstaufruf{6.2}{-9.55}{Aufgaben eintragen,\\ $c$ berechnen (OBJECTIVE)}
+  \draw[antwort] (6.2,-10.3) -- node[txt, above] {Rückgabe: $c$, Zufallsstartlösung} (0,-10.3);
+
+  % SA
+  \draw[aufruf] (0,-11.1) -- node[txt, above]
+    {Eingabe: Startlösung, Zielfunktion, Vorgänger, Nachfolger, $m$} (9.3,-11.1);
+  \node[txt, font=\scriptsize\itshape, below] at (4.65,-11.15)
+    {(einmal mit RPW-Startlösung, einmal mit Zufallsstartlösung)};
+  \selbstaufruf{9.3}{-11.35}{Startlösung prüfen (IS\_FEASIBLE),\\ bewerten (OBJECTIVE)\\ und als beste speichern}
+  \draw[thick] (8.6,-12.25) rectangle (14.0,-16.85);
+  \node[titel] at (8.6,-12.25) {Schleife: solange Temperatur $> 0{,}001$};
+  \draw[thick] (8.8,-12.85) rectangle (13.8,-15.95);
+  \node[titel] at (8.8,-12.85) {Schleife: 100 Versuche je Temperatur};
+  \selbstaufruf{9.3}{-13.85}{Nachbarlösung durch\\ Verschieben einer Aufgabe\\ (SHIFT\_NEIGHBOR),\\ bewerten (OBJECTIVE)}
+  \selbstaufruf{9.3}{-15.1}{über Annahme entscheiden,\\ ggf. Bestwert aktualisieren}
+  \selbstaufruf{9.3}{-16.2}{Temperatur um 5\,\% senken}
+  \draw[antwort] (9.3,-17.5) -- node[txt, above] {Rückgabe: beste Zuordnung und Taktzeit} (0,-17.5);
+\end{tikzpicture}}
+  \caption[Ablauf in den drei Solvern]{[Ablauf im RPW Solver, Random Solver und SA Solver für eine
+  Instanz (Skizze des Autors, TikZ-Code KI-generiert)]}
+  \label{fig:calls_solver}
 \end{figure}
 
 \section{Herausforderungen}
