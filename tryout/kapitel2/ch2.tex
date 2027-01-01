@@ -255,11 +255,14 @@ Worten beschriebenen Definition, formal \cite[Tab.~8]{scholl2006}:
 \[
   \text{Positionsgewicht } pw_j = t_j + \sum_{h \in F_j^*} t_h 
 \] 
-RPW kann SALBP-2 nicht direkt lösen, weil RPW Aufgaben nach Positionsgewicht,
-auf Stationen zuordnet bis c voll ist. Dafür muss aber c bekannt sein. 
-Das Ergebnis von RPW entspricht SALBP-1 (Minimierung der Stationsanzahl $m$ bei gegebenem $c$,
+RPW kann SALBP-2 nicht direkt lösen, weil RPW Aufgaben nach Positionsgewicht
+auf Stationen zuordnet, bis $c$ voll ist. Dafür muss aber $c$ bekannt sein.
+[RPW ist damit ein Verfahren für SALBP-1] (Minimierung der Stationsanzahl $m$ bei gegebenem $c$,
 siehe Tabelle \ref{tab:klassifizierung_salbp}).
-Bei SALBP-F sind alle Parameter bekannt und es wird nur gefragt ob eine Lösung existiert in
+[RPW gehört bei Scholl und Becker zu den heuristischen Konstruktionsverfahren
+\cite[Abschn.~5.1]{scholl2006}. Die Lösung, die RPW findet, ist deshalb nur eine heuristische
+Lösung und keine gesichert optimale Lösung.]
+Bei SALBP-F sind alle Parameter bekannt und es wird nur gefragt, ob eine Lösung existiert, in
 der die Vorrangbeziehungen eingehalten sind und $\text{max}_k t(S_k) \leq c$ gilt \cite[Abschn.~4.2.1]{scholl2006}.
 Scholl und Becker weisen darauf hin, dass Suchverfahren die 
 für SALBP-1 gedacht sind, mithilfe von geeigneten SALBP-F Instanzen und
