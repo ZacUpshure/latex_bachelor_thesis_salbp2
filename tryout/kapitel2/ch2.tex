@@ -227,18 +227,19 @@ kleineren Nummer zuerst gewählt. Station 1 hat A und B, also $4+2 = 6$. C würd
 weil $6+3 > 7$ ist. Station 2 kann nur noch C aufnehmen[, weil D mit $3+5 > 7$ nicht mehr passt]. Und Station 3 bekommt dann D. 
 \ki[TMB5-ZXS4-NOQK-Y7DL]{K01}
 \\\\
-Es ist wichtig zu unterscheiden, zwischen der Prioritätsregel und dem Konstruktionsschema
-Die Prioritätsregel sagt wie die Prioritätswerte berechnet werden. Das kann RPW sein z.B.
-Das Konstruktionsschema sagt wie mit diesen Prioritätswerten eine Lösung gebaut wird. 
-Das bedeutet dass RPW mit verschiedenen Schemata verwendet werden kann \cite[Abschn.~5.1.1]{scholl2006}. 
-Scholl und Becker erwähnen "'station-oriented"' und "'task-oriented"'  
+Es ist wichtig, zwischen der Prioritätsregel und dem Konstruktionsschema zu unterscheiden.
+Die Prioritätsregel sagt, wie die Prioritätswerte berechnet werden. Das kann z.\,B. RPW sein.
+Das Konstruktionsschema sagt, wie mit diesen Prioritätswerten eine Lösung gebaut wird.
+Das bedeutet, dass RPW mit verschiedenen Schemata verwendet werden kann \cite[Abschn.~5.1.1]{scholl2006}.
+Scholl und Becker erwähnen "'station-oriented"' und "'task-oriented"'
 als die zwei relevanten Konstruktionsschemata für Verfahren, die
-prioritätsregelbasiert sind \cite[Abschn.~5.1.1]{scholl2006}. Nach denselben Autoren wird in beiden Konstruktionsschemata die Reihenfolge nach der Priorität sortiert aber das stationsorientierte 
-Schema füllt immer nur eine Station zur selben Zeit während die anderen Stationen 
-für die Zuordnung geschlossen sind, bis die nächste Station k+1 für die 
-Zuordnung belegt wird. Das aufgabenorientierte Schema ordnet auch die Aufgaben 
-der Stationen zu, jedoch sind dabei mehrere Stationen zur selben Zeit geöffnet, 
-zur Belegung. Dann könnte auch eine Aufgabe noch zu einer späteren Station zugewiesen werden \cite[Abschn.~5.1.1]{scholl2006}.
+prioritätsregelbasiert sind \cite[Abschn.~5.1.1]{scholl2006}. Nach denselben Autoren wird in beiden Konstruktionsschemata die Reihenfolge nach der Priorität sortiert, aber das stationsorientierte
+Schema füllt immer nur eine Station zur selben Zeit, während die anderen Stationen
+für die Zuordnung geschlossen sind, bis die nächste Station $k+1$ für die
+Zuordnung belegt wird. Das aufgabenorientierte Schema ordnet auch die Aufgaben
+den Stationen zu, jedoch sind dabei mehrere Stationen zur selben Zeit geöffnet.
+[Die Aufgabe mit der höchsten Priorität kommt dann in die früheste Station, in die sie
+passt.] \cite[Abschn.~5.1.1]{scholl2006}
 Das stationsorientierte Schema wird verwendet, weil es einfach zu
 implementieren ist. Nach Scholl und Becker liefert es in Rechenexperimenten im Allgemeinen
 bessere Ergebnisse als das aufgabenorientierte Schema, auch wenn keines der
