@@ -66,16 +66,23 @@ sein muss, bevor die Aufgabe $a_j$ beginnen kann. Ist die Beziehung unmittelbar
 vorgegeben, ist $a_j$ ein direkter Nachfolger von $a_h$. Ergibt sie sich erst
 über eine Kette von Beziehungen, ist $a_j$ ein indirekter Nachfolger von $a_h$.
 Alle Stationen $s_1,\dots,s_m$ sind gleich ausgestattet, sodass jede Station
-jede Aufgabe ausführen kann. [Jedes Werkstück durchläuft die Stationen der Reihe
-nach: Für alle $k < l$ werden seine Aufgaben in Station $s_k$ vor seinen Aufgaben
-in Station $s_l$ ausgeführt.] [Der Index $j$ steht in dieser Arbeit für eine Aufgabe
+jede Aufgabe ausführen kann. [Der Index $j$ steht in dieser Arbeit für eine Aufgabe
 und läuft von $1$ bis $n$, geschrieben $j=1,\dots,n$. Der Index $k$ steht für eine
 Station und läuft von $1$ bis $m$, geschrieben $k=1,\dots,m$. Die Anzahlen $n$ und
 $m$ hängen von der jeweiligen Instanz ab. Diese Schreibweise folgt Scholl und
-Becker~\cite[Abschn.~2]{scholl2006}.] Eine 
+Becker~\cite[Abschn.~2]{scholl2006}.]
+
+[Jedes Werkstück durchläuft die Stationen der Reihe nach, von $s_1$ bis $s_m$. Werden
+zwei Stationen verglichen, steht $l$ für die zweite Station. Die Schreibweise $k < l$
+bedeutet, dass die Nummer $k$ kleiner ist als die Nummer $l$, Station $s_k$ kommt also
+vor Station $s_l$. Dann werden die Aufgaben in $s_k$ vor den Aufgaben in $s_l$
+ausgeführt. Ist zum Beispiel $k = 1$ und $l = 3$, werden die Aufgaben in Station 1 vor
+den Aufgaben in Station 3 ausgeführt.]
+
+Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
 $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate. 
-Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt (Exakte Verfahren \& MIP Modell).
+Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt~\ref{sec:exact_methods}.
 \\
 Ein Fahrrad wird an drei Stationen montiert; der Rahmen kommt zuerst.
 \\
@@ -475,6 +482,7 @@ Ergebnis nicht sehr wichtig ist~\cite[Abschn.~5.3.2]{scholl2006}. Ob das auch f�
 gilt, untersucht diese Arbeit.]
 
 \section{Exakte Verfahren \& MIP Modell}
+\label{sec:exact_methods}
 
 SALBP-F ist ein NP-vollständiges Zulässigkeitsproblem \cite[Abschn.~2]{scholl2006}. 
 Daraus folgt, dass Optimierungsverfahren die mehrere SALBP-F Instanzen 
