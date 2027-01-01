@@ -83,6 +83,178 @@ Algorithmen enthalten, etwa für den SA-Algorithmus oder die Tiefensuche. Der
 Pseudocode ist vom Autor erstellt. Er ist eine vereinfachte Darstellung einer
 Implementierung, die bewusst einige technische Details auslässt; er zeigt eine
 konzeptionelle Umsetzung des Codes.
+\section{Ablauf der Software}
+\label{sec:calls}
+[Dieser Abschnitt gibt einen Überblick über den Ablauf, bevor die einzelnen Teile erklärt
+werden. Abbildung~\ref{fig:calls_overview} zeigt links den Ablauf eines Laufs als Sequenzdiagramm. Die
+Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
+nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
+selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
+Aufrufe mit den Funktionsnamen aus dem Code. Eine Funktion, die eingerückt unter einer
+anderen steht, wird von dieser aufgerufen.]
+\begin{figure}[htbp]
+  \centering
+\begin{minipage}[c]{0.70\linewidth}\centering
+\resizebox{\linewidth}{!}{%
+% Sequenzdiagramm: Ablauf eines Laufs
+% TikZ-Code KI-generiert (Claude) nach Handskizze des Autors vom 31.12.2026
+\begin{tikzpicture}[x=0.92cm,
+    kopf/.style   = {draw, thick, align=center, font=\footnotesize, fill=white,
+                     minimum width=1.9cm, minimum height=0.95cm},
+    linie/.style  = {dashed, black!60},
+    aufruf/.style = {-{Stealth[length=2.2mm]}, thick},
+    antwort/.style= {-{Stealth[length=2.2mm]}, thick, dashed},
+    txt/.style    = {font=\scriptsize, align=center, fill=white, inner sep=1.5pt},
+    selbst/.style = {font=\scriptsize, align=left, anchor=west, fill=white, inner sep=1.5pt},
+  ]
+  % Köpfe und Lebenslinien
+  \foreach \n/\x/\t in {ma/0/main, pc/2.5/Pipeline\\Controller, pf/5.4/Parse\\Folder,
+                        er/8.1/Experiment\\Runner, ej/11.2/Evaluation\\Job, ex/14.0/Export} {
+    \node[kopf] (\n) at (\x,0) {\t};
+    \draw[linie] (\n.south) -- (\x,-13.0);
+  }
+  \node[draw, font=\scriptsize, align=center, above=0.45cm of er] (hin)
+    {hier laufen RPW,\\ Zufallsstart und SA};
+  \draw[-{Stealth[length=1.8mm]}] (hin) -- (er);
+
+  % Aufruf auf sich selbst: \selbst{x}{y}{Text}
+  \newcommand{\selbstaufruf}[3]{%
+    \draw[aufruf] (#1,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
+    \node[selbst] at ($(#1,#2)+(0.52,-0.2)$) {#3};}
+
+  \draw[aufruf]  (0,-1.1)   -- node[txt, above] {startet Pipeline} (2.5,-1.1);
+
+  \draw[aufruf]  (2.5,-2.1) -- node[txt, above] {Eingabe:\\ Pfad zum Ordner} (5.4,-2.1);
+  \selbstaufruf{5.4}{-2.4}{parse für\\ jede Datei}
+  \draw[antwort] (5.4,-3.6) -- node[txt, above] {Rückgabe:\\ Liste der Instanzen} (2.5,-3.6);
+
+  \draw[aufruf]  (2.5,-4.5) -- node[txt, above] {Eingabe: Liste der Instanzen, $m$, Seed} (8.1,-4.5);
+  \selbstaufruf{8.1}{-4.8}{Startlösungen\\ erzeugen}
+  \selbstaufruf{8.1}{-5.6}{SA mit beiden\\ Startlösungen}
+  \selbstaufruf{8.1}{-6.4}{Ergebnisse\\ prüfen}
+  \node[selbst, font=\scriptsize\itshape] at (8.62,-7.1) {(für jede Instanz)};
+  \draw[antwort] (8.1,-7.5) -- node[txt, above] {Rückgabe: Ergebnisse} (2.5,-7.5);
+
+  \draw[aufruf]  (2.5,-8.3) -- node[txt, above, pos=0.32] {Eingabe: Ergebnisse} (11.2,-8.3);
+  \selbstaufruf{11.2}{-8.6}{beide Einträge\\ einer Instanz\\ in eine Zeile}
+  \draw[antwort] (11.2,-9.4) -- node[txt, above, pos=0.68] {Rückgabe: Zeilen} (2.5,-9.4);
+  \draw[aufruf]  (2.5,-10.1) -- node[txt, above, pos=0.32] {Eingabe: Zeilen} (11.2,-10.1);
+  \selbstaufruf{11.2}{-10.4}{besser, gleich und\\ schlechter zählen}
+  \draw[antwort] (11.2,-11.1) -- node[txt, above, pos=0.68] {Rückgabe: Zusammenfassung} (2.5,-11.1);
+
+  \draw[aufruf]  (2.5,-11.9) -- node[txt, above, pos=0.31] {Eingabe: Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.9);
+  \draw[aufruf] (14.0,-12.2) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
+  \node[selbst, anchor=east, align=right] at (13.48,-12.4) {als CSV- und JSON-\\ Dateien speichern};
+\end{tikzpicture}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
+  \node (n0) at (0.00,0.00) {main};
+  \node (n1) at (0.90,-0.48) {parse\_folder};
+  \draw ([xshift=3mm]n0.south west) |- (n1.west);
+  \node (n2) at (1.80,-0.96) {parse};
+  \draw ([xshift=3mm]n1.south west) |- (n2.west);
+  \node (n3) at (0.90,-1.44) {run\_experiment};
+  \draw ([xshift=3mm]n0.south west) |- (n3.west);
+  \node (n4) at (1.80,-1.92) {rpw\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n4.west);
+  \node (n5) at (1.80,-2.40) {random\_solver};
+  \draw ([xshift=3mm]n3.south west) |- (n5.west);
+  \node (n6) at (1.80,-2.88) {list\_to\_dict};
+  \draw ([xshift=3mm]n3.south west) |- (n6.west);
+  \node (n7) at (1.80,-3.36) {simulated\_annealing};
+  \draw ([xshift=3mm]n3.south west) |- (n7.west);
+  \node (n8) at (1.80,-3.84) {dict\_to\_list};
+  \draw ([xshift=3mm]n3.south west) |- (n8.west);
+  \node (n9) at (1.80,-4.32) {is\_valid};
+  \draw ([xshift=3mm]n3.south west) |- (n9.west);
+  \node (n10) at (0.90,-4.80) {per\_instance};
+  \draw ([xshift=3mm]n0.south west) |- (n10.west);
+  \node (n11) at (0.90,-5.28) {summary};
+  \draw ([xshift=3mm]n0.south west) |- (n11.west);
+  \node (n12) at (0.90,-5.76) {export\_all};
+  \draw ([xshift=3mm]n0.south west) |- (n12.west);
+  \node (n13) at (1.80,-6.24) {save\_csv};
+  \draw ([xshift=3mm]n12.south west) |- (n13.west);
+  \node (n14) at (1.80,-6.72) {save\_json};
+  \draw ([xshift=3mm]n12.south west) |- (n14.west);
+\end{tikzpicture}}
+\end{minipage}
+  \caption[Ablauf eines Laufs]{[Ablauf eines Laufs. Links: Sequenzdiagramm
+  (Skizze des Autors, TikZ-Code KI-generiert). Rechts: Aufrufe der Funktionen
+  (KI-generiert, \ki{K22})]}
+  \label{fig:calls_overview}
+\end{figure}
+\FloatBarrier
+[Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
+Die Namen in Großbuchstaben sind Funktionen, die in den folgenden
+Abschnitten als Pseudocode erklärt werden. Ein Kasten ist eine
+Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
+Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
+die Temperatur, und die nächsten 100 Versuche beginnen.]
+\begin{figure}[htbp]
+  \centering
+\resizebox{0.70\linewidth}{!}{%
+% Sequenzdiagramm: RPW Solver, Random Solver und SA Solver im Experiment Runner
+% TikZ-Code KI-generiert (Claude) nach Handskizzen des Autors vom 31.12.2026 und 01.01.2027
+\begin{tikzpicture}[
+    kopf/.style   = {draw, thick, align=center, font=\footnotesize, fill=white,
+                     minimum width=1.9cm, minimum height=0.95cm},
+    linie/.style  = {dashed, black!60},
+    aufruf/.style = {-{Stealth[length=2.2mm]}, thick},
+    antwort/.style= {-{Stealth[length=2.2mm]}, thick, dashed},
+    txt/.style    = {font=\scriptsize, align=center, fill=white, inner sep=1.5pt},
+    selbst/.style = {font=\scriptsize, align=left, anchor=west, fill=white, inner sep=1.5pt},
+    titel/.style  = {font=\scriptsize\itshape, align=left, anchor=north west, fill=white,
+                     draw, inner sep=2pt},
+  ]
+  \foreach \n/\x/\t in {er/0/Experiment\\Runner, rp/3.2/RPW\\Solver, ra/6.2/Random\\Solver,
+                        sa/9.3/SA\\Solver} {
+    \node[kopf] (\n) at (\x,0) {\t};
+    \draw[linie] (\n.south) -- (\x,-17.9);
+  }
+  \newcommand{\selbstaufruf}[3]{%
+    \draw[aufruf] (#1,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
+    \node[selbst] at ($(#1,#2)+(0.52,-0.2)$) {#3};}
+
+  % RPW
+  \draw[aufruf] (0,-1.1) -- node[txt, above] {Eingabe: Instanz, $m$} (3.2,-1.1);
+  \selbstaufruf{3.2}{-1.35}{Bearbeitungszeiten und Vorrang-\\ beziehungen aus der Instanz holen}
+  \selbstaufruf{3.2}{-2.15}{Vorgänger und Nachfolger\\ aus den Vorrangbeziehungen bilden}
+  \selbstaufruf{3.2}{-2.95}{Positionsgewichte berechnen\\ (POSITIONAL\_WEIGHT\_LIST)}
+  \selbstaufruf{3.2}{-3.75}{Aufgaben absteigend sortieren:\\ Prioritätsliste}
+  \selbstaufruf{3.2}{-4.55}{Startlösung erzeugen\\ (SOLVE\_SALBP2)}
+  \draw[antwort] (3.2,-5.3) -- node[txt, above] {Rückgabe:\\ $c$, RPW-Startlösung} (0,-5.3);
+
+  % Zufall
+  \draw[aufruf] (0,-6.1) -- node[txt, above] {Eingabe: Vorgänger, Bearbeitungszeiten, $m$, Seed} (6.2,-6.1);
+  \selbstaufruf{6.2}{-6.35}{Liste der Aufgaben erstellen}
+  \selbstaufruf{6.2}{-7.15}{zufällige Reihenfolge bilden\\ (RANDOM\_ORDER)}
+  \selbstaufruf{6.2}{-7.95}{zufällige Stationen zuordnen\\ (ASSIGN\_RANDOM\_STATION)}
+  \selbstaufruf{6.2}{-8.75}{leere Liste für jede der\\ $m$ Stationen anlegen}
+  \selbstaufruf{6.2}{-9.55}{Aufgaben eintragen,\\ $c$ berechnen (OBJECTIVE)}
+  \draw[antwort] (6.2,-10.3) -- node[txt, above] {Rückgabe: $c$, Zufallsstartlösung} (0,-10.3);
+
+  % SA
+  \draw[aufruf] (0,-11.1) -- node[txt, above]
+    {Eingabe: Startlösung, Zielfunktion, Vorgänger, Nachfolger, $m$} (9.3,-11.1);
+  \node[txt, font=\scriptsize\itshape, below] at (4.65,-11.15)
+    {(einmal mit RPW-Startlösung, einmal mit Zufallsstartlösung)};
+  \selbstaufruf{9.3}{-11.35}{Startlösung prüfen (IS\_FEASIBLE),\\ bewerten (OBJECTIVE)\\ und als beste speichern}
+  \draw[thick] (8.6,-12.25) rectangle (14.0,-16.85);
+  \node[titel] at (8.6,-12.25) {Schleife: solange Temperatur $> 0{,}001$};
+  \draw[thick] (8.8,-12.85) rectangle (13.8,-15.95);
+  \node[titel] at (8.8,-12.85) {Schleife: 100 Versuche je Temperatur};
+  \selbstaufruf{9.3}{-13.85}{Nachbarlösung durch\\ Verschieben einer Aufgabe\\ (SHIFT\_NEIGHBOR),\\ bewerten (OBJECTIVE)}
+  \selbstaufruf{9.3}{-15.1}{über Annahme entscheiden,\\ ggf. Bestwert aktualisieren}
+  \selbstaufruf{9.3}{-16.2}{Temperatur um 5\,\% senken}
+  \draw[antwort] (9.3,-17.5) -- node[txt, above] {Rückgabe: beste Zuordnung und Taktzeit} (0,-17.5);
+\end{tikzpicture}}
+  \caption[Ablauf in den drei Solvern]{[Ablauf im RPW Solver, Random Solver und SA Solver für eine
+  Instanz (Skizze des Autors, TikZ-Code KI-generiert)]}
+  \label{fig:calls_solver}
+\end{figure}
 \newpage
 \section{Parser \& Instanz Klasse}  
 Die Bearbeitungszeiten werden als Dictionary und die Vorrangbeziehungen als
@@ -868,7 +1040,7 @@ festgelegt, bedeutet besser eine kürzere Taktzeit.
 \\\\
 In jeder Instanz werden die Ergebnisse von c aus SA mit RPW- und mit
 zufälliger Startlösung nebeneinander verglichen.
-\newpage
+\\\\
 Wie oben erwähnt, zählt die Auswertung, wie oft die RPW-basierte Lösung besser,
 gleich oder schlechter ist, und berechnet die mittlere prozentuale Differenz.
 Ist zum Beispiel c\_random = 1100 und c\_rpw = 1045, so ist RPW in diesem Fall
@@ -883,177 +1055,6 @@ bei der keine Kombination die untere Schranke erreicht. [Der Abstand zu $LC$ zei
 also nicht sicher, wie weit eine Lösung vom tatsächlichen Optimum entfernt ist.]
 Das ist auch der Grund, warum
 die untere Schranke nicht in das Experiment einbezogen ist.
-
-\section{Aufrufdiagramme}
-\label{sec:calls}
-[Abbildung~\ref{fig:calls_overview} zeigt links den Ablauf eines Laufs als Sequenzdiagramm. Die
-Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
-nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
-selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
-Aufrufe mit den Funktionsnamen aus dem Code. Eine Funktion, die eingerückt unter einer
-anderen steht, wird von dieser aufgerufen.]
-\begin{figure}[htbp]
-  \centering
-\begin{minipage}[c]{0.70\linewidth}\centering
-\resizebox{\linewidth}{!}{%
-% Sequenzdiagramm: Ablauf eines Laufs
-% TikZ-Code KI-generiert (Claude) nach Handskizze des Autors vom 31.12.2026
-\begin{tikzpicture}[x=0.92cm,
-    kopf/.style   = {draw, thick, align=center, font=\footnotesize, fill=white,
-                     minimum width=1.9cm, minimum height=0.95cm},
-    linie/.style  = {dashed, black!60},
-    aufruf/.style = {-{Stealth[length=2.2mm]}, thick},
-    antwort/.style= {-{Stealth[length=2.2mm]}, thick, dashed},
-    txt/.style    = {font=\scriptsize, align=center, fill=white, inner sep=1.5pt},
-    selbst/.style = {font=\scriptsize, align=left, anchor=west, fill=white, inner sep=1.5pt},
-  ]
-  % Köpfe und Lebenslinien
-  \foreach \n/\x/\t in {ma/0/main, pc/2.5/Pipeline\\Controller, pf/5.4/Parse\\Folder,
-                        er/8.1/Experiment\\Runner, ej/11.2/Evaluation\\Job, ex/14.0/Export} {
-    \node[kopf] (\n) at (\x,0) {\t};
-    \draw[linie] (\n.south) -- (\x,-13.0);
-  }
-  \node[draw, font=\scriptsize, align=center, above=0.45cm of er] (hin)
-    {hier laufen RPW,\\ Zufallsstart und SA};
-  \draw[-{Stealth[length=1.8mm]}] (hin) -- (er);
-
-  % Aufruf auf sich selbst: \selbst{x}{y}{Text}
-  \newcommand{\selbstaufruf}[3]{%
-    \draw[aufruf] (#1,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
-    \node[selbst] at ($(#1,#2)+(0.52,-0.2)$) {#3};}
-
-  \draw[aufruf]  (0,-1.1)   -- node[txt, above] {startet Pipeline} (2.5,-1.1);
-
-  \draw[aufruf]  (2.5,-2.1) -- node[txt, above] {Eingabe:\\ Pfad zum Ordner} (5.4,-2.1);
-  \selbstaufruf{5.4}{-2.4}{parse für\\ jede Datei}
-  \draw[antwort] (5.4,-3.6) -- node[txt, above] {Rückgabe:\\ Liste der Instanzen} (2.5,-3.6);
-
-  \draw[aufruf]  (2.5,-4.5) -- node[txt, above] {Eingabe: Liste der Instanzen, $m$, Seed} (8.1,-4.5);
-  \selbstaufruf{8.1}{-4.8}{Startlösungen\\ erzeugen}
-  \selbstaufruf{8.1}{-5.6}{SA mit beiden\\ Startlösungen}
-  \selbstaufruf{8.1}{-6.4}{Ergebnisse\\ prüfen}
-  \node[selbst, font=\scriptsize\itshape] at (8.62,-7.1) {(für jede Instanz)};
-  \draw[antwort] (8.1,-7.5) -- node[txt, above] {Rückgabe: Ergebnisse} (2.5,-7.5);
-
-  \draw[aufruf]  (2.5,-8.3) -- node[txt, above, pos=0.32] {Eingabe: Ergebnisse} (11.2,-8.3);
-  \selbstaufruf{11.2}{-8.6}{beide Einträge\\ einer Instanz\\ in eine Zeile}
-  \draw[antwort] (11.2,-9.4) -- node[txt, above, pos=0.68] {Rückgabe: Zeilen} (2.5,-9.4);
-  \draw[aufruf]  (2.5,-10.1) -- node[txt, above, pos=0.32] {Eingabe: Zeilen} (11.2,-10.1);
-  \selbstaufruf{11.2}{-10.4}{besser, gleich und\\ schlechter zählen}
-  \draw[antwort] (11.2,-11.1) -- node[txt, above, pos=0.68] {Rückgabe: Zusammenfassung} (2.5,-11.1);
-
-  \draw[aufruf]  (2.5,-11.9) -- node[txt, above, pos=0.31] {Eingabe: Zeilen, Zusammenfassung, Ergebnisse} (14.0,-11.9);
-  \draw[aufruf] (14.0,-12.2) -- ++(-0.45,0) -- ++(0,-0.4) -- ++(0.45,0);
-  \node[selbst, anchor=east, align=right] at (13.48,-12.4) {als CSV- und JSON-\\ Dateien speichern};
-\end{tikzpicture}}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.27\linewidth}\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize, anchor=west, inner sep=1.5pt}]
-  \node (n0) at (0.00,0.00) {main};
-  \node (n1) at (0.90,-0.48) {parse\_folder};
-  \draw ([xshift=3mm]n0.south west) |- (n1.west);
-  \node (n2) at (1.80,-0.96) {parse};
-  \draw ([xshift=3mm]n1.south west) |- (n2.west);
-  \node (n3) at (0.90,-1.44) {run\_experiment};
-  \draw ([xshift=3mm]n0.south west) |- (n3.west);
-  \node (n4) at (1.80,-1.92) {rpw\_solver};
-  \draw ([xshift=3mm]n3.south west) |- (n4.west);
-  \node (n5) at (1.80,-2.40) {random\_solver};
-  \draw ([xshift=3mm]n3.south west) |- (n5.west);
-  \node (n6) at (1.80,-2.88) {list\_to\_dict};
-  \draw ([xshift=3mm]n3.south west) |- (n6.west);
-  \node (n7) at (1.80,-3.36) {simulated\_annealing};
-  \draw ([xshift=3mm]n3.south west) |- (n7.west);
-  \node (n8) at (1.80,-3.84) {dict\_to\_list};
-  \draw ([xshift=3mm]n3.south west) |- (n8.west);
-  \node (n9) at (1.80,-4.32) {is\_valid};
-  \draw ([xshift=3mm]n3.south west) |- (n9.west);
-  \node (n10) at (0.90,-4.80) {per\_instance};
-  \draw ([xshift=3mm]n0.south west) |- (n10.west);
-  \node (n11) at (0.90,-5.28) {summary};
-  \draw ([xshift=3mm]n0.south west) |- (n11.west);
-  \node (n12) at (0.90,-5.76) {export\_all};
-  \draw ([xshift=3mm]n0.south west) |- (n12.west);
-  \node (n13) at (1.80,-6.24) {save\_csv};
-  \draw ([xshift=3mm]n12.south west) |- (n13.west);
-  \node (n14) at (1.80,-6.72) {save\_json};
-  \draw ([xshift=3mm]n12.south west) |- (n14.west);
-\end{tikzpicture}}
-\end{minipage}
-  \caption[Ablauf eines Laufs]{[Ablauf eines Laufs. Links: Sequenzdiagramm
-  (Skizze des Autors, TikZ-Code KI-generiert). Rechts: Aufrufe der Funktionen
-  (KI-generiert, \ki{K22})]}
-  \label{fig:calls_overview}
-\end{figure}
-\FloatBarrier
-[Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
-Die Namen in Großbuchstaben sind die Funktionen aus dem Pseudocode. Ein Kasten ist eine
-Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
-Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
-die Temperatur, und die nächsten 100 Versuche beginnen.]
-\begin{figure}[htbp]
-  \centering
-\resizebox{0.70\linewidth}{!}{%
-% Sequenzdiagramm: RPW Solver, Random Solver und SA Solver im Experiment Runner
-% TikZ-Code KI-generiert (Claude) nach Handskizzen des Autors vom 31.12.2026 und 01.01.2027
-\begin{tikzpicture}[
-    kopf/.style   = {draw, thick, align=center, font=\footnotesize, fill=white,
-                     minimum width=1.9cm, minimum height=0.95cm},
-    linie/.style  = {dashed, black!60},
-    aufruf/.style = {-{Stealth[length=2.2mm]}, thick},
-    antwort/.style= {-{Stealth[length=2.2mm]}, thick, dashed},
-    txt/.style    = {font=\scriptsize, align=center, fill=white, inner sep=1.5pt},
-    selbst/.style = {font=\scriptsize, align=left, anchor=west, fill=white, inner sep=1.5pt},
-    titel/.style  = {font=\scriptsize\itshape, align=left, anchor=north west, fill=white,
-                     draw, inner sep=2pt},
-  ]
-  \foreach \n/\x/\t in {er/0/Experiment\\Runner, rp/3.2/RPW\\Solver, ra/6.2/Random\\Solver,
-                        sa/9.3/SA\\Solver} {
-    \node[kopf] (\n) at (\x,0) {\t};
-    \draw[linie] (\n.south) -- (\x,-17.9);
-  }
-  \newcommand{\selbstaufruf}[3]{%
-    \draw[aufruf] (#1,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
-    \node[selbst] at ($(#1,#2)+(0.52,-0.2)$) {#3};}
-
-  % RPW
-  \draw[aufruf] (0,-1.1) -- node[txt, above] {Eingabe: Instanz, $m$} (3.2,-1.1);
-  \selbstaufruf{3.2}{-1.35}{Bearbeitungszeiten und Vorrang-\\ beziehungen aus der Instanz holen}
-  \selbstaufruf{3.2}{-2.15}{Vorgänger und Nachfolger\\ aus den Vorrangbeziehungen bilden}
-  \selbstaufruf{3.2}{-2.95}{Positionsgewichte berechnen\\ (POSITIONAL\_WEIGHT\_LIST)}
-  \selbstaufruf{3.2}{-3.75}{Aufgaben absteigend sortieren:\\ Prioritätsliste}
-  \selbstaufruf{3.2}{-4.55}{Startlösung erzeugen\\ (SOLVE\_SALBP2)}
-  \draw[antwort] (3.2,-5.3) -- node[txt, above] {Rückgabe:\\ $c$, RPW-Startlösung} (0,-5.3);
-
-  % Zufall
-  \draw[aufruf] (0,-6.1) -- node[txt, above] {Eingabe: Vorgänger, Bearbeitungszeiten, $m$, Seed} (6.2,-6.1);
-  \selbstaufruf{6.2}{-6.35}{Liste der Aufgaben erstellen}
-  \selbstaufruf{6.2}{-7.15}{zufällige Reihenfolge bilden\\ (RANDOM\_ORDER)}
-  \selbstaufruf{6.2}{-7.95}{zufällige Stationen zuordnen\\ (ASSIGN\_RANDOM\_STATION)}
-  \selbstaufruf{6.2}{-8.75}{leere Liste für jede der\\ $m$ Stationen anlegen}
-  \selbstaufruf{6.2}{-9.55}{Aufgaben eintragen,\\ $c$ berechnen (OBJECTIVE)}
-  \draw[antwort] (6.2,-10.3) -- node[txt, above] {Rückgabe: $c$, Zufallsstartlösung} (0,-10.3);
-
-  % SA
-  \draw[aufruf] (0,-11.1) -- node[txt, above]
-    {Eingabe: Startlösung, Zielfunktion, Vorgänger, Nachfolger, $m$} (9.3,-11.1);
-  \node[txt, font=\scriptsize\itshape, below] at (4.65,-11.15)
-    {(einmal mit RPW-Startlösung, einmal mit Zufallsstartlösung)};
-  \selbstaufruf{9.3}{-11.35}{Startlösung prüfen (IS\_FEASIBLE),\\ bewerten (OBJECTIVE)\\ und als beste speichern}
-  \draw[thick] (8.6,-12.25) rectangle (14.0,-16.85);
-  \node[titel] at (8.6,-12.25) {Schleife: solange Temperatur $> 0{,}001$};
-  \draw[thick] (8.8,-12.85) rectangle (13.8,-15.95);
-  \node[titel] at (8.8,-12.85) {Schleife: 100 Versuche je Temperatur};
-  \selbstaufruf{9.3}{-13.85}{Nachbarlösung durch\\ Verschieben einer Aufgabe\\ (SHIFT\_NEIGHBOR),\\ bewerten (OBJECTIVE)}
-  \selbstaufruf{9.3}{-15.1}{über Annahme entscheiden,\\ ggf. Bestwert aktualisieren}
-  \selbstaufruf{9.3}{-16.2}{Temperatur um 5\,\% senken}
-  \draw[antwort] (9.3,-17.5) -- node[txt, above] {Rückgabe: beste Zuordnung und Taktzeit} (0,-17.5);
-\end{tikzpicture}}
-  \caption[Ablauf in den drei Solvern]{[Ablauf im RPW Solver, Random Solver und SA Solver für eine
-  Instanz (Skizze des Autors, TikZ-Code KI-generiert)]}
-  \label{fig:calls_solver}
-\end{figure}
 
 \section{Herausforderungen}
 \label{sec:challenges}
