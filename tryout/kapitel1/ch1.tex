@@ -41,7 +41,10 @@ SALBP-1 minimiert dagegen die Anzahl der Stationen. Der Automobilbau wird im Aus
 noch einmal aufgegriffen.
 
 SALBP-2 ist ein NP-schweres Problem~\cite[Abschn.~2]{scholl2006}, daher können exakte Verfahren bei großen
-Instanzen nicht in angemessener Zeit angewendet werden. Der Stand der Technik
+Instanzen nicht in angemessener Zeit angewendet werden.
+[Deshalb werden in dieser Arbeit Heuristiken verwendet. Eine Heuristik ist ein
+Verfahren, das in kurzer Zeit eine gute Lösung findet, aber nicht garantiert, dass
+es die beste ist~\cite[S.~870]{johnson1989}.] Der Stand der Technik
 umfasst verschiedene heuristische sowie exakte Verfahren für diese
 [Unterklasse der Assembly-Line-Balancing-Probleme (ALB-Probleme)].
 
@@ -60,10 +63,12 @@ Simulated Annealing (SA) im Vergleich zu einer zufälligen Startlösung, bei
 gleicher Anzahl von Schritten?
 \end{quote}
 
-RPW ist eine Konstruktionsheuristik, die eine gute Startlösung aufbaut. SA ist
-eine Metaheuristik, die eine gegebene Lösung schrittweise verändert, um sie zu
-verbessern. [Das Experiment ist der Vergleich von RPW-Start und Zufallsstart über
-alle 525 Instanzen.] [Ein Solver ist ein Softwarebaustein, der ein Verfahren implementiert
+[In dieser Arbeit werden zwei Arten von Heuristiken verwendet. Eine
+Konstruktionsheuristik baut eine Lösung von Grund auf, hier RPW. Eine Metaheuristik
+geht von einer vorhandenen Lösung aus und verändert sie schrittweise, um eine
+bessere zu finden, hier SA.] [Das Experiment ist der Vergleich von RPW-Start und Zufallsstart über
+alle 525 Instanzen.] [Eine Instanz ist im Kontext dieser Arbeit ein Testbeispiel mit
+Aufgaben, ihren Bearbeitungszeiten und Vorrangbeziehungen.] [Ein Solver ist ein Softwarebaustein, der ein Verfahren implementiert
 und für eine Instanz eine Lösung berechnet.] Ein Solver für Mixed-Integer-Programmierung (MIP) ist als exakte
 Referenz implementiert, wird jedoch wegen seiner Laufzeit im Experiment nicht
 verwendet. [Untersucht wird keine reale Automobilfertigungslinie, sondern das
