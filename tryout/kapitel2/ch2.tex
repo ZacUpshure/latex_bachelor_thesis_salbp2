@@ -134,9 +134,10 @@ verteilt sind. Die Pfeile stehen für die Vorrangbeziehungen.]
   \caption{[Beispiel für SALBP-2: Montage eines Fahrrads an drei Stationen]}
   \label{fig:salbp2_example}
 \end{figure}
-Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 10 = \underline{30s} $ und einer
-Arbeitslast, die sich aus den Bearbeitungszeiten in
-Tabelle~\ref{tab:bearbeitungszeit_beispiel} ergibt:
+[Im Beispiel ist die Taktzeit mit $c = 10\,$s vorgegeben. Mit dieser Zuordnung wären
+auch $9\,$s möglich, weil die größte Stationszeit $9\,$s beträgt.] Die Durchlaufzeit
+beträgt $m \cdot c = 3 \cdot 10 = \underline{30s}$.
+Tabelle~\ref{tab:bearbeitungszeit_beispiel} zeigt die Bearbeitungszeiten der Aufgaben.
 \begin{table}[htbp]
   \centering
   \caption{Bearbeitungszeit pro Aufgabe}
@@ -150,11 +151,11 @@ Tabelle~\ref{tab:bearbeitungszeit_beispiel} ergibt:
   \end{tabular}
 \end{table}
 \\
-mit $\sum t_j = 5+3+4+6+2+4 = \underline{24s}$ und einer Leerzeit 
-$m \cdot c - \sum t_j = 30s - 24s = \underline{6s}$. 
-Somit ist der Bandwirkungsgrad: $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s} = \underline{0,8 = 80\% }$.
-Wobei $100\%$ bedeutet, keine Leerzeit.\\
-Untere Schranke: $\max\bigl\{ \max_j t_j,\ \bigl\lceil \frac{\sum t_j}{m} \bigr\rceil \bigr\} = \max\{6, 8\} = \underline{8}$\\
+Ihre Summe ist $\sum t_j = 5+3+4+6+2+4 = \underline{24s}$. Die Leerzeit beträgt
+$m \cdot c - \sum t_j = 30s - 24s = \underline{6s}$.
+Somit ist der Bandwirkungsgrad $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s} = \underline{0{,}8 = 80\,\%}$.
+[Bei $100\,\%$ gäbe es keine Leerzeit.]\\
+Die untere Schranke ist $\max\bigl\{ \max_j t_j,\ \bigl\lceil \frac{\sum t_j}{m} \bigr\rceil \bigr\} = \max\{6, 8\} = \underline{8s}$.\\
 \ki[1LE3-HO8K-SU6R-D14D]{K03}
 
 [Der Titel dieser Arbeit nennt die Durchlaufzeit, minimiert wird aber die Taktzeit. Beide
