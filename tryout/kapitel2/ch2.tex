@@ -197,11 +197,14 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
 \section{Ranked Positional Weight - RPW }
 RPW stammt von Helgeson und Birnie~\cite{helgeson1961} und ist eine prioritätsregelbasierte
 Konstruktionsheuristik. Diese Verfahren nutzen die Prioritätswerte, die für die Aufgaben
-aufgrund der Bearbeitungszeit und den Vorrangbeziehungen berechnet werden. 
-Beim RPW ist der Zahlenwert der einer Aufgabe zugeordnet wird die jeweils eigene 
+aufgrund der Bearbeitungszeit und der Vorrangbeziehungen berechnet werden.
+Beim RPW ist der Zahlenwert, der einer Aufgabe zugeordnet wird, die jeweils eigene
 Bearbeitungszeit, addiert mit den Bearbeitungszeiten aller direkten und indirekten Nachfolger dieser Aufgabe~\cite{helgeson1961}.
-Somit bekommt eine Aufgabe die viel Arbeit zu verrichten hat einen entsprechend höheren
-Wert zugewiesen. Die Aufgaben werden nach monoton nicht steigenden Prioritätswerten
+[Eine Aufgabe bekommt also einen hohen Wert, wenn sie selbst lange dauert oder wenn nach
+ihr noch viel Arbeit folgt. In Abbildung~\ref{fig:salbp2_example} hat Aufgabe B zum
+Beispiel den Wert $3 + 6 + 4 = 13$, weil nach ihr noch D und F folgen. Aufgabe D dauert
+zwar länger, hat aber nur den Wert $6 + 4 = 10$.]
+Die Aufgaben werden nach monoton nicht steigenden Prioritätswerten
 sortiert, jeder Wert ist also kleiner oder gleich dem Wert des Vorgängers
 in der Liste. Also $p1 \geq p2 \geq p3 \dots$. Bei einer strikt fallenden
 Folge wären gleiche Werte verboten. Daher wird auch "'nicht steigend"' statt "'fallend"' verwendet.
