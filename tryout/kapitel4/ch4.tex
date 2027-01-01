@@ -1,6 +1,23 @@
 \chapter{Implementierung}
 
+[Dieses Kapitel zeigt, wie die Software für das Experiment umgesetzt ist. Es geht vom
+großen Überblick zu den einzelnen Funktionen.
+\\\\
+Zuerst erklärt Abschnitt~\ref{sec:impl_pseudocode} den Pseudocode, also in welcher Form und
+mit welchen Konventionen die Codeausschnitte geschrieben sind. Danach gibt
+Abschnitt~\ref{sec:overview} eine allgemeine Übersicht der technischen Realisierung.
+Abschnitt~\ref{sec:calls} zeigt den Ablauf der Software in zwei Diagrammen. So ist bekannt,
+welcher Teil wann aufgerufen wird, bevor die Teile einzeln behandelt werden.
+\\\\
+Erst dann folgen die Codeausschnitte, in der Reihenfolge, in der die Software sie
+braucht: das Einlesen der Instanzen (Abschnitt~\ref{sec:impl_parser}), die beiden
+Startlösungen (Abschnitt~\ref{sec:impl_start}) und ihre Verbesserung durch Simulated
+Annealing (Abschnitt~\ref{sec:impl_sa}). Abschnitt~\ref{sec:impl_experiment} beschreibt,
+wie das Experiment diese Teile nacheinander ausführt und die Ergebnisse auswertet. Zum Schluss nennt
+Abschnitt~\ref{sec:challenges} die Herausforderungen der Implementierung.]
+
 \section{Pseudocode}
+\label{sec:impl_pseudocode}
 [Im Folgenden werden die Algorithmen des Experiments anhand von Python-ähnlichem
 Pseudocode erklärt. Die Erklärung ist top-down aufgebaut: Zuerst wird der gesamte
 Algorithmus gezeigt, danach die einzelnen Funktionen. Zu jedem Pseudocode wird die
@@ -256,7 +273,8 @@ die Temperatur, und die nächsten 100 Versuche beginnen.]
   \label{fig:calls_solver}
 \end{figure}
 \newpage
-\section{Parser \& Instanz Klasse}  
+\section{Parser \& Instanz Klasse}
+\label{sec:impl_parser}
 Die Bearbeitungszeiten werden als Dictionary und die Vorrangbeziehungen als
 Liste von Tupeln gespeichert. Jede Aufgabe hat eine Zeit, kann aber viele
 Vorrangbeziehungen haben. Die Liste wird später in Adjazenzlisten für die
@@ -383,7 +401,8 @@ Vorgänger zurück.
 
 % lange Funktionsnamen nicht über den Rand laufen lassen (nur 4.4 und 4.5)
 \emergencystretch=3em
-\section{Startlösungen} 
+\section{Startlösungen}
+\label{sec:impl_start}
 \subsection{RPW-Solver mit Suche über c}
 Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
@@ -761,6 +780,7 @@ bestimmt jedoch die Taktzeit; deshalb verursachen einige dieser zufällig
 belegten Stationen sehr hohe Werte von c.
 \newpage
 \section{Simulated Annealing}
+\label{sec:impl_sa}
 \label{sec:sa_impl}
 
 SA verschiebt immer wieder eine Aufgabe in eine andere Station; wenn sich das
@@ -1010,6 +1030,7 @@ ziellos umherwandert.
 \par\emergencystretch=0pt
 \newpage
 \section{Versuchsablauf}
+\label{sec:impl_experiment}
 \subsection{experiment\_runner}
 Die Software verwendet die Komponente experiment\_runner, um das Experiment
 tatsächlich durchzuführen, indem sie die Solver nacheinander aufruft und ihre
