@@ -204,12 +204,12 @@ Bearbeitungszeit, addiert mit den Bearbeitungszeiten aller direkten und indirekt
 ihr noch viel Arbeit folgt. In Abbildung~\ref{fig:salbp2_example} hat Aufgabe B zum
 Beispiel den Wert $3 + 6 + 4 = 13$, weil nach ihr noch D und F folgen. Aufgabe D dauert
 zwar länger, hat aber nur den Wert $6 + 4 = 10$.]
-Die Aufgaben werden nach monoton nicht steigenden Prioritätswerten
-sortiert, jeder Wert ist also kleiner oder gleich dem Wert des Vorgängers
-in der Liste. Also $p1 \geq p2 \geq p3 \dots$. Bei einer strikt fallenden
-Folge wären gleiche Werte verboten. Daher wird auch "'nicht steigend"' statt "'fallend"' verwendet.
-Um Gleichstände zu beachten. Das wird gemacht um die Prioritätsliste zu ermitteln. 
-Das ist die Reihenfolge in der die Aufgaben abgearbeitet werden. Nach Scholl und Becker werden dabei die Stationen nacheinander belegt, wobei
+[Die Aufgaben werden nach ihrem Wert sortiert, vom höchsten zum niedrigsten. Haben zwei
+Aufgaben denselben Wert, stehen sie direkt hintereinander. Deshalb heißt die Sortierung
+"'nicht steigend"' und nicht "'fallend"': Der nächste Wert ist kleiner oder gleich groß.
+Das Ergebnis ist die Prioritätsliste. Sie gibt die Reihenfolge vor, in der die Aufgaben
+abgearbeitet werden. Für Abbildung~\ref{fig:salbp2_example} lautet sie A, C, B, D, E, F.]
+Nach Scholl und Becker werden dabei die Stationen nacheinander belegt, wobei
 jeweils die erste Aufgabe der Liste, die noch in die Restzeit der Station
 passt, zugeordnet wird und die nächste Station belegt wird, sobald keine
 Aufgabe mehr passt \cite[Abschn.~5.1.1]{scholl2006}.
