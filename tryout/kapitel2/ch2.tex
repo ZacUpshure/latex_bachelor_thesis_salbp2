@@ -173,25 +173,22 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
 
 \begin{table}[htbp]
   \centering
-  \caption{Notationen von SALBP}
+  \caption[Notationen von SALBP]{Notationen von SALBP [nach \cite[Tab.~2]{scholl2006}]}
   \label{tab:notation_salbp}
   \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
     \toprule
     Notation  & Bezeichnung (eng.)       & Bezeichnung (de.)                        \\
     \midrule
     $n$   & Number of tasks; index $j=1,\dots,n$ & Anzahl der Aufgaben \\
-    $V$   & Set of tasks; $V = \{a_1,\dots,a_n\}$ & Menge der Aufgaben \\
     $m$   & Number of stations $s_1,\dots,s_m$; index $k=1,\dots,m$ & Anzahl der Stationen \\
     $c$, $c^*$   & Cycle time, Optimal cycle time & Taktzeit, optimale Taktzeit  \\
     $LC$, $UC$   & Lower bound, Upper bound on $c$ & Untergrenze, Obergrenze für $c$  \\
     $E$   & Line efficiency & Bandwirkungsgrad  \\
     $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit einer Aufgabe  \\
-    $t_{min}$, $t_{max}$, $\sum t$   & Minimal, maximal, total tasktime & Minimale, maximale, gesamte Bearbeitungszeit \\
-    $p_j$   & Station requirement of task $j$; $p_j = \frac{t_j}{c}$ & Stationsanforderung für Aufgabe $j$  \\
+    $\sum t_j$   & Total tasktime & Gesamte Bearbeitungszeit \\
     $P_j$, $P_j^*$ & Set of direct (all) predecessors of task $j$ & Menge der direkten (aller) Vorgänger von $j$ \\
     $F_j$, $F_j^*$ & Set of direct (all) followers of task $j$ & Menge der direkten (aller) Nachfolger von $j$ \\
     $S_k$, $t(S_k)$   & Station load, station time of station $k$ & Stationsauslastung, Stationszeit von Station $k$  \\
-    $I_k$   & Idle time of station $k$ & Leerlaufzeit der Station $k$ \\
     \bottomrule
   \end{tabular}
 \end{table}
