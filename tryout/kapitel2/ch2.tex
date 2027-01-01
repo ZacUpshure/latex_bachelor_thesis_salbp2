@@ -279,18 +279,20 @@ Wenn das Ergebnis $> m$ ist, wird keine zulässige Lösung gefunden.
 Das Lösen von SALBP-F wird mit verschiedenen Testwerten wiederholt,
 die aus dem Intervall [LC, UC] genommen werden \cite[Abschn.~4.2.1]{scholl2006}.
 Dabei ist LC die untere Schranke, also das Maximum aus der größten
-Bearbeitungszeit und der aufgerundeten durchschnittlichen Stationslast \cite[Abschn.~4.1]{scholl2006}, und
-$UC = 2LC$ die obere Schranke. Das Ergebnis für 
-SALBP-2 ist das kleinste c aus dem Intervall, für das RPW das 
-mit höchstens m Stationen funktioniert \cite[Abschn.~5.1.3]{scholl2006}. Dieses kleinste c,
-stellt eine obere Schranke für $c^*$ dar. Spätestens bei $c = UC = 2LC$ findet
-das stationsorientierte Verfahren immer eine Lösung mit höchstens $m$ Stationen,
-weil je zwei aufeinanderfolgende Stationen zusammen mehr als $c$ belegen.
-[Sonst hätte die erste Aufgabe der nächsten Station noch in die vorherige gepasst.
-Mit diesem Argument beweist Johnson beim Bin Packing die Schranke für das
-Verfahren Next Fit \cite[S.~24]{johnson1973}. Übertragen auf SALBP-2 mit $c = 2LC$
-hätten $m+1$ Stationen zusammen eine Last von mehr als $m \cdot LC$. Die Summe aller
-Bearbeitungszeiten ist aber höchstens $m \cdot LC$, also reichen $m$ Stationen.]
+Bearbeitungszeit und der aufgerundeten durchschnittlichen Stationslast \cite[Abschn.~4.1]{scholl2006}.
+[Als obere Schranke wird wie bei Ritt und Costa $UC = 2LC$ verwendet \cite[Abschn.~5.1]{ritt2018}.]
+Das Ergebnis für SALBP-2 ist das kleinste $c$ aus dem Intervall, für das RPW
+mit höchstens $m$ Stationen funktioniert \cite[Abschn.~5.1.3]{scholl2006}. Dieses kleinste $c$
+stellt eine obere Schranke für [die optimale Taktzeit] $c^*$ dar[, das heißt, die optimale
+Taktzeit ist höchstens so groß, kann aber auch kleiner sein].
+[Bei $c = 2LC$ findet RPW immer eine Lösung mit höchstens $m$ Stationen.
+Eine neue Station wird nur geöffnet, wenn die nächste Aufgabe nicht mehr in die aktuelle
+Station passt. Zwei aufeinanderfolgende Stationen haben deshalb zusammen immer eine Last
+von mehr als $c$, also mehr als $2LC$. Im Durchschnitt ist das mehr als $LC$ pro Station.
+Bei $m+1$ Stationen wäre die gesamte Last damit größer als $m \cdot LC$. Die Summe aller
+Bearbeitungszeiten ist aber höchstens $m \cdot LC$, also reichen $m$ Stationen.
+Mit demselben Argument beweist Johnson beim Bin Packing die Schranke für das
+Verfahren Next Fit \cite[S.~24]{johnson1973}.]
 Diese Zuordnung 
 der Aufgaben zu den Stationen, die RPW für das kleinste zulässige c liefert, ist die Startlösung die in dem Experiment mit einer zufälligen Lösung
 verglichen wird.  
