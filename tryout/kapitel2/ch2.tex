@@ -264,13 +264,15 @@ siehe Tabelle \ref{tab:klassifizierung_salbp}).
 Lösung und keine gesichert optimale Lösung.]
 Bei SALBP-F sind alle Parameter bekannt und es wird nur gefragt, ob eine Lösung existiert, in
 der die Vorrangbeziehungen eingehalten sind und $\text{max}_k t(S_k) \leq c$ gilt \cite[Abschn.~4.2.1]{scholl2006}.
-Scholl und Becker weisen darauf hin, dass Suchverfahren die 
-für SALBP-1 gedacht sind, mithilfe von geeigneten SALBP-F Instanzen und
-dem iterativen Lösen dieser Instanzen, heuristische Lösungen für SALBP-2 oder
-SALBP-E erhalten werden können \cite[Abschn.~5.1.3]{scholl2006}.
-Eine SALBP-F Instanz die zu SALBP-2 passt ist eine Instanz die die gleichen
-Parameter haben und nur für c ein Testwert eingesetzt wird und dann die 
-Zulässigkeit prüft. Auf diese Instanz wird das RPW Verfahren angewendet.
+Scholl und Becker weisen darauf hin, dass [mit Verfahren, die für SALBP-1 gedacht sind,]
+durch das iterative Lösen von geeigneten SALBP-F-Instanzen heuristische Lösungen für SALBP-2
+oder SALBP-E erhalten werden können \cite[Abschn.~5.1.3]{scholl2006}.
+Eine SALBP-F-Instanz, die zu SALBP-2 passt, ist eine Instanz, die die gleichen
+Parameter hat. Nur für $c$ wird ein Testwert eingesetzt und dann die
+Zulässigkeit geprüft. Auf diese Instanz wird das RPW-Verfahren angewendet.
+[Für das Beispiel oben mit $m = 2$ Stationen heißt das: Bei $c = 7$ braucht RPW drei Stationen,
+also ist der Testwert zu klein. Bei $c = 8$ reichen zwei Stationen, nämlich A und B in
+Station 1 und C und D in Station 2.]
 Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl,
 wenn das Ergebnis $\leq m$ ist, dann wird eine zulässige Lösung gefunden. 
 Wenn das Ergebnis $> m$ ist, wird keine zulässige Lösung gefunden.
