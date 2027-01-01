@@ -25,7 +25,7 @@ Algorithmus gezeigt, danach die einzelnen Funktionen. Zu jedem Pseudocode wird d
 zugehörige Datei aus dem Experiment genannt.]
 
 Tabelle~\ref{tab:pseudocode_overview} zeigt die verwendete Pseudocode-Notation,
-und das Beispiel veranschaulicht sie.
+und das Beispiel (Listing~\ref{lst:pseudo_example}) veranschaulicht sie.
 
 \begin{table}[htbp]
   \centering
@@ -47,7 +47,7 @@ und das Beispiel veranschaulicht sie.
   \end{tabular}
 \end{table}
 
-\begin{lstlisting}[language=Pseudocode, caption=Beispiel für Pseudocode]
+\begin{lstlisting}[language=Pseudocode, caption=Beispiel für Pseudocode, label=lst:pseudo_example]
 FUNCTION LARGEST_VALUE(L)
 INPUT: non-empty list of numbers L
 OUTPUT: largest number within L
@@ -277,10 +277,10 @@ die Temperatur, und die nächsten 100 Versuche beginnen.]
 \section{Parser \& Instanz Klasse}
 \label{sec:impl_parser}
 Die Bearbeitungszeiten werden als Dictionary und die Vorrangbeziehungen als
-Liste von Tupeln gespeichert. Jede Aufgabe hat eine Zeit, kann aber viele
+Liste von Tupeln gespeichert (Listing~\ref{lst:instance_class}). Jede Aufgabe hat eine Zeit, kann aber viele
 Vorrangbeziehungen haben. Die Liste wird später in Adjazenzlisten für die
 Nachfolger und Vorgänger umgewandelt.
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode Klasse Instanz (Python-Code siehe instance\_class.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode Klasse Instanz (Python-Code siehe instance\_class.py), label=lst:instance_class]
 CLASS Instance:
     FUNCTION CONSTRUCTOR(name, n, tasktimes, precedences)
     INPUT: name of the instance as a string: name,
@@ -294,13 +294,13 @@ CLASS Instance:
 \end{lstlisting}
 
 
-Das Listing zeigt das Format des Otto-Benchmarks~\cite{otto2013}; ``\ldots''
+Listing~\ref{lst:instance_format} zeigt das Format des Otto-Benchmarks~\cite{otto2013}; ``\ldots''
 kennzeichnet ausgelassene Zeilen. Die Abschnitte sind Anzahl der Aufgaben,
 Bearbeitungszeiten und Vorrangbeziehungen. Eine Zeile der Bearbeitungszeiten
 enthält die Aufgabennummer und ihre Zeit, und die Zeile ``1,33'' bedeutet, dass
 Aufgabe 1 vor Aufgabe 33 liegt.
 
-\begin{lstlisting}[language=Python, caption=Format einer Instanz]
+\begin{lstlisting}[language=Python, caption=Format einer Instanz, label=lst:instance_format]
 <number of tasks>
 50
 ...
@@ -330,7 +330,7 @@ Aufgabe 1 vor Aufgabe 33 liegt.
 \newpage
 Beim Einlesen der Datei in den Parser kann die Datei als
 Textdatei behandelt werden. Die Überschriften sind mit den Zeichen "'<"' und
-"'>"' markiert. Der Parser iteriert zeilenweise über die Datei, aber die Daten
+"'>"' markiert. Der Parser (Listing~\ref{lst:parse}) iteriert zeilenweise über die Datei, aber die Daten
 liegen in jedem Abschnitt in einem anderen Format vor. Der Parser muss sich
 daher die Abschnitte merken, um zu wissen, welche Information er wie speichert.
 Die Variable section erhält den Wert der aktuellen Zeile, wenn die Zeile mit
@@ -339,7 +339,7 @@ Fallunterscheidung, in welchem Abschnitt sich der Parser befindet, was
 steuert, wie und wo die Daten gespeichert werden. Die Methode .strip() entfernt
 das $\setminus n$, sodass nur der Inhalt der bereinigten Zeile übrig bleibt.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE (Python-Code siehe parser.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE (Python-Code siehe parser.py), label=lst:parse]
 
 FUNCTION PARSE(file)
 INPUT:  path to the individual file: filepath.
@@ -365,14 +365,14 @@ OUTPUT: instance
     RETURN instance
 
 \end{lstlisting}
-Um jede Datei im Ordner zu parsen, ruft die zweite Funktion iterativ die
+Um jede Datei im Ordner zu parsen, ruft die zweite Funktion (Listing~\ref{lst:parse_folder}) iterativ die
 Funktion PARSE für jede Datei im Verzeichnis auf. Außerdem hängt sie die in
 jeder Iteration zurückgegebene Instanz an die Liste der Instanzen an, die nach
 dem Ende der Schleife zurückgegeben wird.
 Der Pipeline-Controller ruft PARSE\_FOLDER mit dem Datenpfad aus
 experiment.toml auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE\_FOLDER (Python-Code siehe parser.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE\_FOLDER (Python-Code siehe parser.py), label=lst:parse_folder]
     folder ← path of folder
     instances: list of instances
 
@@ -409,7 +409,7 @@ Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
 ihrer direkten und indirekten Nachfolger.
 
-[RPW\_SOLVER ist die Hauptfunktion und erzeugt die RPW-Startlösung. Danach folgen die
+[RPW\_SOLVER (Listing~\ref{lst:rpw_solver}) ist die Hauptfunktion und erzeugt die RPW-Startlösung. Danach folgen die
 Funktionen, die sie aufruft, in der Reihenfolge der Aufrufe.]
 Die Funktion RPW\_SOLVER verbindet alle [folgenden] Funktionen und wendet sie
 der Reihe nach an. Sie holt die Bearbeitungszeiten und Vorrangbeziehungen aus
@@ -420,7 +420,7 @@ Prioritätsliste auf, was die voroptimierte Lösung liefert, die dann als
 Startlösung zurückgegeben wird.
 Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RPW\_SOLVER (Python-Code siehe rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RPW\_SOLVER (Python-Code siehe rpw\_solver.py), label=lst:rpw_solver]
     FUNCTION RPW_SOLVER(instance, m)
     INPUT:  Instance object: instance, number of stations m.
     OUTPUT: initial solution (c, assignments)
@@ -445,7 +445,7 @@ Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
         RETURN c, assignment
 \end{lstlisting}
 
-[POSITIONAL\_WEIGHT\_LIST berechnet die Positionsgewichte aller Aufgaben. Aus ihnen
+[POSITIONAL\_WEIGHT\_LIST (Listing~\ref{lst:positional_weight_list}) berechnet die Positionsgewichte aller Aufgaben. Aus ihnen
 bildet RPW\_SOLVER anschließend die Prioritätsliste.]
 Die Funktion POSITIONAL\_WEIGHT\_LIST durchläuft eine Liste von Aufgaben, ruft
 für jede Aufgabe die Funktion POSITIONAL\_WEIGHT auf, um deren Positionsgewicht
@@ -455,7 +455,7 @@ Die Funktion POSITIONAL\_WEIGHT\_LIST wird vom RPW-Solver aufgerufen, der die
 Bearbeitungszeiten aus der Instanz und die von [convert\_successors]
 erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode POSITIONAL\_WEIGHT\_LIST (Python-Code siehe rpw\_all in rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode POSITIONAL\_WEIGHT\_LIST (Python-Code siehe rpw\_all in rpw\_solver.py), label=lst:positional_weight_list]
     FUNCTION POSITIONAL_WEIGHT_LIST(tasktimes, successors)
     INPUT: dictionary for the tasktimes, dictionary of successors.
     OUTPUT: dictionary of positional weights of the instance.
@@ -467,7 +467,7 @@ erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
         RETURN positional_weight_list
 \end{lstlisting}
 
-[POSITIONAL\_WEIGHT berechnet das Positionsgewicht einer einzelnen Aufgabe. Dieser Wert
+[POSITIONAL\_WEIGHT (Listing~\ref{lst:positional_weight}) berechnet das Positionsgewicht einer einzelnen Aufgabe. Dieser Wert
 bestimmt die Priorität der Aufgabe.]
 Die Funktion POSITIONAL\_WEIGHT nimmt eine gegebene aktuelle Aufgabe und
 durchläuft alle ihre Nachfolger mit der iterativen Tiefensuche. Anschließend
@@ -480,7 +480,7 @@ einer Aufgabe, den Bearbeitungszeiten und den Nachfolgern auf. Die Funktion
 POSITIONAL\_WEIGHT ruft ITERATIVE\_DFS mit den Nachfolgern und der
 Startaufgabe auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode POSITIONAL\_WEIGHT (Python-Code siehe rpw in rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode POSITIONAL\_WEIGHT (Python-Code siehe rpw in rpw\_solver.py), label=lst:positional_weight]
     FUNCTION POSITIONAL_WEIGHT(current_task, tasktimes, successors)
     INPUT: current_task, dictionary for the tasktimes, dictionary of successors.
     OUTPUT: the positional weight of the current task.
@@ -493,7 +493,7 @@ Startaufgabe auf.
         RETURN positional_weight
 \end{lstlisting}
 
-[ITERATIVE\_DFS findet alle direkten und indirekten Nachfolger einer Aufgabe.
+[ITERATIVE\_DFS (Listing~\ref{lst:iterative_dfs}) findet alle direkten und indirekten Nachfolger einer Aufgabe.
 POSITIONAL\_WEIGHT braucht sie, um deren Bearbeitungszeiten zu addieren.]
 Die iterative [Tiefensuche (Depth-First Search, DFS)] ist hier nützlich, weil sie mit einem Stack die Aufgaben
 sammelt, die vom Start aus erreichbar sind, was direkte und indirekte
@@ -505,12 +505,12 @@ Nachfolger zu erkennen und dessen Nachfolger nicht erneut zu untersuchen, was
 Redundanz vermeidet.
 
 [Die Startaufgabe selbst wird nicht in visited eingetragen. Das ist kein Problem, weil die
-Suche nie zu ihr zurückkommt. Im Beispiel aus Kapitel 2 muss A vor C fertig sein und C vor
+Suche nie zu ihr zurückkommt. Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} muss A vor C fertig sein und C vor
 D. Käme man von D wieder zu A, müsste D auch vor A fertig sein. Dann würden A und D
 gegenseitig aufeinander warten, und keine der beiden Aufgaben könnte beginnen. Eine
 solche Instanz hätte keine zulässige Lösung.]
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode ITERATIVE\_DFS (Python-Code siehe rpw\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode ITERATIVE\_DFS (Python-Code siehe rpw\_solver.py), label=lst:iterative_dfs]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
 FUNCTION ITERATIVE_DFS(successors, start)
 INPUT: list of tasks to traverse: successors, starting point task: start
@@ -528,7 +528,7 @@ OUTPUT: set of all direct and indirect successors
     
 \end{lstlisting}
 
-[SOLVE\_SALBP2 sucht die kleinste Taktzeit, bei der sich die Aufgaben mit der
+[SOLVE\_SALBP2 (Listing~\ref{lst:solve_salbp2}) sucht die kleinste Taktzeit, bei der sich die Aufgaben mit der
 Prioritätsliste auf höchstens $m$ Stationen verteilen lassen.]
 SOLVE\_SALBP2 berechnet sowohl die untere Schranke $LC$ als auch die
 obere Schranke $UC$ [(Formeln in Abschnitt~\ref{subsec:basic_model})], um über jeden Wert von c in diesem
@@ -557,7 +557,7 @@ mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \end{lstlisting}
 
-[TASK\_ASSIGNMENT\_C verteilt die Aufgaben für eine feste Taktzeit auf Stationen.
+[TASK\_ASSIGNMENT\_C (Listing~\ref{lst:task_assignment_c}) verteilt die Aufgaben für eine feste Taktzeit auf Stationen.
 SOLVE\_SALBP2 prüft damit, ob ein Wert von $c$ ausreicht.]
 TASK\_ASSIGNMENT\_C erhält eine feste Taktzeit, mit der es die Stationen mit
 Aufgaben füllt, solange die Stationslast diesen Wert nicht überschreitet.
@@ -574,14 +574,14 @@ Zeile~\ref{line:tac_break}). Das bedeutet: Die
 zugeordnete Aufgabe wird aus der Liste entfernt, und die Funktion prüft die übrigen
 Aufgaben wieder ab der ersten.
 
-Im Beispiel aus Kapitel 2 ist $c = 7$ und die Liste $\{A, B, C, D\}$. Zuerst kommt A
+Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} ist $c = 7$ und die Liste $\{A, B, C, D\}$. Zuerst kommt A
 mit 4\,s in Station 1. Danach beginnt die Suche wieder oben, und dort steht jetzt B. B
 passt mit 2\,s noch dazu, die Last ist nun 6\,s. Die Suche beginnt erneut oben, jetzt
 bei C. C passt mit 3\,s nicht mehr, und D darf erst nach C zugeordnet werden. Deshalb
 wird Station 1 geschlossen und Station 2 geöffnet.]
 
 [Die Anzahl der Stationen $m$ wird hier nicht übergeben. TASK\_ASSIGNMENT\_C öffnet so
-viele Stationen, wie es für das gegebene $c$ braucht. Im Beispiel aus Kapitel 2 sind das
+viele Stationen, wie es für das gegebene $c$ braucht. Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} sind das
 bei $c = 7$ drei Stationen. Ob das höchstens $m$ sind, prüft danach SOLVE\_SALBP2. Sind
 es zu viele, wird das nächste $c$ ausprobiert.]
 
@@ -620,7 +620,7 @@ OUTPUT: assignment of tasks to stations
 \newpage
 \subsection{Zufallsstart}
 
-[RANDOM\_SOLVER ist die Hauptfunktion und erzeugt die zufällige Startlösung. Auch hier
+[RANDOM\_SOLVER (Listing~\ref{lst:random_solver}) ist die Hauptfunktion und erzeugt die zufällige Startlösung. Auch hier
 folgen danach die Funktionen, die sie aufruft.]
 Der Random-Solver baut eine zulässige Startlösung auf, ignoriert dabei jedoch
 vollständig das Positionsgewicht der Aufgaben. Das Experiment verwendet sie als
@@ -655,7 +655,7 @@ Stationen wie der Code ab 0, also von $0$ bis $m-1$ statt wie in
 Kapitel 2 von $1$ bis $m$. Das gilt auch für die Funktionen von Simulated
 Annealing.]
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RANDOM\_SOLVER (Python-Code siehe random\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RANDOM\_SOLVER (Python-Code siehe random\_solver.py), label=lst:random_solver]
     FUNCTION RANDOM_SOLVER(predecessors, tasktimes, m)
     INPUT: predecessors, tasktimes, m 
     OUTPUT: c, stations
@@ -685,7 +685,7 @@ Annealing.]
     RETURN c, stations
 \end{lstlisting}
 
-RANDOM\_ORDER baut eine zufällige topologische Reihenfolge auf. In jeder
+RANDOM\_ORDER (Listing~\ref{lst:random_order}) baut eine zufällige topologische Reihenfolge auf. In jeder
 Iteration stehen nur die Aufgaben zur Verfügung, die noch nicht gewählt sind,
 deren Vorgänger aber alle gewählt sind. Aus diesen Aufgaben wird eine gewählt.
 [Mindestens eine Aufgabe steht immer zur Verfügung, weil die Vorrangbeziehungen keine
@@ -698,7 +698,7 @@ Kreise enthalten.]
 %        done.add(j)
 %\end{lstlisting}
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RANDOM\_ORDER (Python-Code siehe random\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode RANDOM\_ORDER (Python-Code siehe random\_solver.py), label=lst:random_order]
     FUNCTION RANDOM_ORDER(tasks, predecessors)
     INPUT: list of tasks, dictionary of predecessors.
     OUTPUT: sequence of tasks as a list.
@@ -721,7 +721,7 @@ Kreise enthalten.]
 
 \end{lstlisting}
 
-[ASSIGN\_RANDOM\_STATION macht aus dieser Reihenfolge eine Zuordnung zu den Stationen.]
+[ASSIGN\_RANDOM\_STATION (Listing~\ref{lst:assign_random_station}) macht aus dieser Reihenfolge eine Zuordnung zu den Stationen.]
 ASSIGN\_RANDOM\_STATION erhält die Aufgaben nacheinander und ordnet jede einer
 zufälligen Station zu. Die Funktion weist zwischen lo und hi zu. lo ist die
 niedrigste Station, der eine Aufgabe zugeordnet werden kann. [Das ist die
@@ -750,7 +750,7 @@ ist lo nie größer als hi. Außerdem gibt es beim Zuordnen keine Obergrenze fü
 Stationslast, denn $c$ wird erst danach berechnet. Deshalb findet das Verfahren immer eine
 Startlösung.]
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode ASSIGN\_RANDOM\_STATION (Python-Code siehe assign\_random\_stations in random\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode ASSIGN\_RANDOM\_STATION (Python-Code siehe assign\_random\_stations in random\_solver.py), label=lst:assign_random_station]
     FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
     INPUT: random sequence of tasks, every task comes after its predecessors: sequence,
            dictionary of predecessors, number of stations: m.
@@ -788,7 +788,7 @@ SA verschiebt immer wieder eine Aufgabe in eine andere Station; wenn sich das
 Ergebnis verbessert oder gleich bleibt, wird die Änderung übernommen. Manchmal
 wird die Änderung auch übernommen, wenn sie schlechter ist.
 
-[SIMULATED\_ANNEALING ist die Hauptfunktion. Zuerst werden sie und ihr Ablauf erklärt,
+[SIMULATED\_ANNEALING (Listing~\ref{lst:simulated_annealing}) ist die Hauptfunktion. Zuerst werden sie und ihr Ablauf erklärt,
 danach die Funktionen, die sie aufruft.]
 Der Experiment Runner ruft SIMULATED\_ANNEALING mit der Startlösung, den
 Vorgängern, den Nachfolgern, $m$ und den Bearbeitungszeiten auf. Er tut dies
@@ -861,7 +861,7 @@ flexibel nachschlagen zu können. [Das ist zum Beispiel nötig, bevor SA eine Au
 verschiebt. SA muss dann wissen, in welchen Stationen ihre Vorgänger und Nachfolger
 liegen, um die erlaubten Stationen zu finden.
 
-Im Beispiel aus Kapitel 2 liegen A und B in Station 1, C in Station 2 und D in
+Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} liegen A und B in Station 1, C in Station 2 und D in
 Station 3. Will SA die Aufgabe C verschieben, schlägt es die Stationen von A, B und D
 nach. C darf nicht vor A und B und nicht hinter D liegen. Dieselbe Station wie ein
 Vorgänger oder Nachfolger ist erlaubt. Station 2 fällt weg, weil C dort schon liegt.
@@ -877,7 +877,7 @@ Das Verschieben einer Aufgabe ist eine einzige Zuweisung. Eine Datenstruktur,
 bei der die gesamte Folge durchlaufen werden muss, um etwas zu finden oder zu
 ändern, ist aufwendiger als nötig.
 
-[IS\_FEASIBLE prüft, ob eine Lösung alle Vorrangbeziehungen einhält.]
+[IS\_FEASIBLE (Listing~\ref{lst:is_feasible}) prüft, ob eine Lösung alle Vorrangbeziehungen einhält.]
 Die Funktion IS\_FEASIBLE erhält die Zuordnungen der Aufgaben zu den Stationen
 sowie ein Dictionary der Nachfolger und gibt einen booleschen Wert zurück,
 wahr oder falsch, je nachdem, ob die Lösung zulässig ist oder nicht.
@@ -885,7 +885,7 @@ Die Funktion SIMULATED\_ANNEALING ruft IS\_FEASIBLE einmal zu Beginn auf, um die
 Zulässigkeit der Startlösung zu prüfen [(Zeile~\ref{line:sa_feasible} von
 SIMULATED\_ANNEALING)].
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode IS\_FEASIBLE (Python-Code siehe sa\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode IS\_FEASIBLE (Python-Code siehe sa\_solver.py), label=lst:is_feasible]
 FUNCTION IS_FEASIBLE(assignment, successors)
 INPUT: dictionary of assignment, dictionary of successors
 OUTPUT: boolean of feasibility
@@ -896,14 +896,14 @@ OUTPUT: boolean of feasibility
     RETURN TRUE
 \end{lstlisting}
 
-[OBJECTIVE ist die Zielfunktion. Sie bewertet eine Lösung, damit SA zwei Lösungen
+[OBJECTIVE (Listing~\ref{lst:objective}) ist die Zielfunktion. Sie bewertet eine Lösung, damit SA zwei Lösungen
 vergleichen kann.]
 Die Zielfunktion berechnet die Stationslast jeder Station, wobei die größte
 Last c ist.
 Der Random-Solver und SIMULATED\_ANNEALING rufen OBJECTIVE mit der Zuordnung und
 den Bearbeitungszeiten auf, und die Funktion gibt c zurück.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode OBJECTIVE (Python-Code siehe sa\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode OBJECTIVE (Python-Code siehe sa\_solver.py), label=lst:objective]
 FUNCTION OBJECTIVE(assignment, tasktimes)
 INPUT: assignment, tasktimes
 OUTPUT: max load
@@ -922,7 +922,7 @@ OUTPUT: max load
     RETURN max_load
 \end{lstlisting}
 
-Die Funktion SHIFT\_NEIGHBOR erzeugt eine neue Lösung, indem sie eine Aufgabe in
+Die Funktion SHIFT\_NEIGHBOR (Listing~\ref{lst:shift_neighbor}) erzeugt eine neue Lösung, indem sie eine Aufgabe in
 eine andere erlaubte Station verschiebt. Sie erhält als Argumente die
 Zuordnung, die Vorgänger, die Nachfolger, die Anzahl der Stationen sowie die
 maximale Anzahl der Versuche und gibt entweder einen zulässigen Nachbarn zurück
@@ -935,7 +935,7 @@ Wenn nichts übrig ist, versucht sie es erneut mit einer anderen zufälligen
 Aufgabe. Nach der maximalen Anzahl der Versuche bricht sie ab und gibt nichts
 zurück. Die Funktion SIMULATED\_ANNEALING ruft diese Funktion auf.
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode SHIFT\_NEIGHBOR (Python-Code siehe sa\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode SHIFT\_NEIGHBOR (Python-Code siehe sa\_solver.py), label=lst:shift_neighbor]
 FUNCTION SHIFT_NEIGHBOR(assignment, predecessors, successors, m, max_tries)
 INPUT: assignment, predecessors, successors, m, max_tries
 OUTPUT: neighbor or none
@@ -959,7 +959,7 @@ OUTPUT: neighbor or none
 
 \end{lstlisting}
 
-[BOUNDS berechnet, in welche Stationen eine einzelne Aufgabe verschoben werden darf.
+[BOUNDS (Listing~\ref{lst:bounds}) berechnet, in welche Stationen eine einzelne Aufgabe verschoben werden darf.
 SHIFT\_NEIGHBOR wählt diese Aufgabe zufällig aus und übergibt sie an BOUNDS. Das Ergebnis
 sind die niedrigste erlaubte Station lo und die höchste erlaubte Station hi.]
 Lo ist die Station des spätesten Vorgängers [dieser Aufgabe] oder die erste Station, wenn es
@@ -972,7 +972,7 @@ eigene Station der Aufgabe aus den Stationen von lo bis hi. Die Funktion SHIFT\_
 dort noch keine Station haben. Bei SA haben bereits alle Aufgaben eine Station. Die Aufgabe
 darf deshalb nicht hinter ihren frühesten Nachfolger verschoben werden.]
 
-\begin{lstlisting}[language=Pseudocode, caption=Pseudocode BOUNDS (Python-Code siehe sa\_solver.py)]
+\begin{lstlisting}[language=Pseudocode, caption=Pseudocode BOUNDS (Python-Code siehe sa\_solver.py), label=lst:bounds]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
 INPUT: task, assignment, successors, predecessors ,m
 OUTPUT: lo, hi
@@ -1100,8 +1100,8 @@ Argumente \texttt{(-x[1], x[0])} von GeeksforGeeks und StackOverflow sortieren
 absteigend nach dem Positionsgewicht und bei gleichem Gewicht nach der
 Aufgabennummer.
 \\\\
-Die Suche über c zeigt typische Fehler:
-\begin{lstlisting}[language=Python, caption=Frühe Version der Suche über c (rpw\_solver.py)]
+Die Suche über c zeigt typische Fehler (Listing~\ref{lst:early_search}):
+\begin{lstlisting}[language=Python, caption=Frühe Version der Suche über c (rpw\_solver.py), label=lst:early_search]
 for c in range (obere_schranke, untere_schranke):
    ergebnis = task_assignment(...)
    if len(ergebnis) >= m
