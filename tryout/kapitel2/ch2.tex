@@ -219,12 +219,12 @@ zulässige Lösung, ohne dass man alle möglichen Belegungen ausprobieren muss. 
 zu beachten ist, dass die Lösung keine Optimalität garantiert.
 Die Prioritätswerte entscheiden dabei, was zuerst eingeplant wird. Aufgaben mit 
 längeren Nachfolgerketten werden früher eingesetzt, um später einen Engpass 
-zu vermeiden. Z.B. $\{A:4s, B:2s, C:3s, D:5s\}$, $c = 7s$ mit den Vorrangbeziehungen $(A,C)$, $(B,C)$ und $(C,D)$. Dann sind die Positionswerte
-$A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$. Und die Prioritätsliste 
+zu vermeiden. Z.\,B. $\{A:4s, B:2s, C:3s, D:5s\}$, $c = 7s$ mit den Vorrangbeziehungen $(A,C)$, $(B,C)$ und $(C,D)$. Dann sind die Positionswerte
+$A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$ und die Prioritätsliste 
 $\{A, B, C, D\}$. Die Bezeichnung einer Aufgabe gibt dabei nicht ihre Priorität an. Nur bei
 gleichem Positionsgewicht wird in der Implementierung die Aufgabe mit der
-kleineren Nummer zuerst gewählt. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen
-weil $6+3 > 7$ ist. Station 2 kann nur noch C aufnehmen. Und Station 3 bekommt dann D. 
+kleineren Nummer zuerst gewählt. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen,
+weil $6+3 > 7$ ist. Station 2 kann nur noch C aufnehmen[, weil D mit $3+5 > 7$ nicht mehr passt]. Und Station 3 bekommt dann D. 
 \ki[TMB5-ZXS4-NOQK-Y7DL]{K01}
 \\\\
 Es ist wichtig zu unterscheiden, zwischen der Prioritätsregel und dem Konstruktionsschema
