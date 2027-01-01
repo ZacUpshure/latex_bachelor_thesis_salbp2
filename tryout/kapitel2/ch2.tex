@@ -85,8 +85,11 @@ $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate.
 Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt~\ref{sec:exact_methods}.
 \\
 Ein Fahrrad wird an drei Stationen montiert; der Rahmen kommt zuerst.
-\\
-\begin{center}
+[Abbildung~\ref{fig:salbp2_example} zeigt, wie die Aufgaben A bis F auf die Stationen
+verteilt sind. Die Pfeile stehen für die Vorrangbeziehungen.]
+
+\begin{figure}[htbp]
+  \centering
   \begin{tikzpicture}[
       task/.style   = {circle, draw, thick, minimum size=0.9cm, inner sep=0pt, fill=white},
       prec/.style   = {-{Stealth[length=2.5mm]}, thick},
@@ -128,7 +131,9 @@ Ein Fahrrad wird an drei Stationen montiert; der Rahmen kommt zuerst.
     \node[align=center] at (4,-3.8)
       {Taktzeit $c = 10\,$s \quad mit $c \geq \max_k t(S_k)$};
   \end{tikzpicture}
-\end{center}
+  \caption{[Beispiel für SALBP-2: Montage eines Fahrrads an drei Stationen]}
+  \label{fig:salbp2_example}
+\end{figure}
 Hat eine Durchlaufzeit von $m \cdot c = 3 \cdot 10 = \underline{30s} $ und einer
 Arbeitslast, die sich aus den Bearbeitungszeiten in
 Tabelle~\ref{tab:bearbeitungszeit_beispiel} ergibt:
