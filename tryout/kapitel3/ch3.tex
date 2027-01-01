@@ -1,12 +1,12 @@
 \chapter{Konzeptionierung und Entwurf}
 
-[Dieses Kapitel beschreibt, wie die Software für das Experiment geplant wurde, bevor
+Dieses Kapitel beschreibt, wie die Software für das Experiment geplant wurde, bevor
 Kapitel~\ref{ch:impl} die Umsetzung zeigt.
 \\\\
 Zuerst nennt Abschnitt~\ref{sec:requirements} die Anforderungen, also was die Software können
 muss. Danach zeigt Abschnitt~\ref{sec:architecture} den Ablauf des Experiments und die
 Architektur mit allen Komponenten. Zum Schluss begründet Abschnitt~\ref{sec:design}, warum die
-Software so aufgebaut ist.]
+Software so aufgebaut ist.
 
 \section{Anforderungen}
 \label{sec:requirements}
@@ -40,8 +40,8 @@ Im Experiment wird jede Instanz zweimal mit dem SA-Solver gelöst, jedoch
 jeweils mit einer anderen Startlösung: Ein Durchlauf erfolgt mit
 der vom RPW erzeugten Startlösung, der andere Durchlauf
 verwendet eine zufällige Startlösung. Der MIP-Solver wird im Experiment wegen seiner Laufzeit nicht verwendet.
-[Abbildung~\ref{fig:architecture} zeigt die Architektur der Software. Die Zahlen
-in der Abbildung zeigen die Reihenfolge, in der die Schritte ablaufen.]
+Abbildung~\ref{fig:architecture} zeigt die Architektur der Software. Die Zahlen
+in der Abbildung zeigen die Reihenfolge, in der die Schritte ablaufen.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
@@ -158,10 +158,10 @@ Operation nötig sind: Wenn zum Beispiel zwei verschiedene Startlösungen
 im Experiment gewünscht sind, existieren die Solver, die sie erzeugen,
 und eine Steuerkomponente, die auch das Experiment zusammensetzt,
 die Abläufe verwaltet und die Aufrufe entsprechend durchführt, soll
-so entworfen sein, dass sie automatisch läuft. [Hier ist die Idee des
+so entworfen sein, dass sie automatisch läuft. Hier ist die Idee des
 Pipeline-Mechanismus hilfreich: Eine Pipeline führt eine feste Anzahl an Schritten automatisch
 nacheinander aus. In dieser Arbeit sind es vier Schritte: Einlesen, Experiment, Auswertung
-und Export.] Die Auswertung
+und Export. Die Auswertung
 dient als Komponente, die die Ergebnisse des Experiments zusammen mit
 weiteren Informationen und einer bestimmten Formatierung der Daten
 zusammenführt, bevor sie an die Export-Komponente übergeben werden.

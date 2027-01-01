@@ -1,7 +1,7 @@
 \chapter{Implementierung}
 \label{ch:impl}
 
-[Dieses Kapitel zeigt, wie die Software für das Experiment umgesetzt ist. Es geht vom
+Dieses Kapitel zeigt, wie die Software für das Experiment umgesetzt ist. Es geht vom
 großen Überblick zu den einzelnen Funktionen.
 \\\\
 Zuerst erklärt Abschnitt~\ref{sec:impl_pseudocode} den Pseudocode, also in welcher Form und
@@ -15,14 +15,14 @@ braucht: das Einlesen der Instanzen (Abschnitt~\ref{sec:impl_parser}), die beide
 Startlösungen (Abschnitt~\ref{sec:impl_start}) und ihre Verbesserung durch Simulated
 Annealing (Abschnitt~\ref{sec:impl_sa}). Abschnitt~\ref{sec:impl_experiment} beschreibt,
 wie das Experiment diese Teile nacheinander ausführt und die Ergebnisse auswertet. Zum Schluss nennt
-Abschnitt~\ref{sec:challenges} die Herausforderungen der Implementierung.]
+Abschnitt~\ref{sec:challenges} die Herausforderungen der Implementierung.
 
 \section{Pseudocode}
 \label{sec:impl_pseudocode}
-[Im Folgenden werden die Algorithmen des Experiments anhand von Python-ähnlichem
+Im Folgenden werden die Algorithmen des Experiments anhand von Python-ähnlichem
 Pseudocode erklärt. Die Erklärung ist top-down aufgebaut: Zuerst wird der gesamte
 Algorithmus gezeigt, danach die einzelnen Funktionen. Zu jedem Pseudocode wird die
-zugehörige Datei aus dem Experiment genannt.]
+zugehörige Datei aus dem Experiment genannt.
 
 Tabelle~\ref{tab:pseudocode_overview} zeigt die verwendete Pseudocode-Notation,
 und das Beispiel (Listing~\ref{lst:pseudo_example}) veranschaulicht sie.
@@ -73,11 +73,11 @@ Die "'experiment.toml"' konfiguriert die Parameter, mit denen das Experiment
 ausgeführt wird. Dazu gehören der Datenpfad, die Anzahl der Stationen, der
 Random Seed und der Exportort.
 
-In der finalen Version ist [nur der Aufruf des
-MIP-Solvers] auskommentiert, weil die von der Software benötigte Zeit so stark
+In der finalen Version ist nur der Aufruf des
+MIP-Solvers auskommentiert, weil die von der Software benötigte Zeit so stark
 ansteigen würde, dass es zu lange dauern würde, das Experiment für alle Instanzen
-in einer Schleife durchzuführen. [Der Code des MIP-Solvers selbst ist vollständig
-im Code-Repository enthalten.]
+in einer Schleife durchzuführen. Der Code des MIP-Solvers selbst ist vollständig
+im Code-Repository enthalten.
 
 Die Software besteht aus folgenden Teilen: erstens dem Parser und der
 Datenstruktur, die die Instanzen hält, sobald sie aus den Dateien gelesen sind,
@@ -103,13 +103,13 @@ Implementierung, die bewusst einige technische Details auslässt; er zeigt eine
 konzeptionelle Umsetzung des Codes.
 \section{Ablauf der Software}
 \label{sec:calls}
-[Dieser Abschnitt gibt einen Überblick über den Ablauf, bevor die einzelnen Teile erklärt
+Dieser Abschnitt gibt einen Überblick über den Ablauf, bevor die einzelnen Teile erklärt
 werden. Abbildung~\ref{fig:calls_overview} zeigt links den Ablauf eines Laufs als Sequenzdiagramm. Die
 Zeit läuft von oben nach unten. Ein durchgezogener Pfeil ist ein Aufruf, seine Beschriftung
 nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil, der zur
 selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
 Aufrufe mit den Funktionsnamen aus dem Code. Eine Funktion, die eingerückt unter einer
-anderen steht, wird von dieser aufgerufen.]
+anderen steht, wird von dieser aufgerufen.
 \begin{figure}[htbp]
   \centering
 \begin{minipage}[c]{0.70\linewidth}\centering
@@ -199,18 +199,18 @@ anderen steht, wird von dieser aufgerufen.]
   \draw ([xshift=3mm]n12.south west) |- (n14.west);
 \end{tikzpicture}}
 \end{minipage}
-  \caption[Ablauf eines Laufs]{[Ablauf eines Laufs. Links: Sequenzdiagramm
+  \caption[Ablauf eines Laufs]{Ablauf eines Laufs. Links: Sequenzdiagramm
   (Skizze des Autors, TikZ-Code KI-generiert). Rechts: Aufrufe der Funktionen
-  (KI-generiert, \ki{K22})]}
+  (KI-generiert, \ki{K22})}
   \label{fig:calls_overview}
 \end{figure}
 \FloatBarrier
-[Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
+Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
 Die Namen in Großbuchstaben sind Funktionen, die in den folgenden
 Abschnitten als Pseudocode erklärt werden. Ein Kasten ist eine
 Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
 Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
-die Temperatur, und die nächsten 100 Versuche beginnen.]
+die Temperatur, und die nächsten 100 Versuche beginnen.
 \begin{figure}[htbp]
   \centering
 \resizebox{0.70\linewidth}{!}{%
@@ -269,8 +269,8 @@ die Temperatur, und die nächsten 100 Versuche beginnen.]
   \selbstaufruf{9.3}{-16.2}{Temperatur um 5\,\% senken}
   \draw[antwort] (9.3,-17.5) -- node[txt, above] {Rückgabe: beste Zuordnung und Taktzeit} (0,-17.5);
 \end{tikzpicture}}
-  \caption[Ablauf in den drei Solvern]{[Ablauf im RPW Solver, Random Solver und SA Solver für eine
-  Instanz (Skizze des Autors, TikZ-Code KI-generiert)]}
+  \caption[Ablauf in den drei Solvern]{Ablauf im RPW Solver, Random Solver und SA Solver für eine
+  Instanz (Skizze des Autors, TikZ-Code KI-generiert)}
   \label{fig:calls_solver}
 \end{figure}
 \newpage
@@ -387,8 +387,8 @@ Da SA sowohl Vorgänger als auch Nachfolger benötigt und die RPW-Implementierun
 die Nachfolger zum Aufbau der Liste der Positionsgewichte und die Vorgänger zum
 abschließenden Lösen von SALBP-2 verwendet, gibt es in der Datei utils.py auch
 einige Hilfsfunktionen; darunter zwei Funktionen, die die Tupelliste in eine
-Dictionary-Adjazenzliste umwandeln[, convert\_successors für die Nachfolger und
-convert\_predeccessor für die Vorgänger]. Beide
+Dictionary-Adjazenzliste umwandeln, convert\_successors für die Nachfolger und
+convert\_predeccessor für die Vorgänger. Beide
 Funktionen erzeugen ein neues Dictionary und durchlaufen dann die Liste der
 Tupel. Wenn der Schlüssel `i` zum ersten Mal in der Liste auftritt, setzt
 `defaultdict` automatisch `succ[i] = []` und hängt dann `j` an dieser Stelle
@@ -409,9 +409,9 @@ Nach Helgeson und Birnie~\cite{helgeson1961} ist das Positionsgewicht einer
 Aufgabe die Summe ihrer eigenen Bearbeitungszeit und aller Bearbeitungszeiten
 ihrer direkten und indirekten Nachfolger.
 
-[RPW\_SOLVER (Listing~\ref{lst:rpw_solver}) ist die Hauptfunktion und erzeugt die RPW-Startlösung. Danach folgen die
-Funktionen, die sie aufruft, in der Reihenfolge der Aufrufe.]
-Die Funktion RPW\_SOLVER verbindet alle [folgenden] Funktionen und wendet sie
+RPW\_SOLVER (Listing~\ref{lst:rpw_solver}) ist die Hauptfunktion und erzeugt die RPW-Startlösung. Danach folgen die
+Funktionen, die sie aufruft, in der Reihenfolge der Aufrufe.
+Die Funktion RPW\_SOLVER verbindet alle folgenden Funktionen und wendet sie
 der Reihe nach an. Sie holt die Bearbeitungszeiten und Vorrangbeziehungen aus
 der Instanz, wandelt die Vorrangbeziehungen in Nachfolger und Vorgänger um,
 berechnet dann die Positionsgewichte und sortiert sie absteigend, um eine
@@ -445,14 +445,14 @@ Der Experiment Runner ruft den RPW-Solver mit der Instanz und $m$ auf.
         RETURN c, assignment
 \end{lstlisting}
 
-[POSITIONAL\_WEIGHT\_LIST (Listing~\ref{lst:positional_weight_list}) berechnet die Positionsgewichte aller Aufgaben. Aus ihnen
-bildet RPW\_SOLVER anschließend die Prioritätsliste.]
+POSITIONAL\_WEIGHT\_LIST (Listing~\ref{lst:positional_weight_list}) berechnet die Positionsgewichte aller Aufgaben. Aus ihnen
+bildet RPW\_SOLVER anschließend die Prioritätsliste.
 Die Funktion POSITIONAL\_WEIGHT\_LIST durchläuft eine Liste von Aufgaben, ruft
 für jede Aufgabe die Funktion POSITIONAL\_WEIGHT auf, um deren Positionsgewicht
 zu berechnen, und speichert es unter dieser Aufgabe im Dictionary der
 Positionsgewichte, das anschließend zurückgegeben wird.
 Die Funktion POSITIONAL\_WEIGHT\_LIST wird vom RPW-Solver aufgerufen, der die
-Bearbeitungszeiten aus der Instanz und die von [convert\_successors]
+Bearbeitungszeiten aus der Instanz und die von convert\_successors
 erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode POSITIONAL\_WEIGHT\_LIST (Python-Code siehe rpw\_all in rpw\_solver.py), label=lst:positional_weight_list]
@@ -467,8 +467,8 @@ erzeugten Nachfolger übergibt. Sie gibt dann die Positionsgewichte zurück.
         RETURN positional_weight_list
 \end{lstlisting}
 
-[POSITIONAL\_WEIGHT (Listing~\ref{lst:positional_weight}) berechnet das Positionsgewicht einer einzelnen Aufgabe. Dieser Wert
-bestimmt die Priorität der Aufgabe.]
+POSITIONAL\_WEIGHT (Listing~\ref{lst:positional_weight}) berechnet das Positionsgewicht einer einzelnen Aufgabe. Dieser Wert
+bestimmt die Priorität der Aufgabe.
 Die Funktion POSITIONAL\_WEIGHT nimmt eine gegebene aktuelle Aufgabe und
 durchläuft alle ihre Nachfolger mit der iterativen Tiefensuche. Anschließend
 iteriert sie über jeden einzelnen Nachfolger und addiert dessen
@@ -493,9 +493,9 @@ Startaufgabe auf.
         RETURN positional_weight
 \end{lstlisting}
 
-[ITERATIVE\_DFS (Listing~\ref{lst:iterative_dfs}) findet alle direkten und indirekten Nachfolger einer Aufgabe.
-POSITIONAL\_WEIGHT braucht sie, um deren Bearbeitungszeiten zu addieren.]
-Die iterative [Tiefensuche (Depth-First Search, DFS)] ist hier nützlich, weil sie mit einem Stack die Aufgaben
+ITERATIVE\_DFS (Listing~\ref{lst:iterative_dfs}) findet alle direkten und indirekten Nachfolger einer Aufgabe.
+POSITIONAL\_WEIGHT braucht sie, um deren Bearbeitungszeiten zu addieren.
+Die iterative Tiefensuche (Depth-First Search, DFS) ist hier nützlich, weil sie mit einem Stack die Aufgaben
 sammelt, die vom Start aus erreichbar sind, was direkte und indirekte
 Nachfolger einschließt.
 ITERATIVE\_DFS gibt eine Menge zurück, die verhindert, dass ein
@@ -504,11 +504,11 @@ zu ihm führen. Sie ermöglicht es der DFS auch, einen bereits besuchten
 Nachfolger zu erkennen und dessen Nachfolger nicht erneut zu untersuchen, was
 Redundanz vermeidet.
 
-[Die Startaufgabe selbst wird nicht in visited eingetragen. Das ist kein Problem, weil die
+Die Startaufgabe selbst wird nicht in visited eingetragen. Das ist kein Problem, weil die
 Suche nie zu ihr zurückkommt. Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} muss A vor C fertig sein und C vor
 D. Käme man von D wieder zu A, müsste D auch vor A fertig sein. Dann würden A und D
 gegenseitig aufeinander warten, und keine der beiden Aufgaben könnte beginnen. Eine
-solche Instanz hätte keine zulässige Lösung.]
+solche Instanz hätte keine zulässige Lösung.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode ITERATIVE\_DFS (Python-Code siehe rpw\_solver.py), label=lst:iterative_dfs]
 #https://www.datacamp.com/tutorial/depth-first-search-in-python
@@ -528,10 +528,10 @@ OUTPUT: set of all direct and indirect successors
     
 \end{lstlisting}
 
-[SOLVE\_SALBP2 (Listing~\ref{lst:solve_salbp2}) sucht die kleinste Taktzeit, bei der sich die Aufgaben mit der
-Prioritätsliste auf höchstens $m$ Stationen verteilen lassen.]
+SOLVE\_SALBP2 (Listing~\ref{lst:solve_salbp2}) sucht die kleinste Taktzeit, bei der sich die Aufgaben mit der
+Prioritätsliste auf höchstens $m$ Stationen verteilen lassen.
 SOLVE\_SALBP2 berechnet sowohl die untere Schranke $LC$ als auch die
-obere Schranke $UC$ [(Formeln in Abschnitt~\ref{subsec:basic_model})], um über jeden Wert von c in diesem
+obere Schranke $UC$ (Formeln in Abschnitt~\ref{subsec:basic_model}), um über jeden Wert von c in diesem
 Intervall zu iterieren, und stoppt beim ersten, der eine zulässige Lösung
 liefert. Für jeden Wert von c erzeugt es eine Zuordnung mit der Funktion TASK\_ASSIGNMENT\_C, die den jeweiligen Wert als Eingabe erhält, um eine Liste von
 Stationen zu erzeugen. Die erste Zuordnung, die die Anzahl der verfügbaren
@@ -557,18 +557,18 @@ mit $c$, der Prioritätsliste, den Bearbeitungszeiten und den Vorgängern auf.
 
 \end{lstlisting}
 
-[TASK\_ASSIGNMENT\_C (Listing~\ref{lst:task_assignment_c}) verteilt die Aufgaben für eine feste Taktzeit auf Stationen.
-SOLVE\_SALBP2 prüft damit, ob ein Wert von $c$ ausreicht.]
+TASK\_ASSIGNMENT\_C (Listing~\ref{lst:task_assignment_c}) verteilt die Aufgaben für eine feste Taktzeit auf Stationen.
+SOLVE\_SALBP2 prüft damit, ob ein Wert von $c$ ausreicht.
 TASK\_ASSIGNMENT\_C erhält eine feste Taktzeit, mit der es die Stationen mit
 Aufgaben füllt, solange die Stationslast diesen Wert nicht überschreitet.
 Damit eine Aufgabe zugeordnet werden kann, müssen alle ihre Vorgänger vorher
-zugeordnet sein [(Zeile~\ref{line:tac_check})]. Würde eine weitere Aufgabe beim Addieren ihrer
+zugeordnet sein (Zeile~\ref{line:tac_check}). Würde eine weitere Aufgabe beim Addieren ihrer
 Bearbeitungszeit zur Stationslast den Wert $c$ überschreiten, wird die Aufgabe
 übersprungen, und die Funktion durchsucht die verbleibenden Aufgaben danach,
 ob eine der folgenden Aufgaben noch in die aktuell belegte Station passt. Erst
 wenn keine der verbleibenden Aufgaben mehr passt, wird die Station
 geschlossen und eine neue geöffnet. Die Aufgaben werden in der Reihenfolge
-ihrer Priorität geprüft, von der höchsten zur niedrigsten. [Nach jeder
+ihrer Priorität geprüft, von der höchsten zur niedrigsten. Nach jeder
 zugeordneten Aufgabe beginnt die Suche wieder oben in der Liste (BREAK in
 Zeile~\ref{line:tac_break}). Das bedeutet: Die
 zugeordnete Aufgabe wird aus der Liste entfernt, und die Funktion prüft die übrigen
@@ -578,12 +578,12 @@ Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} ist $c =
 mit 4\,s in Station 1. Danach beginnt die Suche wieder oben, und dort steht jetzt B. B
 passt mit 2\,s noch dazu, die Last ist nun 6\,s. Die Suche beginnt erneut oben, jetzt
 bei C. C passt mit 3\,s nicht mehr, und D darf erst nach C zugeordnet werden. Deshalb
-wird Station 1 geschlossen und Station 2 geöffnet.]
+wird Station 1 geschlossen und Station 2 geöffnet.
 
-[Die Anzahl der Stationen $m$ wird hier nicht übergeben. TASK\_ASSIGNMENT\_C öffnet so
+Die Anzahl der Stationen $m$ wird hier nicht übergeben. TASK\_ASSIGNMENT\_C öffnet so
 viele Stationen, wie es für das gegebene $c$ braucht. Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} sind das
 bei $c = 7$ drei Stationen. Ob das höchstens $m$ sind, prüft danach SOLVE\_SALBP2. Sind
-es zu viele, wird das nächste $c$ ausprobiert.]
+es zu viele, wird das nächste $c$ ausprobiert.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode TASK\_ASSIGNMENT\_C (Python-Code siehe rpw\_solver.py), label=lst:task_assignment_c]
 FUNCTION TASK_ASSIGNMENT_C(c, priority_list, tasktimes, predecessors)
@@ -620,14 +620,14 @@ OUTPUT: assignment of tasks to stations
 \newpage
 \subsection{Zufallsstart}
 
-[RANDOM\_SOLVER (Listing~\ref{lst:random_solver}) ist die Hauptfunktion und erzeugt die zufällige Startlösung. Auch hier
-folgen danach die Funktionen, die sie aufruft.]
+RANDOM\_SOLVER (Listing~\ref{lst:random_solver}) ist die Hauptfunktion und erzeugt die zufällige Startlösung. Auch hier
+folgen danach die Funktionen, die sie aufruft.
 Der Random-Solver baut eine zulässige Startlösung auf, ignoriert dabei jedoch
 vollständig das Positionsgewicht der Aufgaben. Das Experiment verwendet sie als
-[im Mittel schlechtere] Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
+im Mittel schlechtere Vergleichsbasis zur RPW-Startlösung. Claude liefert ein allgemeines
 Gerüst der Funktion.
 Auch die Funktion des Random-Solvers wird vom Experiment Runner aufgerufen. Sie
-erhält die Vorgänger [von der Funktion convert\_predeccessor], die Bearbeitungszeiten aus der Instanz und
+erhält die Vorgänger von der Funktion convert\_predeccessor, die Bearbeitungszeiten aus der Instanz und
 die Anzahl der Stationen $m$. Während der tatsächliche Code einen Seed
 verwendet, um die Läufe wiederholbar zu machen, lässt der Pseudocode diesen
 bewusst weg.
@@ -641,19 +641,19 @@ die Stationen zu. Würde die Aufgabe direkt einer beliebigen zufälligen Station
 zugeordnet, würden folglich die Vorrangbeziehungen fast nie passen, was zu
 Komplikationen während SA führt.
 \\\\
-{[}ASSIGN\_RANDOM\_STATION hat jeder Aufgabe schon eine Station gegeben. Die beiden
+ASSIGN\_RANDOM\_STATION hat jeder Aufgabe schon eine Station gegeben. Die beiden
 Schleifen ändern daran nichts, sie schreiben die Zuordnung nur in eine Liste von
 Stationen um, damit sie dieselbe Form hat wie die RPW-Lösung. Aus
 $\{A\colon 0,\ B\colon 0,\ C\colon 1,\ D\colon 2\}$ wird zum Beispiel
 $[[A, B], [C], [D]]$. Die erste Schleife legt für jede Station eine leere Liste an. Die
 zweite liest für jede Aufgabe ihre Station aus assignment ab (assigned\_station) und
-trägt die Aufgabe dort ein.]
+trägt die Aufgabe dort ein.
 Dann ruft der Random-Solver die Zielfunktion auf und gibt die größte Stationslast
-als Wert c zurück. [Die Zielfunktion OBJECTIVE wird in
-Abschnitt~\ref{sec:sa_impl} erklärt, weil auch Simulated Annealing sie verwendet.] [Der Pseudocode zählt die
+als Wert c zurück. Die Zielfunktion OBJECTIVE wird in
+Abschnitt~\ref{sec:sa_impl} erklärt, weil auch Simulated Annealing sie verwendet. Der Pseudocode zählt die
 Stationen wie der Code ab 0, also von $0$ bis $m-1$ statt wie in
 Kapitel 2 von $1$ bis $m$. Das gilt auch für die Funktionen von Simulated
-Annealing.]
+Annealing.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode RANDOM\_SOLVER (Python-Code siehe random\_solver.py), label=lst:random_solver]
     FUNCTION RANDOM_SOLVER(predecessors, tasktimes, m)
@@ -688,8 +688,8 @@ Annealing.]
 RANDOM\_ORDER (Listing~\ref{lst:random_order}) baut eine zufällige topologische Reihenfolge auf. In jeder
 Iteration stehen nur die Aufgaben zur Verfügung, die noch nicht gewählt sind,
 deren Vorgänger aber alle gewählt sind. Aus diesen Aufgaben wird eine gewählt.
-[Mindestens eine Aufgabe steht immer zur Verfügung, weil die Vorrangbeziehungen keine
-Kreise enthalten.]
+Mindestens eine Aufgabe steht immer zur Verfügung, weil die Vorrangbeziehungen keine
+Kreise enthalten.
 %\begin{lstlisting}[language=Python, caption=Auschnitt task assignment c Funktion]
 %    while len(order) < len(tasks):
 %        available = [t for t in tasks if t not in done and all(p in done for p in pred[t])]   
@@ -721,11 +721,11 @@ Kreise enthalten.]
 
 \end{lstlisting}
 
-[ASSIGN\_RANDOM\_STATION (Listing~\ref{lst:assign_random_station}) macht aus dieser Reihenfolge eine Zuordnung zu den Stationen.]
+ASSIGN\_RANDOM\_STATION (Listing~\ref{lst:assign_random_station}) macht aus dieser Reihenfolge eine Zuordnung zu den Stationen.
 ASSIGN\_RANDOM\_STATION erhält die Aufgaben nacheinander und ordnet jede einer
 zufälligen Station zu. Die Funktion weist zwischen lo und hi zu. lo ist die
-niedrigste Station, der eine Aufgabe zugeordnet werden kann. [Das ist die
-höchste Station ihrer Vorgänger, weil die Aufgabe nicht vor ihnen liegen darf.] Liegen zum
+niedrigste Station, der eine Aufgabe zugeordnet werden kann. Das ist die
+höchste Station ihrer Vorgänger, weil die Aufgabe nicht vor ihnen liegen darf. Liegen zum
 Beispiel die Vorgänger einer Aufgabe auf Station 2 und Station 3, ist lo gleich
 Station 3, weil dort der höchste Vorgänger liegt; die Funktion nimmt diesen
 höchsten Vorgänger und bietet ihn als niedrigste Station an, der die Aufgabe
@@ -744,11 +744,11 @@ Aufgaben an der Reihe ist, erhält sie selbst eine Station, beginnend bei dieser
 Station. So werden die Vorrangbeziehungen nie verletzt, das Ergebnis ist also
 zulässig.
 
-[Zwischen lo und hi liegt immer mindestens eine Station. lo ist entweder die erste Station
+Zwischen lo und hi liegt immer mindestens eine Station. lo ist entweder die erste Station
 oder die Station eines Vorgängers. Diese ist höchstens $m-1$, und hi ist immer $m-1$. Also
 ist lo nie größer als hi. Außerdem gibt es beim Zuordnen keine Obergrenze für die
 Stationslast, denn $c$ wird erst danach berechnet. Deshalb findet das Verfahren immer eine
-Startlösung.]
+Startlösung.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode ASSIGN\_RANDOM\_STATION (Python-Code siehe assign\_random\_stations in random\_solver.py), label=lst:assign_random_station]
     FUNCTION ASSIGN_RANDOM_STATION(sequence, predecessors, m)
@@ -788,8 +788,8 @@ SA verschiebt immer wieder eine Aufgabe in eine andere Station; wenn sich das
 Ergebnis verbessert oder gleich bleibt, wird die Änderung übernommen. Manchmal
 wird die Änderung auch übernommen, wenn sie schlechter ist.
 
-[SIMULATED\_ANNEALING (Listing~\ref{lst:simulated_annealing}) ist die Hauptfunktion. Zuerst werden sie und ihr Ablauf erklärt,
-danach die Funktionen, die sie aufruft.]
+SIMULATED\_ANNEALING (Listing~\ref{lst:simulated_annealing}) ist die Hauptfunktion. Zuerst werden sie und ihr Ablauf erklärt,
+danach die Funktionen, die sie aufruft.
 Der Experiment Runner ruft SIMULATED\_ANNEALING mit der Startlösung, den
 Vorgängern, den Nachfolgern, $m$ und den Bearbeitungszeiten auf. Er tut dies
 einmal für die RPW-Lösung und einmal für die Zufallslösung.
@@ -834,10 +834,10 @@ OUTPUT: best solution found: best, its cycle time: best_score
     RETURN best, best_score
 \end{lstlisting}
 
-Nachdem der Nachbar erzeugt [(Zeile~\ref{line:sa_neighbor})] und die Lösung bewertet
-ist [(Zeile~\ref{line:sa_score})], folgt als nächster
+Nachdem der Nachbar erzeugt (Zeile~\ref{line:sa_neighbor}) und die Lösung bewertet
+ist (Zeile~\ref{line:sa_score}), folgt als nächster
 Schritt die Entscheidung, die Änderung zu übernehmen oder nicht
-[(Zeile~\ref{line:sa_accept})]. Dies hängt
+(Zeile~\ref{line:sa_accept}). Dies hängt
 davon ab, ob c kleiner geworden oder gleich geblieben ist; in diesem Fall
 akzeptiert SA immer. Ist c größer geworden, akzeptiert SA manchmal; wie oft,
 hängt von der Temperatur T ab. Diese Implementierung von SA kann in Maßen auch
@@ -849,15 +849,15 @@ wird zurückgegeben. Außerdem wird die bisher beste Lösung getrennt vom Prozes
 gespeichert, weil die aktuelle Lösung schlechter werden darf, die
 Gesamtlösung jedoch nicht.
 
-Nach jeweils 100 Iterationen kühlt SA ab [(Zeile~\ref{line:sa_cool})]. T wird kleiner (T mal 0,95).
+Nach jeweils 100 Iterationen kühlt SA ab (Zeile~\ref{line:sa_cool}). T wird kleiner (T mal 0,95).
 Begonnen wird mit T=100, beendet wird, wenn T unter 0,001 fällt.
 
-[LIST\_TO\_DICT bringt die Startlösung in die Form, mit der SA arbeitet.]
+LIST\_TO\_DICT bringt die Startlösung in die Form, mit der SA arbeitet.
 Die Funktion LIST\_TO\_DICT erhält eine Liste von Stationen, die jeweils eine
 Liste von Aufgaben enthalten, und wandelt sie in ein Dictionary der Aufgaben
 um, in dem jeder Aufgabe genau eine Station zugeordnet ist. Die Verwendung
 eines Dictionarys hat bei SA den Vorteil, die Station einer bestimmten Aufgabe
-flexibel nachschlagen zu können. [Das ist zum Beispiel nötig, bevor SA eine Aufgabe
+flexibel nachschlagen zu können. Das ist zum Beispiel nötig, bevor SA eine Aufgabe
 verschiebt. SA muss dann wissen, in welchen Stationen ihre Vorgänger und Nachfolger
 liegen, um die erlaubten Stationen zu finden.
 
@@ -865,25 +865,25 @@ Im Beispiel mit den Aufgaben A bis D aus Abschnitt~\ref{sec:rpw_theory} liegen A
 Station 3. Will SA die Aufgabe C verschieben, schlägt es die Stationen von A, B und D
 nach. C darf nicht vor A und B und nicht hinter D liegen. Dieselbe Station wie ein
 Vorgänger oder Nachfolger ist erlaubt. Station 2 fällt weg, weil C dort schon liegt.
-Also bleiben Station 1 und Station 3.]
+Also bleiben Station 1 und Station 3.
 
-Das Dictionary macht [das Nachschlagen] sehr effizient, mit durchschnittlich $O(1)$ in der
+Das Dictionary macht das Nachschlagen sehr effizient, mit durchschnittlich $O(1)$ in der
 Big-O-Notation, was den Aufwand beim Prüfen von Nachbarn senkt, möglicherweise
 tausende Male in einer Schleife.
-[Der Experiment Runner ruft LIST\_TO\_DICT auf, bevor er SA startet.]
+Der Experiment Runner ruft LIST\_TO\_DICT auf, bevor er SA startet.
 In diesem Szenario erhöht die Wahl eines Dictionarys die Effizienz, weil das
 Nachschlagen, wo eine bestimmte Aufgabe liegt, sofort geschieht.
 Das Verschieben einer Aufgabe ist eine einzige Zuweisung. Eine Datenstruktur,
 bei der die gesamte Folge durchlaufen werden muss, um etwas zu finden oder zu
 ändern, ist aufwendiger als nötig.
 
-[IS\_FEASIBLE (Listing~\ref{lst:is_feasible}) prüft, ob eine Lösung alle Vorrangbeziehungen einhält.]
+IS\_FEASIBLE (Listing~\ref{lst:is_feasible}) prüft, ob eine Lösung alle Vorrangbeziehungen einhält.
 Die Funktion IS\_FEASIBLE erhält die Zuordnungen der Aufgaben zu den Stationen
 sowie ein Dictionary der Nachfolger und gibt einen booleschen Wert zurück,
 wahr oder falsch, je nachdem, ob die Lösung zulässig ist oder nicht.
 Die Funktion SIMULATED\_ANNEALING ruft IS\_FEASIBLE einmal zu Beginn auf, um die
-Zulässigkeit der Startlösung zu prüfen [(Zeile~\ref{line:sa_feasible} von
-SIMULATED\_ANNEALING)].
+Zulässigkeit der Startlösung zu prüfen (Zeile~\ref{line:sa_feasible} von
+SIMULATED\_ANNEALING).
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode IS\_FEASIBLE (Python-Code siehe sa\_solver.py), label=lst:is_feasible]
 FUNCTION IS_FEASIBLE(assignment, successors)
@@ -896,8 +896,8 @@ OUTPUT: boolean of feasibility
     RETURN TRUE
 \end{lstlisting}
 
-[OBJECTIVE (Listing~\ref{lst:objective}) ist die Zielfunktion. Sie bewertet eine Lösung, damit SA zwei Lösungen
-vergleichen kann.]
+OBJECTIVE (Listing~\ref{lst:objective}) ist die Zielfunktion. Sie bewertet eine Lösung, damit SA zwei Lösungen
+vergleichen kann.
 Die Zielfunktion berechnet die Stationslast jeder Station, wobei die größte
 Last c ist.
 Der Random-Solver und SIMULATED\_ANNEALING rufen OBJECTIVE mit der Zuordnung und
@@ -927,7 +927,7 @@ eine andere erlaubte Station verschiebt. Sie erhält als Argumente die
 Zuordnung, die Vorgänger, die Nachfolger, die Anzahl der Stationen sowie die
 maximale Anzahl der Versuche und gibt entweder einen zulässigen Nachbarn zurück
 oder nichts, falls sie keinen zulässigen Nachbarn findet. Sie wählt eine
-zufällige Aufgabe, holt lo und hi[, die niedrigste und die höchste erlaubte Station,]
+zufällige Aufgabe, holt lo und hi, die niedrigste und die höchste erlaubte Station,
 aus der Funktion BOUNDS und listet dann die
 Stationen von lo bis hi ohne die aktuelle Station auf. Wenn etwas übrig ist,
 kopiert sie die Zuordnung und verschiebt die Aufgabe in eine zufällige davon.
@@ -959,18 +959,18 @@ OUTPUT: neighbor or none
 
 \end{lstlisting}
 
-[BOUNDS (Listing~\ref{lst:bounds}) berechnet, in welche Stationen eine einzelne Aufgabe verschoben werden darf.
+BOUNDS (Listing~\ref{lst:bounds}) berechnet, in welche Stationen eine einzelne Aufgabe verschoben werden darf.
 SHIFT\_NEIGHBOR wählt diese Aufgabe zufällig aus und übergibt sie an BOUNDS. Das Ergebnis
-sind die niedrigste erlaubte Station lo und die höchste erlaubte Station hi.]
-Lo ist die Station des spätesten Vorgängers [dieser Aufgabe] oder die erste Station, wenn es
+sind die niedrigste erlaubte Station lo und die höchste erlaubte Station hi.
+Lo ist die Station des spätesten Vorgängers dieser Aufgabe oder die erste Station, wenn es
 keine Vorgänger gibt; hi ist die Station des frühesten Nachfolgers oder die
 letzte Station $m-1$, wenn es keine gibt. SHIFT\_NEIGHBOR und BOUNDS arbeiten in
 dieser Hinsicht gleich. BOUNDS erhält die aktuelle Zuordnung, sodass alle
 anderen Aufgaben bereits eine Station haben. SHIFT\_NEIGHBOR entfernt dann die
 eigene Station der Aufgabe aus den Stationen von lo bis hi. Die Funktion SHIFT\_NEIGHBOR ruft die Funktion BOUNDS auf.
-[Im Random-Solver ist hi dagegen immer die letzte Station, weil die Nachfolger der Aufgabe
+Im Random-Solver ist hi dagegen immer die letzte Station, weil die Nachfolger der Aufgabe
 dort noch keine Station haben. Bei SA haben bereits alle Aufgaben eine Station. Die Aufgabe
-darf deshalb nicht hinter ihren frühesten Nachfolger verschoben werden.]
+darf deshalb nicht hinter ihren frühesten Nachfolger verschoben werden.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode BOUNDS (Python-Code siehe sa\_solver.py), label=lst:bounds]
 FUNCTION BOUNDS(task, assignment successors, predecessors ,m)
@@ -1001,8 +1001,8 @@ OUTPUT: lo, hi
 Hat eine Aufgabe zum Beispiel Vorgänger auf den Stationen 1 und 2 und
 Nachfolger auf 5 und 6, darf die Aufgabe in 2, 3, 4, 5 zugeordnet werden. Die
 Stationen 2 und 5 sind erlaubt, weil gleiche Stationen erlaubt sind. Schließlich
-wählt [SHIFT\_NEIGHBOR] eine zufällige Station aus den erlaubten Stationen, außer
-der aktuellen Station [(Zeile~\ref{line:shift_random} von SHIFT\_NEIGHBOR)].
+wählt SHIFT\_NEIGHBOR eine zufällige Station aus den erlaubten Stationen, außer
+der aktuellen Station (Zeile~\ref{line:shift_random} von SHIFT\_NEIGHBOR).
 Die vorherige Berechnung von lo und hi stellt sicher, dass jede neue Station
 erlaubt ist.
 \\\\
@@ -1049,9 +1049,9 @@ Startlösungen aus. Dann wird beide Male das Ergebnis von SA auf Zulässigkeit
 geprüft, und anschließend wird das Ergebnis, falls zulässig, mit einem eigenen
 Eintrag angehängt, der den Instanznamen, die SA-Variante usw. enthält. Ist ein
 Ergebnis nicht zulässig, bricht der gesamte Lauf mit einem Fehler ab.
-[Diese Prüfung ist nur eine Absicherung, denn Simulated Annealing startet mit
+Diese Prüfung ist nur eine Absicherung, denn Simulated Annealing startet mit
 einer zulässigen Lösung und verschiebt Aufgaben nur innerhalb der erlaubten
-Stationen.]
+Stationen.
 Schließlich gibt der gesamte Lauf 2 Einträge zurück, nämlich die genauen
 Konfigurationen und die Liste der Ergebnisse.
 \subsection{evaluation\_job}
@@ -1068,13 +1068,13 @@ gleich oder schlechter ist, und berechnet die mittlere prozentuale Differenz.
 Ist zum Beispiel c\_random = 1100 und c\_rpw = 1045, so ist RPW in diesem Fall
 um (1100 - 1045) / 1100 = \underbar{5\%} besser.
 
-[Als Vergleichswert könnte man auch die untere Schranke $LC$ verwenden, zum
+Als Vergleichswert könnte man auch die untere Schranke $LC$ verwenden, zum
 Beispiel als Ersatz für die exakte Lösung des MIP-Solvers. $LC$ gibt aber nur an,
-welche Taktzeit rechnerisch nicht unterschritten werden kann.]
+welche Taktzeit rechnerisch nicht unterschritten werden kann.
 Die untere Schranke ist möglicherweise nicht das absolute Optimum, weil sie die
 Vorrangbeziehungen nicht berücksichtigt. Zum Beispiel kann es eine Linie geben,
-bei der keine Kombination die untere Schranke erreicht. [Der Abstand zu $LC$ zeigt
-also nicht sicher, wie weit eine Lösung vom tatsächlichen Optimum entfernt ist.]
+bei der keine Kombination die untere Schranke erreicht. Der Abstand zu $LC$ zeigt
+also nicht sicher, wie weit eine Lösung vom tatsächlichen Optimum entfernt ist.
 Das ist auch der Grund, warum
 die untere Schranke nicht in das Experiment einbezogen ist.
 
@@ -1107,7 +1107,7 @@ for c in range (obere_schranke, untere_schranke):
    if len(ergebnis) >= m
       return c
 \end{lstlisting}
-Die Grenzen sind vertauscht. Da range [ohne negative Schrittweite] nur aufwärts
+Die Grenzen sind vertauscht. Da range ohne negative Schrittweite nur aufwärts
 zählt, läuft die Schleife nicht. Der richtige Aufruf ist \texttt{range(LC, UC+1)}, da range den Endwert
 ausschließt. Auch die Bedingung \texttt{len(ergebnis) >= m} ist falsch. Eine
 Lösung ist nur mit \texttt{len(ergebnis) <= m} zulässig.
@@ -1122,12 +1122,12 @@ Drei Schwierigkeiten treten wiederholt auf:
 Insgesamt ist die Implementierung mäßig schwierig und führt zu einem tieferen
 Verständnis als die Theorie allein.
 \\\\
-{[}Der eigene Beitrag liegt im Entwurf der Architektur, im Parser, in der
+Der eigene Beitrag liegt im Entwurf der Architektur, im Parser, in der
 Instanz-Klasse und im Pseudocode (Abschnitt~\ref{sec:overview}). Die Umsetzung in
 Python erforderte eine Einarbeitung in die Sprache, deren Aufwand zu Beginn
 unterschätzt wurde. Wegen der begrenzten Bearbeitungszeit wurde der Experimentcode
 deshalb mit Unterstützung von KI erstellt. Die betroffenen Teile sind im
-Verzeichnis der KI-Nutzung (Abschnitt~\ref{sec:anhang_ki}) gekennzeichnet.]
+Verzeichnis der KI-Nutzung (Abschnitt~\ref{sec:anhang_ki}) gekennzeichnet.
 
 % \begin{table}[htbp]
 %   \centering

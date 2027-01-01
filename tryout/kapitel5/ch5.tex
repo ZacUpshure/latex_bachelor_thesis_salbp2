@@ -1,7 +1,7 @@
 \chapter{Ergebnisse}
 \label{ch:results}
 
-[Dieses Kapitel zeigt die Ergebnisse des Experiments und ordnet sie ein.
+Dieses Kapitel zeigt die Ergebnisse des Experiments und ordnet sie ein.
 \\\\
 Zuerst beschreibt Abschnitt~\ref{sec:test_method}, wie das Experiment aufgebaut ist und mit
 welchen Einstellungen es läuft. Abschnitt~\ref{sec:result} zeigt, wie oft der RPW-Start
@@ -10,13 +10,13 @@ besser, gleich oder schlechter ist als der Zufallsstart.
 Danach geht es ins Detail: Abschnitt~\ref{sec:outliers} betrachtet die Ausreißer,
 Abschnitt~\ref{sec:multiple_runs} prüft sie mit weiteren Seeds, und
 Abschnitt~\ref{sec:runtime} vergleicht Laufzeit und Suchverlauf. Zum Schluss ordnet
-Abschnitt~\ref{sec:discussion} die Ergebnisse ein und nennt ihre Grenzen.]
+Abschnitt~\ref{sec:discussion} die Ergebnisse ein und nennt ihre Grenzen.
 \\\\
-{[}\textbf{Hinweis zur KI-Nutzung:} Die statistische Auswertung in diesem Kapitel beruht
+\textbf{Hinweis zur KI-Nutzung:} Die statistische Auswertung in diesem Kapitel beruht
 größtenteils auf KI-generierten Inhalten und ist nicht als persönlicher Eigenanteil zu
 verstehen. Von der KI stammen der Code der Auswertung, die drei Diagramme, der
 Wilcoxon-Test sowie die Durchführung des zweiten Laufs und der Läufe mit den Seeds 1
-bis 20. Auch einen großen Teil der Texte hat die KI nach Vorgaben des Autors formuliert, siehe \ki{K24}.]
+bis 20. Auch einen großen Teil der Texte hat die KI nach Vorgaben des Autors formuliert, siehe \ki{K24}.
 
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
@@ -50,16 +50,16 @@ finalen Durchführung des Experiments verwendet wird:
   \end{tabular}
 \end{table}
 \\
-{[}Zusätzlich wurde ein zweiter Lauf aller 525 Instanzen mit Seed 1 durchgeführt.
+Zusätzlich wurde ein zweiter Lauf aller 525 Instanzen mit Seed 1 durchgeführt.
 Die sechs Instanzen mit dem größten Unterschied zwischen RPW-Start und
 Zufallsstart, jeweils drei zugunsten jeder Startlösung, wurden außerdem mit den
-Seeds 1 bis 20 erneut gerechnet. Alle übrigen Einstellungen blieben unverändert.]
+Seeds 1 bis 20 erneut gerechnet. Alle übrigen Einstellungen blieben unverändert.
 \\\\
 Das Ziel von SALBP-2, wie es in der gesamten Arbeit behandelt wird, ist die
 Minimierung der Taktzeit. Daraus folgt, dass eine kleinere Taktzeit eine
 bessere Lösung bedeutet. Somit besteht eine einfache Betrachtung der
-Ergebnisse darin, zu prüfen, ob [das Ergebnis von SA mit der RPW-Startlösung
-besser, gleich oder schlechter ist als mit der zufälligen Startlösung].
+Ergebnisse darin, zu prüfen, ob das Ergebnis von SA mit der RPW-Startlösung
+besser, gleich oder schlechter ist als mit der zufälligen Startlösung.
 Zusätzlich wird eine mittlere Differenz berechnet, um den Durchschnittsfall zu
 sehen.
 \\\\
@@ -94,7 +94,7 @@ Tabelle~\ref{tab:results} zeigt, wie oft der RPW-Start zu einem besseren,
 schlechteren oder gleichen Ergebnis führt, sowie die mittlere Differenz.
 \begin{table}[htbp]
   \centering
-  \caption{Ergebnisse des Experiments [(Seed 42)]}
+  \caption{Ergebnisse des Experiments (Seed 42)}
   \label{tab:results}
   \begin{tabular}{@{}lllp{6.5cm}@{}}
     \toprule
@@ -114,11 +114,11 @@ Instanzen die Taktzeit nach SA mit dem RPW-Start um 0,33\,\% kürzer ist als mit
 dem zufälligen Start. In diesem Setting liegt die RPW-Startlösung in etwa drei
 von fünf Fällen vorn.
 \\\\
-{[}Tabelle~\ref{tab:results_seed1} zeigt dieselbe Auswertung für den zweiten Lauf
-mit Seed 1.]
+Tabelle~\ref{tab:results_seed1} zeigt dieselbe Auswertung für den zweiten Lauf
+mit Seed 1.
 \begin{table}[htbp]
   \centering
-  \caption{[Ergebnisse des zweiten Laufs (Seed 1)]}
+  \caption{Ergebnisse des zweiten Laufs (Seed 1)}
   \label{tab:results_seed1}
   \begin{tabular}{@{}lllp{6.5cm}@{}}
     \toprule
@@ -134,16 +134,16 @@ mit Seed 1.]
   \end{tabular}
 \end{table}
 \\
-{[}Der Wilcoxon-Vorzeichen-Rang-Test~\cite{wilcoxon1945} prüft, ob sich dieser
+Der Wilcoxon-Vorzeichen-Rang-Test~\cite{wilcoxon1945} prüft, ob sich dieser
 Vorteil durch Zufall erklären lässt. Er vergleicht für jede Instanz
 das Ergebnis mit RPW-Start und das Ergebnis mit Zufallsstart. In beiden Läufen
 ist der Vorteil des RPW-Starts statistisch signifikant ($p < 0{,}001$), also
 kaum durch Zufall zu erklären. Das bedeutet aber nicht, dass der Vorteil groß
-ist: Er bleibt mit durchschnittlich 0,33\,\% und 0,28\,\% klein.]
+ist: Er bleibt mit durchschnittlich 0,33\,\% und 0,28\,\% klein.
 \\\\
-Einige wichtige Einschränkungen sind zu beachten: [Alle 525 Instanzen werden
+Einige wichtige Einschränkungen sind zu beachten: Alle 525 Instanzen werden
 nur mit zwei verschiedenen Seeds gerechnet. Nur für sechs Ausreißer gibt es
-weitere Läufe mit den Seeds 1 bis 20.] Außerdem betrachtet das Experiment nur
+weitere Läufe mit den Seeds 1 bis 20. Außerdem betrachtet das Experiment nur
 Instanzen mit genau n=50 Aufgaben, sodass nicht berücksichtigt ist, wie sich
 das Verhalten ändert, wenn die Instanzen größer oder kleiner werden. Die
 untere Schranke und der MIP-Solver werden im Experiment nicht als Referenzpunkt
@@ -151,10 +151,10 @@ verwendet.
   
 Obwohl sich der Unterschied unter den gegebenen Bedingungen vermutlich nicht
 stark ändern würde, ist die Implementierung des Algorithmus, der die zufällige
-Lösung erzeugt, nicht optimal. [Gemeint ist die Implementierung selbst: Sie
+Lösung erzeugt, nicht optimal. Gemeint ist die Implementierung selbst: Sie
 wählt für jede Aufgabe eine zufällige Station zwischen der höchsten Station
 ihrer Vorgänger und der letzten Station. Dadurch sammeln sich die Aufgaben in
-den hinteren Stationen.] Hier ist nur ein Ausschnitt gezeigt (Listing~\ref{lst:runlog_c}), dieses
+den hinteren Stationen. Hier ist nur ein Ausschnitt gezeigt (Listing~\ref{lst:runlog_c}), dieses
 Verhalten tritt jedoch im gesamten Experiment auf.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log (pipeline\_controller.py), label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
@@ -194,11 +194,11 @@ und ist daher sehr hoch.
 \\\\
 Im Vergleich dazu sind die RPW-Startlösungen ausgeglichener (Listing~\ref{lst:runlog_rpw}). Das ist zu
 erwarten, weil der Algorithmus die Stationen entsprechend einem vorgegebenen
-Zielwert für die Taktzeit ausgeglichen hält. [Die beiden Beispiele stammen von
+Zielwert für die Taktzeit ausgeglichen hält. Die beiden Beispiele stammen von
 verschiedenen Instanzen, denn es geht nicht um eine bestimmte Instanz, sondern
 um den Unterschied zwischen den Startlösungen. Im Mittel über alle 525
 Instanzen liegen bei der Zufallslösung 89\,\% der Aufgaben in den letzten
-beiden Stationen, bei der RPW-Startlösung sind es 29\,\%.]
+beiden Stationen, bei der RPW-Startlösung sind es 29\,\%.
 \begin{lstlisting}[language=Python, caption=Ausschnitt raw\_results.json (export\_job.py), label=lst:runlog_rpw]
 ...  
 {
@@ -225,24 +225,24 @@ Zumindest in diesem speziellen Setting trifft dies auch für SA zu, was die
 Forschungsfrage beantwortet. Die Frage, wie sich dies abhängig von der
 Instanzgröße verändert, bleibt offen.
 
-\section{[Ausreißer]}
+\section{Ausreißer}
 \label{sec:outliers}
-[Die mittlere Differenz von 0,33\,\% zeigt nicht, wie unterschiedlich die
+Die mittlere Differenz von 0,33\,\% zeigt nicht, wie unterschiedlich die
 einzelnen Instanzen ausfallen. Abbildung~\ref{fig:diff_distribution} zeigt
 deshalb die Differenz für jede der 525 Instanzen, unten als Histogramm und oben
 als Boxplot. Die waagerechte Achse zeigt die Differenz der Taktzeit $c$ in
 Prozent, die senkrechte Achse im Histogramm die Anzahl der Instanzen. Null bedeutet, dass beide Startlösungen zu einer gleich guten Lösung
 führen. Werte rechts der Null bedeuten, dass der RPW-Start besser ist, Werte
-links der Null, dass der Zufallsstart besser ist.]
+links der Null, dass der Zufallsstart besser ist.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\linewidth]{differenz_verteilung_de}
-  \caption[Verteilung der Differenz pro Instanz]{[Verteilung der Differenz pro
-  Instanz (Seed 42, Diagramm KI-generiert)]}
+  \caption[Verteilung der Differenz pro Instanz]{Verteilung der Differenz pro
+  Instanz (Seed 42, Diagramm KI-generiert)}
   \label{fig:diff_distribution}
 \end{figure}
 
-[Im Histogramm ist der Balken zwischen 0\,\% und $+0{,}25$\,\% am höchsten. In
+Im Histogramm ist der Balken zwischen 0\,\% und $+0{,}25$\,\% am höchsten. In
 diesem Bereich liegen 93 Instanzen, darunter die 36 Instanzen, bei denen beide
 Startlösungen gleich gut sind.
 \\\\
@@ -260,24 +260,24 @@ Instanzen wieder Ausreißer.
 Bei den meisten Instanzen (325 von 525) hat der RPW-Start einen Vorteil, der
 aber meist klein ist. Im Durchschnitt ist er mit 0,33\,\% vernachlässigbar. Die
 Ausreißer sind Randfälle und für das Gesamtergebnis nicht maßgeblich. Ohne sie
-liegt die mittlere Differenz bei 0,28\,\% und damit fast gleich.]
+liegt die mittlere Differenz bei 0,28\,\% und damit fast gleich.
 
-\section{[Mehrere Läufe]}
+\section{Mehrere Läufe}
 \label{sec:multiple_runs}
-[Abbildung~\ref{fig:multiple_seeds} zeigt sechs Instanzen, die im Hauptlauf mit
+Abbildung~\ref{fig:multiple_seeds} zeigt sechs Instanzen, die im Hauptlauf mit
 Seed 42 Ausreißer waren, und zwar die drei stärksten auf jeder Seite. Die
 Instanzen stehen auf der senkrechten Achse. Die waagerechte Achse zeigt wie in
 Abbildung~\ref{fig:diff_distribution} die Differenz der Taktzeit $c$ in Prozent.
-Rechts der Null war der RPW-Start besser, links der Null der Zufallsstart.]
+Rechts der Null war der RPW-Start besser, links der Null der Zufallsstart.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{mehrere_seeds_de}
-  \caption[Sechs Ausreißer mit 20 weiteren Seeds]{[Sechs Ausreißer mit 20
-  weiteren Seeds (Diagramm KI-generiert)]}
+  \caption[Sechs Ausreißer mit 20 weiteren Seeds]{Sechs Ausreißer mit 20
+  weiteren Seeds (Diagramm KI-generiert)}
   \label{fig:multiple_seeds}
 \end{figure}
 
-[Jede Instanz wurde 20-mal mit den Seeds 1 bis 20 gerechnet. Jeder blaue Punkt
+Jede Instanz wurde 20-mal mit den Seeds 1 bis 20 gerechnet. Jeder blaue Punkt
 steht für einen dieser Läufe. Der schwarze Strich ist der Mittelwert der 20
 Läufe. Die orange Raute zeigt zum Vergleich das Ergebnis aus dem Hauptlauf mit
 Seed 42.
@@ -293,11 +293,11 @@ Das spricht dafür, dass der Vorteil hier kein Zufall ist. Die Ergebnisse kippen
 nicht in beide Richtungen, sondern der RPW-Start ist 15-mal besser und 5-mal
 gleich gut. Auch in den beiden Läufen über alle 525 Instanzen (Seed 42 und
 Seed 1) war Instanz 509 ein Ausreißer zugunsten des RPW-Starts. Der Vorteil ist
-hier also stabil.]
+hier also stabil.
 
-\section{[Laufzeit und Suchverlauf]}
+\section{Laufzeit und Suchverlauf}
 \label{sec:runtime}
-[Ein SA-Lauf dauert mit beiden Startlösungen im Mittel rund 440\,ms. Der Grund
+Ein SA-Lauf dauert mit beiden Startlösungen im Mittel rund 440\,ms. Der Grund
 ist, dass SA immer genau 22.500 Schritte macht, egal wie gut die Startlösung
 ist. Die Startlösungen selbst sind viel schneller berechnet: RPW braucht im Mittel
 etwa 10\,ms, die Zufallslösung etwa 1\,ms. RPW braucht länger, weil es einen Wert für
@@ -318,16 +318,16 @@ Schritt von diesem einen Wert abweicht. Liegt zum Beispiel die orange Linie bei
 10\,\%, ist die Taktzeit im Lauf mit Zufallsstart an dieser Stelle 10\,\% länger
 als die der RPW-Startlösung. Bei 0\,\% ist sie genauso lang. Unter 0\,\% hat SA
 eine bessere Lösung als die RPW-Startlösung gefunden. Je tiefer die Linie liegt,
-desto besser ist die Lösung.]
+desto besser ist die Lösung.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\linewidth]{suchverlauf_de}
-  \caption[Suchverlauf von SA mit beiden Startlösungen]{[Suchverlauf von SA mit
-  beiden Startlösungen (Seed 42, Diagramm KI-generiert)]}
+  \caption[Suchverlauf von SA mit beiden Startlösungen]{Suchverlauf von SA mit
+  beiden Startlösungen (Seed 42, Diagramm KI-generiert)}
   \label{fig:search_progress}
 \end{figure}
 
-[Bei der aktuellen Lösung steigt die Linie mit RPW-Start zuerst auf etwa
+Bei der aktuellen Lösung steigt die Linie mit RPW-Start zuerst auf etwa
 26\,\%, weil SA am Anfang auch schlechtere Lösungen akzeptiert. Danach sinkt sie
 in Richtung 0\,\%. Der Zufallsstart beginnt mit einer viel längeren Taktzeit, im
 Mittel 452\,\% über der RPW-Startlösung. Dieser Anfang liegt außerhalb des
@@ -336,11 +336,11 @@ Bildes, deshalb kommt die Linie von oben.
 Nach etwa 5.000 Schritten liegen die Linien in beiden Bildern fast aufeinander.
 Obwohl der Zufallsstart mit einer weitaus längeren Taktzeit beginnt, holt er den
 Rückstand also früh in der Suche fast vollständig auf. Bei der besten Lösung
-bleibt der RPW-Start bis zum Ende leicht vorn.]
+bleibt der RPW-Start bis zum Ende leicht vorn.
 
-\section{[Einordnung und Grenzen]}
+\section{Einordnung und Grenzen}
 \label{sec:discussion}
-[Unter den untersuchten Bedingungen lohnt sich der RPW-Start für SA kaum. Sein
+Unter den untersuchten Bedingungen lohnt sich der RPW-Start für SA kaum. Sein
 Vorteil beträgt im ersten Lauf durchschnittlich 0,33\,\% und im zweiten Lauf
 0,28\,\%. Diese Werte sind so niedrig, dass der Unterschied vernachlässigbar
 ist. Das stützt die Aussage von Scholl und
@@ -358,4 +358,4 @@ Seeds gerechnet. Der MIP-Solver wurde wegen seiner langen Laufzeit nicht
 einbezogen. Deshalb ist nicht bekannt, wie weit die Lösungen vom Optimum
 entfernt sind. Außerdem wurden nur Instanzen mit 50 Aufgaben und 7 Stationen
 sowie nur eine Einstellung der SA-Parameter betrachtet. Ob die Startlösung zum
-Beispiel bei einer niedrigeren Starttemperatur wichtiger wird, bleibt offen.]
+Beispiel bei einer niedrigeren Starttemperatur wichtiger wird, bleibt offen.

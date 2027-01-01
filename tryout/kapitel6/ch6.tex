@@ -5,14 +5,14 @@ Ziel, die Taktzeit $c$ zu minimieren.
 Die Frage ist, ob die Güte der Startlösung einen großen Einfluss auf das
 Ergebnis von Simulated Annealing hat. Sie ergibt sich aus den Befunden von
 \cite[Abschn.~5.3.2--5.3.3]{scholl2006} zur selben Frage bei der Tabu-Suche
-[für SALBP-2],
+für SALBP-2,
 und die Ergebnisse stützen deren Aussagen weiter.
 \\\\
 Das Experiment verwendet 525 Instanzen mit n=50 Aufgaben, m=7 Stationen und
 einen Random Seed von 42. Der RPW-Start führt in 325 Fällen zu einem besseren,
 in 164 Fällen zu einem schlechteren und in 36 Fällen zu einem gleichen
 Ergebnis. Die mittlere Differenz beträgt 0,33\,\% zugunsten des RPW-Starts.
-[Ein zweiter Lauf mit Seed 1 bestätigt das mit einer mittleren Differenz von 0,28\,\%.]
+Ein zweiter Lauf mit Seed 1 bestätigt das mit einer mittleren Differenz von 0,28\,\%.
 RPW hat zu Beginn einen großen Vorsprung, aber SA holt größtenteils auf, sodass
 nur ein kleiner Vorteil bleibt.
 \\\\
@@ -23,8 +23,8 @@ aus.
 \\\\
 Die Untersuchung hat mehrere Einschränkungen. Sie verwendet nur Instanzen mit
 50 Aufgaben, daher bleibt das Verhalten bei größeren oder kleineren Instanzen
-offen. [Im ersten Lauf wird nur ein Seed verwendet, in einem zweiten Lauf ein
-weiterer, und für sechs Ausreißer zusätzlich die Seeds 1 bis 20.] SA wendet nur
+offen. Im ersten Lauf wird nur ein Seed verwendet, in einem zweiten Lauf ein
+weiterer, und für sechs Ausreißer zusätzlich die Seeds 1 bis 20. SA wendet nur
 Shifts und keine Swaps an.
 Die zufälligen Startlösungen sind sehr unausgeglichen. Der größte Teil des
 Codes stützt sich auf KI-Gerüste und bestehende Implementierungen.
@@ -32,30 +32,30 @@ Die Übersetzung theoretischer Konzepte in Code ist
 mit Abstand die größte Herausforderung (Abschnitt~\ref{sec:challenges}).
 \\\\
 Eine exakte Referenz kann zeigen, wie weit die Ergebnisse vom Optimum entfernt
-sind. Der MIP-Solver ist KI-generiert und [sein Aufruf ist] auskommentiert, teilweise wegen seiner
+sind. Der MIP-Solver ist KI-generiert und sein Aufruf ist auskommentiert, teilweise wegen seiner
 Laufzeit. Die untere Schranke ist kein vollwertiger Ersatz, da sie die
-Vorrangbeziehungen ignoriert und möglicherweise nicht erreichbar ist. [Mit passender
+Vorrangbeziehungen ignoriert und möglicherweise nicht erreichbar ist. Mit passender
 Hardware können die Ergebnisse des MIP-Solvers als Referenzwert einbezogen werden.
-Unabhängig davon können auch größere Instanzen betrachtet werden.]
+Unabhängig davon können auch größere Instanzen betrachtet werden.
 \\\\
-{[}Für den Zufallsstart kann eine andere Implementierung gewählt werden, bei der die
+Für den Zufallsstart kann eine andere Implementierung gewählt werden, bei der die
 Lösungen nicht so unausgewogen ausfallen. Bisher erhalten die letzten beiden Stationen
 den Großteil der Aufgaben. Da die Station mit der höchsten Last die Taktzeit bestimmt,
 ist diese sehr hoch (Abschnitt~\ref{sec:result}). Es gibt viele andere zufällige
 Startlösungen. Werden auch solche betrachtet, können die Ergebnisse anders ausfallen.
 Auch SA kann erweitert werden, indem neben Shifts auch Swaps verwendet werden. Dadurch
-gibt es mehr Möglichkeiten, die Lasten zwischen den Stationen auszugleichen.]
+gibt es mehr Möglichkeiten, die Lasten zwischen den Stationen auszugleichen.
 
 \vspace{\baselineskip}
-[Der] Automobilbau ist kaum behandelt. [Eine reale Fertigungslinie im Automobilbau
+Der Automobilbau ist kaum behandelt. Eine reale Fertigungslinie im Automobilbau
 ist deutlich komplexer als das Modell. Theorie und Experiment verallgemeinern: Alle
 Stationen sind gleich ausgestattet, und jede Station kann jede Aufgabe ausführen
 (Abschnitt~\ref{subsec:salbp2}, \cite[Abschn.~2]{scholl2006}). In einer
 Automobilfertigungslinie sind die Stationen dagegen unterschiedlich ausgestattet, und
-es gibt zusätzlich Rüstzeiten.] [Auch unabhängig vom Automobilbau gibt es
-Erweiterungen des Modells, zum Beispiel mit] schwankenden
-Bearbeitungszeiten~\cite{suresh1994} und [parallelen
-Stationen]~\cite{mcmullen1998}. Solche Anwendungsfälle sind
+es gibt zusätzlich Rüstzeiten. Auch unabhängig vom Automobilbau gibt es
+Erweiterungen des Modells, zum Beispiel mit schwankenden
+Bearbeitungszeiten~\cite{suresh1994} und parallelen
+Stationen~\cite{mcmullen1998}. Solche Anwendungsfälle sind
 eine sinnvolle Erweiterung.
 % Verhindert, dass das Zitat oben über den rechten Rand ragt
 \emergencystretch=3em\par\emergencystretch=0pt

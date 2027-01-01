@@ -7,7 +7,7 @@
 
 \chapter{Theoretischer Hintergrund}
 
-[Dieses Kapitel erklärt die Grundlagen, die für das Experiment nötig sind. Es geht vom
+Dieses Kapitel erklärt die Grundlagen, die für das Experiment nötig sind. Es geht vom
 Problem zu den Verfahren, die es lösen.
 \\\\
 Zuerst stellt Abschnitt~\ref{sec:basics} das Problem vor: die Varianten von SALBP, dann
@@ -17,13 +17,13 @@ erklärt Simulated Annealing, das eine Startlösung schrittweise verbessert.
 \\\\
 Zum Schluss beschreibt Abschnitt~\ref{sec:exact_methods} exakte Verfahren und das MIP-Modell.
 Es gibt SALBP-2 als mathematisches Modell an, wird im Experiment aber wegen seiner Laufzeit
-nicht verwendet.]
+nicht verwendet.
 
 \section{Grundbegriffe und SALBP}
 \label{sec:basics}
 
-[Zuerst werden die Varianten von SALBP vorgestellt. Danach wird SALBP-2 genauer
-beschrieben, und die Notation wird eingeführt.]
+Zuerst werden die Varianten von SALBP vorgestellt. Danach wird SALBP-2 genauer
+beschrieben, und die Notation wird eingeführt.
 
 \subsection{Klassifikation von SALBP}
 \label{subsec:klassifikation}
@@ -76,18 +76,18 @@ sein muss, bevor die Aufgabe $a_j$ beginnen kann. Ist die Beziehung unmittelbar
 vorgegeben, ist $a_j$ ein direkter Nachfolger von $a_h$. Ergibt sie sich erst
 über eine Kette von Beziehungen, ist $a_j$ ein indirekter Nachfolger von $a_h$.
 Alle Stationen $s_1,\dots,s_m$ sind gleich ausgestattet, sodass jede Station
-jede Aufgabe ausführen kann. [Der Index $j$ steht in dieser Arbeit für eine Aufgabe
+jede Aufgabe ausführen kann. Der Index $j$ steht in dieser Arbeit für eine Aufgabe
 und läuft von $1$ bis $n$, geschrieben $j=1,\dots,n$. Der Index $k$ steht für eine
 Station und läuft von $1$ bis $m$, geschrieben $k=1,\dots,m$. Die Anzahlen $n$ und
 $m$ hängen von der jeweiligen Instanz ab. Diese Schreibweise folgt Scholl und
-Becker~\cite[Abschn.~2]{scholl2006}.]
+Becker~\cite[Abschn.~2]{scholl2006}.
 
-[Jedes Werkstück durchläuft die Stationen der Reihe nach, von $s_1$ bis $s_m$. Werden
+Jedes Werkstück durchläuft die Stationen der Reihe nach, von $s_1$ bis $s_m$. Werden
 zwei Stationen verglichen, steht $l$ für die zweite Station. Die Schreibweise $k < l$
 bedeutet, dass die Nummer $k$ kleiner ist als die Nummer $l$, Station $s_k$ kommt also
 vor Station $s_l$. Dann werden die Aufgaben in $s_k$ vor den Aufgaben in $s_l$
 ausgeführt. Ist zum Beispiel $k = 1$ und $l = 3$, werden die Aufgaben in Station 1 vor
-den Aufgaben in Station 3 ausgeführt.]
+den Aufgaben in Station 3 ausgeführt.
 
 Eine 
 minimale Taktzeit entspricht der minimalen größten Stationszeit, 
@@ -95,8 +95,8 @@ $c = \max_k t(S_k)$, und damit der maximalen Produktionsrate.
 Die formale Modellierung als Mixed-Integer-Programm (MIP) folgt in Abschnitt~\ref{sec:exact_methods}.
 \\
 Ein Fahrrad wird an drei Stationen montiert; der Rahmen kommt zuerst.
-[Abbildung~\ref{fig:salbp2_example} zeigt, wie die Aufgaben A bis F auf die Stationen
-verteilt sind. Die Pfeile stehen für die Vorrangbeziehungen.]
+Abbildung~\ref{fig:salbp2_example} zeigt, wie die Aufgaben A bis F auf die Stationen
+verteilt sind. Die Pfeile stehen für die Vorrangbeziehungen.
 
 \begin{figure}[htbp]
   \centering
@@ -141,11 +141,11 @@ verteilt sind. Die Pfeile stehen für die Vorrangbeziehungen.]
     \node[align=center] at (4,-3.8)
       {Taktzeit $c = 10\,$s \quad mit $c \geq \max_k t(S_k)$};
   \end{tikzpicture}
-  \caption{[Beispiel für SALBP-2: Montage eines Fahrrads an drei Stationen]}
+  \caption{Beispiel für SALBP-2: Montage eines Fahrrads an drei Stationen}
   \label{fig:salbp2_example}
 \end{figure}
-[Im Beispiel ist die Taktzeit mit $c = 10\,$s vorgegeben. Mit dieser Zuordnung wären
-auch $9\,$s möglich, weil die größte Stationszeit $9\,$s beträgt.] Die Durchlaufzeit
+Im Beispiel ist die Taktzeit mit $c = 10\,$s vorgegeben. Mit dieser Zuordnung wären
+auch $9\,$s möglich, weil die größte Stationszeit $9\,$s beträgt. Die Durchlaufzeit
 beträgt $m \cdot c = 3 \cdot 10 = \underline{30s}$.
 Tabelle~\ref{tab:bearbeitungszeit_beispiel} zeigt die Bearbeitungszeiten der Aufgaben.
 \begin{table}[htbp]
@@ -164,7 +164,7 @@ Tabelle~\ref{tab:bearbeitungszeit_beispiel} zeigt die Bearbeitungszeiten der Auf
 Ihre Summe ist $\sum t_j = 5+3+4+6+2+4 = \underline{24s}$. Die Leerzeit beträgt
 $m \cdot c - \sum t_j = 30s - 24s = \underline{6s}$.
 Somit ist der Bandwirkungsgrad $E = \frac{\sum t_j}{m \cdot c} = \frac{24s}{30s} = \underline{0{,}8 = 80\,\%}$.
-[Bei $100\,\%$ gäbe es keine Leerzeit.]\\
+Bei $100\,\%$ gäbe es keine Leerzeit.\\
 Die untere Schranke ist $\max\bigl\{ \max_j t_j,\ \bigl\lceil \frac{\sum t_j}{m} \bigr\rceil \bigr\} = \max\{6, 8\} = \underline{8s}$.\\
 \ki[1LE3-HO8K-SU6R-D14D]{K03}
 
@@ -183,7 +183,7 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
 
 \begin{table}[htbp]
   \centering
-  \caption[Notationen von SALBP]{Notationen von SALBP [nach \cite[Tab.~2]{scholl2006}]}
+  \caption[Notationen von SALBP]{Notationen von SALBP nach \cite[Tab.~2]{scholl2006}}
   \label{tab:notation_salbp}
   \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
     \toprule
@@ -211,17 +211,17 @@ Konstruktionsheuristik. Diese Verfahren nutzen die Prioritätswerte, die für di
 aufgrund der Bearbeitungszeit und der Vorrangbeziehungen berechnet werden.
 Beim RPW ist der Zahlenwert, der einer Aufgabe zugeordnet wird, die jeweils eigene
 Bearbeitungszeit, addiert mit den Bearbeitungszeiten aller direkten und indirekten Nachfolger dieser Aufgabe~\cite{helgeson1961}.
-[Eine Aufgabe bekommt also einen hohen Wert, wenn sie selbst lange dauert oder wenn nach
+Eine Aufgabe bekommt also einen hohen Wert, wenn sie selbst lange dauert oder wenn nach
 ihr noch viel Arbeit folgt. In Abbildung~\ref{fig:salbp2_example} hat Aufgabe B zum
 Beispiel den Wert $3 + 6 + 4 = 13$, weil nach ihr noch D und F folgen. Aufgabe D dauert
-zwar länger, hat aber nur den Wert $6 + 4 = 10$.]
+zwar länger, hat aber nur den Wert $6 + 4 = 10$.
 Die Aufgaben werden nach monoton nicht steigenden Prioritätswerten
 sortiert, jeder Wert ist also kleiner oder gleich dem Wert des Vorgängers
 in der Liste. Also $p1 \geq p2 \geq p3 \dots$. Bei einer strikt fallenden
 Folge wären gleiche Werte verboten. Daher wird auch "'nicht steigend"' statt "'fallend"' verwendet,
 um Gleichstände zu beachten. Das wird gemacht, um die Prioritätsliste zu ermitteln. 
 Das ist die Reihenfolge, in der die Aufgaben abgearbeitet werden. Nach Scholl und Becker werden dabei die Stationen nacheinander belegt, wobei
-jeweils die erste Aufgabe der Liste, [deren Vorgänger schon alle zugeordnet sind und]
+jeweils die erste Aufgabe der Liste, deren Vorgänger schon alle zugeordnet sind und
 die noch in die Restzeit der Station passt, zugeordnet wird und die nächste Station belegt wird, sobald keine
 Aufgabe mehr passt \cite[Abschn.~5.1.1]{scholl2006}.
 Den Ablauf dieser Zuordnung zeigt der Pseudocode in Listing~\ref{lst:task_assignment_c}.
@@ -235,7 +235,7 @@ $A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$ und die Prioritätsliste
 $\{A, B, C, D\}$. Die Bezeichnung einer Aufgabe gibt dabei nicht ihre Priorität an. Nur bei
 gleichem Positionsgewicht wird in der Implementierung die Aufgabe mit der
 kleineren Nummer zuerst gewählt. Station 1 hat A und B, also $4+2 = 6$. C würde nicht mehr passen,
-weil $6+3 > 7$ ist. Station 2 kann nur noch C aufnehmen[, weil D mit $3+5 > 7$ nicht mehr passt]. Und Station 3 bekommt dann D. 
+weil $6+3 > 7$ ist. Station 2 kann nur noch C aufnehmen, weil D mit $3+5 > 7$ nicht mehr passt. Und Station 3 bekommt dann D. 
 \ki[TMB5-ZXS4-NOQK-Y7DL]{K01}
 \\\\
 Es ist wichtig, zwischen der Prioritätsregel und dem Konstruktionsschema zu unterscheiden.
@@ -249,17 +249,17 @@ Schema füllt immer nur eine Station zur selben Zeit, während die anderen Stati
 für die Zuordnung geschlossen sind, bis die nächste Station $k+1$ für die
 Zuordnung belegt wird. Das aufgabenorientierte Schema ordnet auch die Aufgaben
 den Stationen zu, jedoch sind dabei mehrere Stationen zur selben Zeit geöffnet.
-[Die Aufgabe mit der höchsten Priorität kommt dann in die früheste Station, in die sie
-passt.] \cite[Abschn.~5.1.1]{scholl2006}
+Die Aufgabe mit der höchsten Priorität kommt dann in die früheste Station, in die sie
+passt. \cite[Abschn.~5.1.1]{scholl2006}
 Das stationsorientierte Schema wird verwendet, weil es einfach zu
-implementieren ist. [Auf das Ergebnis hat diese Wahl keinen Einfluss: Nach Scholl und Becker
+implementieren ist. Auf das Ergebnis hat diese Wahl keinen Einfluss: Nach Scholl und Becker
 liefern beide Schemata beim Positionsgewicht dieselbe Lösung, weil jede Aufgabe ein
-kleineres Positionsgewicht hat als ihre Vorgänger \cite[Abschn.~5.1.1]{scholl2006}.]
+kleineres Positionsgewicht hat als ihre Vorgänger \cite[Abschn.~5.1.1]{scholl2006}.
 \ki[NGTW-BG0U-E6FE-SQ2C]{K01}
 \\\\
 MaxPW ist die Prioritätsregel, die im Rahmen der Arbeit verwendet wird.
-[Die Abkürzung steht für "'maximum positional weight"', also das größte Positionsgewicht
-zuerst. Das Verfahren mit dieser Regel heißt RPW \cite[Abschn.~5.1.1]{scholl2006}.]
+Die Abkürzung steht für "'maximum positional weight"', also das größte Positionsgewicht
+zuerst. Das Verfahren mit dieser Regel heißt RPW \cite[Abschn.~5.1.1]{scholl2006}.
 Sei $t_j$ die Bearbeitungszeit der Aufgabe $a_j$ und $F_j^*$ die Menge aller
 ihrer Nachfolger. Dann ist das Positionsgewicht $pw_j$, entsprechend der oben in
 Worten beschriebenen Definition, formal \cite[Tab.~8]{scholl2006}:
@@ -268,22 +268,22 @@ Worten beschriebenen Definition, formal \cite[Tab.~8]{scholl2006}:
 \] 
 RPW kann SALBP-2 nicht direkt lösen, weil RPW Aufgaben nach Positionsgewicht
 auf Stationen zuordnet, bis $c$ voll ist. Dafür muss aber $c$ bekannt sein.
-[RPW ist damit ein Verfahren für SALBP-1] (Minimierung der Stationsanzahl $m$ bei gegebenem $c$,
+RPW ist damit ein Verfahren für SALBP-1 (Minimierung der Stationsanzahl $m$ bei gegebenem $c$,
 siehe Tabelle \ref{tab:klassifizierung_salbp}).
-[RPW gehört bei Scholl und Becker zu den heuristischen Konstruktionsverfahren
+RPW gehört bei Scholl und Becker zu den heuristischen Konstruktionsverfahren
 \cite[Abschn.~5.1]{scholl2006}. Die Lösung, die RPW findet, ist deshalb nur eine heuristische
-Lösung und keine gesichert optimale Lösung.]
+Lösung und keine gesichert optimale Lösung.
 Bei SALBP-F sind alle Parameter bekannt und es wird nur gefragt, ob eine Lösung existiert, in
 der die Vorrangbeziehungen eingehalten sind und $\text{max}_k t(S_k) \leq c$ gilt \cite[Abschn.~4.2.1]{scholl2006}.
-Scholl und Becker weisen darauf hin, dass [mit Verfahren, die für SALBP-1 gedacht sind,]
+Scholl und Becker weisen darauf hin, dass mit Verfahren, die für SALBP-1 gedacht sind,
 durch das iterative Lösen von geeigneten SALBP-F-Instanzen heuristische Lösungen für SALBP-2
 oder SALBP-E erhalten werden können \cite[Abschn.~5.1.3]{scholl2006}.
 Eine SALBP-F-Instanz, die zu SALBP-2 passt, ist eine Instanz, die die gleichen
 Parameter hat. Nur für $c$ wird ein Testwert eingesetzt und dann die
 Zulässigkeit geprüft. Auf diese Instanz wird das RPW-Verfahren angewendet.
-[Für das Beispiel mit den Aufgaben A bis D und $m = 2$ Stationen heißt das: Bei $c = 7$ braucht RPW drei Stationen,
+Für das Beispiel mit den Aufgaben A bis D und $m = 2$ Stationen heißt das: Bei $c = 7$ braucht RPW drei Stationen,
 also ist der Testwert zu klein. Bei $c = 8$ reichen zwei Stationen, nämlich A und B in
-Station 1 und C und D in Station 2.]
+Station 1 und C und D in Station 2.
 Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl.
 Wenn das Ergebnis $\leq m$ ist, dann wird eine zulässige Lösung gefunden.
 Wenn das Ergebnis $> m$ ist, wird keine zulässige Lösung gefunden.
@@ -291,27 +291,27 @@ Das Lösen von SALBP-F wird mit verschiedenen Testwerten wiederholt,
 die aus dem Intervall [LC, UC] genommen werden \cite[Abschn.~4.2.1]{scholl2006}.
 Dabei ist LC die untere Schranke, also das Maximum aus der größten
 Bearbeitungszeit und der aufgerundeten durchschnittlichen Stationslast \cite[Abschn.~4.1]{scholl2006}.
-[Als obere Schranke wird wie bei Ritt und Costa $UC = 2LC$ verwendet \cite[Abschn.~5.1]{ritt2018}.]
+Als obere Schranke wird wie bei Ritt und Costa $UC = 2LC$ verwendet \cite[Abschn.~5.1]{ritt2018}.
 Das Ergebnis für SALBP-2 ist das kleinste $c$ aus dem Intervall, für das RPW
 mit höchstens $m$ Stationen funktioniert \cite[Abschn.~5.1.3]{scholl2006}. Dieses kleinste $c$
-stellt eine obere Schranke für [die optimale Taktzeit] $c^*$ dar[, das heißt, die optimale
-Taktzeit ist höchstens so groß, kann aber auch kleiner sein].
-[Bei $c = 2LC$ findet RPW immer eine Lösung mit höchstens $m$ Stationen.
+stellt eine obere Schranke für die optimale Taktzeit $c^*$ dar, das heißt, die optimale
+Taktzeit ist höchstens so groß, kann aber auch kleiner sein.
+Bei $c = 2LC$ findet RPW immer eine Lösung mit höchstens $m$ Stationen.
 Eine neue Station wird nur geöffnet, wenn die nächste Aufgabe nicht mehr in die aktuelle
 Station passt. Zwei aufeinanderfolgende Stationen haben deshalb zusammen immer eine Last
 von mehr als $c$, also mehr als $2LC$. Im Durchschnitt ist das mehr als $LC$ pro Station.
 Bei $m+1$ Stationen wäre die gesamte Last damit größer als $m \cdot LC$. Die Summe aller
 Bearbeitungszeiten ist aber höchstens $m \cdot LC$, also reichen $m$ Stationen.
 Mit demselben Argument beweist Johnson beim Bin Packing die Schranke für das
-Verfahren Next Fit \cite[S.~24]{johnson1973}.]
+Verfahren Next Fit \cite[S.~24]{johnson1973}.
 Die Zuordnung der Aufgaben zu den Stationen, die RPW für das kleinste zulässige $c$ liefert,
-ist die Startlösung [für Simulated Annealing (Abschnitt~\ref{sec:sa_theory})], die in dem
-Experiment mit einer zufälligen [Startlösung] verglichen wird.
+ist die Startlösung für Simulated Annealing (Abschnitt~\ref{sec:sa_theory}), die in dem
+Experiment mit einer zufälligen Startlösung verglichen wird.
 \\
 \ki[NNQ5-8I8K-S72Q-W9X8, 0WPG-T0M0-X44Z-4TWK, OBDY-JPTJ-XOMX-B9CS]{K01}
 \ki[2XGY-3E0H-J6VG-OOK7, UK2O-DMRM-YV3A-VVC3, 8YGL-1FK8-LVD7-YH7V]{K02} 
 
-Scholl und Becker haben eine Tabelle mit [einigen der wirksamsten]
+Scholl und Becker haben eine Tabelle mit einigen der wirksamsten
 Prioritätswerte aufgestellt (Tabelle~\ref{tab:prioritaetswerte}) \cite[Tab.~8]{scholl2006}, was demonstriert, dass es noch andere Prioritätsregeln
 neben dem RPW-Verfahren gibt. Dabei ist $L_j$ die späteste und
 $E_j$ die früheste Station, der die Aufgabe $a_j$ zugeordnet werden kann.
@@ -379,7 +379,7 @@ $X_1$ ist ein Nachbar von $X_0$ und in der Folge $X_0 \to X_1 \to X_2$ wird die
 Lösung nach jedem Zug schrittweise besser. Bei jedem Schritt prüft man die Nachbarn 
 der aktuellen Lösung und schaut welche besser ist. Das wird so lange gemacht bis 
 keine bessere Lösung mehr gefunden wird. Wenn kein Nachbar mehr besser ist, 
-hört [das lokale Suchverfahren] auf. Das ist ein lokales Optimum. Bedeutet dass die Lösung an 
+hört das lokale Suchverfahren auf. Das ist ein lokales Optimum. Bedeutet dass die Lösung an 
 einer bestimmten Stelle besser ist, aber nicht die globale beste Lösung ist \cite[Abschn.~5.3]{scholl2006}.  
 \\\\
 Simulated Annealing (SA) kann dieses Problem lösen, weil es mit 
@@ -444,7 +444,7 @@ Tabelle \ref{tab:notation_nachbarschaft} verwendet.
 \end{table}
 Ein Shift der Aufgabe $a_j$ auf die Station $k_2$ ist zulässig, wenn
 $LP_j \leq k_2 \leq ES_j$ gilt \cite[Abschn.~5.3.1]{scholl2006}.
-[In dieser Arbeit wird nur der Shift verwendet (siehe Abschnitt~\ref{sec:impl_sa}).]
+In dieser Arbeit wird nur der Shift verwendet (siehe Abschnitt~\ref{sec:impl_sa}).
 % tikz bild
 \begin{figure}[htbp]
   \centering
@@ -498,7 +498,7 @@ $LP_j \leq k_2 \leq ES_j$ gilt \cite[Abschn.~5.3.1]{scholl2006}.
 \end{figure}
 Abbildung~\ref{fig:sa_flow} dient der Erklärung des Ablaufs. (Idee und Darstellung vollständig KI-generiert, \ki{K09})
 \\\\
-{[}Eine andere Metaheuristik ist die Tabu-Suche, die auf Glover
+Eine andere Metaheuristik ist die Tabu-Suche, die auf Glover
 zurückgeht~\cite[S.~541]{glover1986}. Sie wählt in jedem Schritt den besten erlaubten
 Zug, auch wenn die Lösung dadurch schlechter wird~\cite[S.~192]{glover1989}. Damit die
 Suche nicht im Kreis läuft, stehen die letzten Züge in einer Tabu-Liste und dürfen für
@@ -507,14 +507,14 @@ dagegen zufällige Züge und akzeptiert Verschlechterungen mit einer Wahrscheinl
 die von der Temperatur abhängt. Scholl und Becker beschreiben ein Tabu-Verfahren von
 Scholl und Voß (1996) für SALBP-2 und berichten, dass die Güte der Startlösung für das
 Ergebnis nicht sehr wichtig ist~\cite[Abschn.~5.3.2]{scholl2006}. Ob das auch für SA
-gilt, untersucht diese Arbeit.]
+gilt, untersucht diese Arbeit.
 
 \section{Exakte Verfahren \& MIP Modell}
 \label{sec:exact_methods}
 
 SALBP-F ist ein NP-vollständiges Zulässigkeitsproblem \cite[Abschn.~2]{scholl2006}. 
-Daraus folgt, dass [Optimierungsprobleme, die durch iteratives Lösen mehrerer
-SALBP-F-Instanzen gelöst werden können, NP-schwer sind] \cite[Abschn.~2]{scholl2006}. Wie bereits erwähnt, ist SALBP-2 ein solches
+Daraus folgt, dass Optimierungsprobleme, die durch iteratives Lösen mehrerer
+SALBP-F-Instanzen gelöst werden können, NP-schwer sind \cite[Abschn.~2]{scholl2006}. Wie bereits erwähnt, ist SALBP-2 ein solches
 Problem, das durch iteratives Lösen von SALBP-F mit verschiedenen c Werten
 im Intervall [LC, UC] gelöst werden kann \cite[Abschn.~4.2.1]{scholl2006}. Auf die genauen Details 
 Exakter Lösungsverfahren (Branch-and-Bound) werden nicht weiter eingegangen, 
@@ -548,9 +548,9 @@ gilt:\\
 \[
   (3) \hspace{5mm} \sum_{j=1}^{n} t_j x_{jk} \leq c \hspace{5mm} \forall k
 \]
-[In Bedingung (2) ergibt $\sum_{k} kx_{jk}$ die Nummer der Station, in der Aufgabe
+In Bedingung (2) ergibt $\sum_{k} kx_{jk}$ die Nummer der Station, in der Aufgabe
 $j$ liegt, weil $x_{jk}$ nur für diese Station $1$ ist. Bedingung (2) bedeutet also:
-Ein Vorgänger liegt in derselben oder einer früheren Station als sein Nachfolger.]
+Ein Vorgänger liegt in derselben oder einer früheren Station als sein Nachfolger.
 
 Die Modellformulierung geht auf Scholl (1999), Kap. 2.2.1.2, zurück,
 zitiert nach Scholl und Becker \cite[Abschn.~2]{scholl2006}.

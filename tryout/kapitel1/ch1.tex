@@ -12,23 +12,23 @@ Stationen. Jede Station führt eine Teilmenge der Aufgaben aus, die zum Bau des
 Produkts notwendig sind. Manche Aufgaben können erst beginnen, wenn andere
 Aufgaben beendet sind. Diese Regeln heißen Vorrangbeziehungen. Die Taktzeit ist
 die Zeit, die jeder Station für ihre Aufgaben zur Verfügung steht. Die Station
-mit der höchsten Last bestimmt daher die Taktzeit. [Die Last ist die
+mit der höchsten Last bestimmt daher die Taktzeit. Die Last ist die
 Bearbeitungszeit, die eine Station insgesamt benötigt, um alle ihr zugeordneten
-Aufgaben abzuarbeiten.]
+Aufgaben abzuarbeiten.
 
 Eine kürzere Taktzeit bedeutet, dass in derselben Zeit mehr Produkte
 fertiggestellt werden können. Das ist in der Praxis relevant, wenn eine
 bestehende Linie neu abgestimmt wird, um ihre Produktionsrate zu
-erhöhen~\cite{scholl2006}. [Die Produktionsrate gibt an, wie viele Produkte pro
+erhöhen~\cite{scholl2006}. Die Produktionsrate gibt an, wie viele Produkte pro
 Zeiteinheit fertiggestellt werden, zum Beispiel pro Stunde (siehe
-Abschnitt~\ref{subsec:salbp2}).]
+Abschnitt~\ref{subsec:salbp2}).
 
 Das Simple Assembly Line Balancing Problem (SALBP) beschreibt diese Art von
 Aufgabe. In der Variante SALBP-2 werden die Aufgaben unter Vorrangbedingungen
-auf eine feste Anzahl von Stationen verteilt, um die Taktzeit zu minimieren. [Dadurch
-sinkt auch die Durchlaufzeit eines Werkstücks, siehe Abschnitt~\ref{subsec:salbp2}.]
-[Die Durchlaufzeit ist die Zeit, die ein Werkstück benötigt, um die komplette
-Fertigungslinie einmal von Anfang bis Ende zu durchlaufen~\cite[S.~761]{faccio2016}.]
+auf eine feste Anzahl von Stationen verteilt, um die Taktzeit zu minimieren. Dadurch
+sinkt auch die Durchlaufzeit eines Werkstücks, siehe Abschnitt~\ref{subsec:salbp2}.
+Die Durchlaufzeit ist die Zeit, die ein Werkstück benötigt, um die komplette
+Fertigungslinie einmal von Anfang bis Ende zu durchlaufen~\cite[S.~761]{faccio2016}.
 
 Am Anfang dieser Arbeit stand die Idee, ein Optimierungsproblem mit
 Algorithmen zu lösen. Damit die Arbeit nicht reine Theorie bleibt, wurde ein
@@ -42,11 +42,11 @@ noch einmal aufgegriffen.
 
 SALBP-2 ist ein NP-schweres Problem~\cite[Abschn.~2]{scholl2006}, daher können exakte Verfahren bei großen
 Instanzen nicht in angemessener Zeit angewendet werden.
-[Deshalb werden in dieser Arbeit Heuristiken verwendet. Eine Heuristik ist ein
+Deshalb werden in dieser Arbeit Heuristiken verwendet. Eine Heuristik ist ein
 Verfahren, das in kurzer Zeit eine gute Lösung findet, aber nicht garantiert, dass
-es die beste ist~\cite[S.~870]{johnson1989}.] Der Stand der Technik
+es die beste ist~\cite[S.~870]{johnson1989}. Der Stand der Technik
 umfasst verschiedene heuristische sowie exakte Verfahren für diese
-[Unterklasse der Assembly-Line-Balancing-Probleme (ALB-Probleme)].
+Unterklasse der Assembly-Line-Balancing-Probleme (ALB-Probleme).
 
 Nach Scholl und Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006} ist die Wirkung
 der Startlösung nicht eindeutig. Für die Tabu-Suche (siehe Abschnitt~\ref{sec:sa_theory}) berichten sie, dass die
@@ -63,38 +63,38 @@ Simulated Annealing (SA) im Vergleich zu einer zufälligen Startlösung, bei
 gleicher Anzahl von Schritten?
 \end{quote}
 
-[Der eigene Beitrag dieser Arbeit ist der Vergleich beider Startlösungen für SA auf
+Der eigene Beitrag dieser Arbeit ist der Vergleich beider Startlösungen für SA auf
 525 Instanzen und die Einordnung der Ergebnisse. Hinzu kommen der Entwurf der
 Software, der Parser, die Instanz-Klasse und der Pseudocode. Der Experimentcode ist
 mit Unterstützung von KI entstanden (siehe Abschnitt~\ref{sec:challenges}). Die
-statistische Auswertung in Kapitel~\ref{ch:results} ist größtenteils KI-generiert.]
+statistische Auswertung in Kapitel~\ref{ch:results} ist größtenteils KI-generiert.
 
-[In dieser Arbeit werden zwei Arten von Heuristiken verwendet. Eine
+In dieser Arbeit werden zwei Arten von Heuristiken verwendet. Eine
 Konstruktionsheuristik baut eine Lösung von Grund auf, hier RPW. Eine Metaheuristik
 geht von einer vorhandenen Lösung aus und verändert sie schrittweise, um eine
-bessere zu finden, hier SA.] [Das Experiment ist der Vergleich von RPW-Start und Zufallsstart über
-alle 525 Instanzen.] [Eine Instanz ist im Kontext dieser Arbeit ein Testbeispiel mit
-Aufgaben, ihren Bearbeitungszeiten und Vorrangbeziehungen.] [Ein Solver ist ein Softwarebaustein, der ein Verfahren implementiert
-und für eine Instanz eine Lösung berechnet.] Ein Solver für Mixed-Integer-Programmierung (MIP) ist als exakte
+bessere zu finden, hier SA. Das Experiment ist der Vergleich von RPW-Start und Zufallsstart über
+alle 525 Instanzen. Eine Instanz ist im Kontext dieser Arbeit ein Testbeispiel mit
+Aufgaben, ihren Bearbeitungszeiten und Vorrangbeziehungen. Ein Solver ist ein Softwarebaustein, der ein Verfahren implementiert
+und für eine Instanz eine Lösung berechnet. Ein Solver für Mixed-Integer-Programmierung (MIP) ist als exakte
 Referenz implementiert, wird jedoch wegen seiner Laufzeit im Experiment nicht
-verwendet. [Untersucht wird keine reale Automobilfertigungslinie, sondern das
-vereinfachte Grundmodell SALBP-2, in dem alle Stationen gleich ausgestattet sind.]
+verwendet. Untersucht wird keine reale Automobilfertigungslinie, sondern das
+vereinfachte Grundmodell SALBP-2, in dem alle Stationen gleich ausgestattet sind.
 
 Die Gliederung lehnt sich an den Leitfaden für Abschlussarbeiten von
 Prof. Dr.-Ing. Sven-Hendrik Voß an~\cite{voss2025}. Die Einleitung beinhaltet die
 Aufgabenstellung, die Einführung in das Themengebiet, die Motivation, den Stand der
-Technik und die Forschungslücke. [Hier sind das die Optimierung einer Fertigungslinie
-mit SALBP-2 und die Frage, wie stark die Startlösung das Ergebnis von SA beeinflusst.]
+Technik und die Forschungslücke. Hier sind das die Optimierung einer Fertigungslinie
+mit SALBP-2 und die Frage, wie stark die Startlösung das Ergebnis von SA beeinflusst.
 Das Kapitel Theoretischer Hintergrund erläutert die theoretischen Konzepte und die
-mathematischen Grundlagen. [Dazu gehören SALBP-2, RPW, SA und das MIP-Modell.]
+mathematischen Grundlagen. Dazu gehören SALBP-2, RPW, SA und das MIP-Modell.
 Das Kapitel Konzeptionierung und Entwurf befasst sich mit der Anforderungsanalyse und
-der Systemarchitektur. [Beschrieben wird, was die Software für das Experiment können
-muss und aus welchen Komponenten sie besteht.] In dem Kapitel Implementierung wird die
+der Systemarchitektur. Beschrieben wird, was die Software für das Experiment können
+muss und aus welchen Komponenten sie besteht. In dem Kapitel Implementierung wird die
 technische Realisierung mit den wichtigen Algorithmen und Komponenten beschrieben.
-[Die Algorithmen werden anhand von Pseudocode erklärt. Außerdem werden
-Herausforderungen bei der Umsetzung genannt.] Das Kapitel Ergebnisse beschreibt den
-Testaufbau und die Methodik und bewertet die Ergebnisse. [Verglichen werden RPW-Start
-und Zufallsstart über 525 Instanzen.] Die Zusammenfassung enthält eine kritische
-Reflexion und ein Fazit mit Ausblick. [Der Ausblick greift den Automobilbau noch
-einmal auf.]
+Die Algorithmen werden anhand von Pseudocode erklärt. Außerdem werden
+Herausforderungen bei der Umsetzung genannt. Das Kapitel Ergebnisse beschreibt den
+Testaufbau und die Methodik und bewertet die Ergebnisse. Verglichen werden RPW-Start
+und Zufallsstart über 525 Instanzen. Die Zusammenfassung enthält eine kritische
+Reflexion und ein Fazit mit Ausblick. Der Ausblick greift den Automobilbau noch
+einmal auf.
 
