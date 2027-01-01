@@ -7,10 +7,20 @@
 
 \chapter{Theoretischer Hintergrund}
 
-[Dieses Kapitel erklärt die Grundlagen, die für das Experiment nötig sind: das Problem
-SALBP-2, die Verfahren RPW und SA sowie das MIP-Modell.]
+[Dieses Kapitel erklärt die Grundlagen, die für das Experiment nötig sind. Es geht vom
+Problem zu den Verfahren, die es lösen.
+\\\\
+Zuerst stellt Abschnitt~\ref{sec:basics} das Problem vor: die Varianten von SALBP, dann
+SALBP-2 an einem Beispiel und die Notation. Abschnitt~\ref{sec:rpw_theory} erklärt das
+RPW-Verfahren, das eine der beiden Startlösungen liefert. Abschnitt~\ref{sec:sa_theory}
+erklärt Simulated Annealing, das eine Startlösung schrittweise verbessert.
+\\\\
+Zum Schluss beschreibt Abschnitt~\ref{sec:exact_methods} exakte Verfahren und das MIP-Modell.
+Es gibt SALBP-2 als mathematisches Modell an, wird im Experiment aber wegen seiner Laufzeit
+nicht verwendet.]
 
 \section{Grundbegriffe und SALBP}
+\label{sec:basics}
 
 [Zuerst werden die Varianten von SALBP vorgestellt. Danach wird SALBP-2 genauer
 beschrieben, und die Notation wird eingeführt.]
@@ -195,6 +205,7 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
 
 \newpage
 \section{Ranked Positional Weight - RPW }
+\label{sec:rpw_theory}
 RPW stammt von Helgeson und Birnie~\cite{helgeson1961} und ist eine prioritätsregelbasierte
 Konstruktionsheuristik. Diese Verfahren nutzen die Prioritätswerte, die für die Aufgaben
 aufgrund der Bearbeitungszeit und der Vorrangbeziehungen berechnet werden.
