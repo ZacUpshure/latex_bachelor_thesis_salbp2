@@ -210,15 +210,15 @@ in der Liste. Also $p1 \geq p2 \geq p3 \dots$. Bei einer strikt fallenden
 Folge wären gleiche Werte verboten. Daher wird auch "'nicht steigend"' statt "'fallend"' verwendet,
 um Gleichstände zu beachten. Das wird gemacht, um die Prioritätsliste zu ermitteln. 
 Das ist die Reihenfolge, in der die Aufgaben abgearbeitet werden. Nach Scholl und Becker werden dabei die Stationen nacheinander belegt, wobei
-jeweils die erste Aufgabe der Liste, die noch in die Restzeit der Station
-passt, zugeordnet wird und die nächste Station belegt wird, sobald keine
+jeweils die erste Aufgabe der Liste, [deren Vorgänger schon alle zugeordnet sind und]
+die noch in die Restzeit der Station passt, zugeordnet wird und die nächste Station belegt wird, sobald keine
 Aufgabe mehr passt \cite[Abschn.~5.1.1]{scholl2006}.
 Den Ablauf dieser Zuordnung zeigt der Pseudocode in Listing~\ref{lst:task_assignment_c}.
  Dadurch bekommt man schnell eine 
-zulässige Lösung ohne dass man alle möglichen Belegungen ausprobieren muss. Wichtig 
-zu beachten ist dass die Lösung keine optimale Lösung ist bzw keine Optimalität garantiert.
-Die Prioritätswerte entscheiden dabei was zuerst eingeplant wird. Aufgaben mit 
-längeren Nachfolgerketten werden früher eingesetzt um später einen Engpass 
+zulässige Lösung, ohne dass man alle möglichen Belegungen ausprobieren muss. Wichtig 
+zu beachten ist, dass die Lösung keine Optimalität garantiert.
+Die Prioritätswerte entscheiden dabei, was zuerst eingeplant wird. Aufgaben mit 
+längeren Nachfolgerketten werden früher eingesetzt, um später einen Engpass 
 zu vermeiden. Z.B. $\{A:4s, B:2s, C:3s, D:5s\}$, $c = 7s$ mit den Vorrangbeziehungen $(A,C)$, $(B,C)$ und $(C,D)$. Dann sind die Positionswerte
 $A= 4+3+5 = 12$, $B= 2+3+5 = 10$, $C = 3+5 = 8$, $D= 5$. Und die Prioritätsliste 
 $\{A, B, C, D\}$. Die Bezeichnung einer Aufgabe gibt dabei nicht ihre Priorität an. Nur bei
