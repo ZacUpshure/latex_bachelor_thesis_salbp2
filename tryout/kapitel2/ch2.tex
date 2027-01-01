@@ -273,13 +273,13 @@ Zulässigkeit geprüft. Auf diese Instanz wird das RPW-Verfahren angewendet.
 [Für das Beispiel mit den Aufgaben A bis D und $m = 2$ Stationen heißt das: Bei $c = 7$ braucht RPW drei Stationen,
 also ist der Testwert zu klein. Bei $c = 8$ reichen zwei Stationen, nämlich A und B in
 Station 1 und C und D in Station 2.]
-Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl,
-wenn das Ergebnis $\leq m$ ist, dann wird eine zulässige Lösung gefunden. 
+Das Verfahren liefert eine Zuordnung mit einer bestimmten Stationszahl.
+Wenn das Ergebnis $\leq m$ ist, dann wird eine zulässige Lösung gefunden.
 Wenn das Ergebnis $> m$ ist, wird keine zulässige Lösung gefunden.
-Das Lösen von SALBP-F wird wiederholt, mit verschiedenen Testwerten
-die aus dem Intervall [LC, UC] genommen werden.
+Das Lösen von SALBP-F wird mit verschiedenen Testwerten wiederholt,
+die aus dem Intervall [LC, UC] genommen werden \cite[Abschn.~4.2.1]{scholl2006}.
 Dabei ist LC die untere Schranke, also das Maximum aus der größten
-Bearbeitungszeit und der aufgerundeten durchschnittlichen Stationslast, und
+Bearbeitungszeit und der aufgerundeten durchschnittlichen Stationslast \cite[Abschn.~4.1]{scholl2006}, und
 $UC = 2LC$ die obere Schranke. Das Ergebnis für 
 SALBP-2 ist das kleinste c aus dem Intervall, für das RPW das 
 mit höchstens m Stationen funktioniert \cite[Abschn.~5.1.3]{scholl2006}. Dieses kleinste c,
