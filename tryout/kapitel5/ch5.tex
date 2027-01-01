@@ -1,5 +1,16 @@
 \chapter{Ergebnisse}
 
+[Dieses Kapitel zeigt die Ergebnisse des Experiments und ordnet sie ein.
+\\\\
+Zuerst beschreibt Abschnitt~\ref{sec:test_method}, wie das Experiment aufgebaut ist und mit
+welchen Einstellungen es läuft. Abschnitt~\ref{sec:result} zeigt, wie oft der RPW-Start
+besser, gleich oder schlechter ist als der Zufallsstart.
+\\\\
+Danach geht es ins Detail: Abschnitt~\ref{sec:outliers} betrachtet die Ausreißer,
+Abschnitt~\ref{sec:multiple_runs} prüft sie mit weiteren Seeds, und
+Abschnitt~\ref{sec:runtime} vergleicht Laufzeit und Suchverlauf. Zum Schluss ordnet
+Abschnitt~\ref{sec:discussion} die Ergebnisse ein und nennt ihre Grenzen.]
+
 \section{Testaufbau und Methodik}
 \label{sec:test_method}
 Das Experiment ist speziell für die Instanzen des Otto-Benchmarks ausgelegt,
@@ -40,8 +51,8 @@ Seeds 1 bis 20 erneut gerechnet. Alle übrigen Einstellungen blieben unveränder
 Das Ziel von SALBP-2, wie es in der gesamten Arbeit behandelt wird, ist die
 Minimierung der Taktzeit. Daraus folgt, dass eine kleinere Taktzeit eine
 bessere Lösung bedeutet. Somit besteht eine einfache Betrachtung der
-Ergebnisse darin, zu prüfen, ob die mit dem SA-Algorithmus optimierte Lösung
-im Vergleich zur zufälligen Lösung besser, gleich oder schlechter ist.
+Ergebnisse darin, zu prüfen, ob [das Ergebnis von SA mit der RPW-Startlösung
+besser, gleich oder schlechter ist als mit der zufälligen Startlösung].
 Zusätzlich wird eine mittlere Differenz berechnet, um den Durchschnittsfall zu
 sehen.
 \\\\
@@ -136,7 +147,7 @@ stark ändern würde, ist die Implementierung des Algorithmus, der die zufällig
 Lösung erzeugt, nicht optimal. [Gemeint ist die Implementierung selbst: Sie
 wählt für jede Aufgabe eine zufällige Station zwischen der höchsten Station
 ihrer Vorgänger und der letzten Station. Dadurch sammeln sich die Aufgaben in
-den hinteren Stationen.] Hier ist nur ein Ausschnitt gezeigt, dieses
+den hinteren Stationen.] Hier ist nur ein Ausschnitt gezeigt (Listing~\ref{lst:runlog_c}), dieses
 Verhalten tritt jedoch im gesamten Experiment auf.
 \begin{lstlisting}[language=Python, caption=Ausschnitt run log (pipeline\_controller.py), label=lst:runlog_c]
 ... | instance_n=50_70 | SA-RPW    | Start c=1399 -> SA c=1399
@@ -169,12 +180,12 @@ dass man den Vergleich als unfair ansehen kann.
   ...
 }
 \end{lstlisting} 
-Die ersten Stationen sind sichtbar dünn belegt, meist mit nur einer oder zwei
+Die ersten Stationen sind sichtbar dünn belegt (Listing~\ref{lst:runlog_random}), meist mit nur einer oder zwei
 Aufgaben und manchmal mit keiner. Die meisten Aufgaben landen in den letzten
 beiden Stationen. Die Taktzeit wird aus diesen überlasteten Stationen berechnet
 und ist daher sehr hoch.
 \\\\
-Im Vergleich dazu sind die RPW-Startlösungen ausgeglichener. Das ist zu
+Im Vergleich dazu sind die RPW-Startlösungen ausgeglichener (Listing~\ref{lst:runlog_rpw}). Das ist zu
 erwarten, weil der Algorithmus die Stationen entsprechend einem vorgegebenen
 Zielwert für die Taktzeit ausgeglichen hält. [Die beiden Beispiele stammen von
 verschiedenen Instanzen, denn es geht nicht um eine bestimmte Instanz, sondern
@@ -327,7 +338,7 @@ Vorteil beträgt im ersten Lauf durchschnittlich 0,33\,\% und im zweiten Lauf
 0,28\,\%. Diese Werte sind so niedrig, dass der Unterschied vernachlässigbar
 ist. Das stützt die Aussage von Scholl und
 Becker~\cite[Abschn.~5.3.2--5.3.3]{scholl2006}, dass die Startlösung
-keinen wesentlichen Einfluss auf das Ergebnis hat. Sie bezieht sich dort auf die
+bei SALBP-2 keinen wesentlichen Einfluss auf das Ergebnis hat. Sie bezieht sich dort auf die
 Tabu-Suche und trifft hier auch auf SA zu.
 \\\\
 Auch die Ausreißer ändern daran nichts. Im ersten Lauf sind es nur 25 von 525
