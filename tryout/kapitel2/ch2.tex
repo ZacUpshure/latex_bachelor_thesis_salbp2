@@ -353,10 +353,10 @@ Nachfolger von $a_3$ so wie $a_3$ ein indirekter Vorgänger von $a_5$ ist.
 \section{Simulated Annealing - SA}
 \label{sec:sa_theory}
 
-Ein lokales Suchverfahren versucht eine gegebene zulässige Lösung schrittweise 
-zu verbessern. Die Transformation wird als Zug oder engl. "move" bezeichnet.
-Eine Lösung die aus einer gegebenen Lösung X gewonnen wurde und mit nur einem
-einzigen Zug entstanden ist, wird Nachbarlösung oder Nachbar von S genannt.
+Ein lokales Suchverfahren versucht, eine gegebene zulässige Lösung schrittweise 
+zu verbessern \cite[Abschn.~5.3]{scholl2006}. Die Transformation wird als Zug oder engl. "move" bezeichnet.
+Eine Lösung, die aus einer gegebenen Lösung X gewonnen wurde und mit nur einem
+einzigen Zug entstanden ist, wird Nachbarlösung oder Nachbar von X genannt.
 Somit ist eine Lösung die aus mehr als einem Zug entstanden ist, kein Nachbar mehr.
 Sondern der Nachbar eines Nachbarn. Die Menge der Nachbarn wird Nachbarschaft N(X)
 genannt. In SALBP-2 ist eine Lösung eine Zuordnung der Aufgaben auf die Stationen,
@@ -369,7 +369,7 @@ Lösung nach jedem Zug schrittweise besser. Bei jedem Schritt prüft man die Nac
 der aktuellen Lösung und schaut welche besser ist. Das wird so lange gemacht bis 
 keine bessere Lösung mehr gefunden wird. Wenn kein Nachbar mehr besser ist, 
 hört [das lokale Suchverfahren] auf. Das ist ein lokales Optimum. Bedeutet dass die Lösung an 
-einer bestimmten Stelle besser ist aber nicht die globale beste Lösung ist.  
+einer bestimmten Stelle besser ist, aber nicht die globale beste Lösung ist \cite[Abschn.~5.3]{scholl2006}.  
 \\\\
 Simulated Annealing (SA) kann dieses Problem lösen, weil es mit 
 einer bestimmten Wahrscheinlichkeit auch weniger gute Nachbarlösungen 
@@ -408,7 +408,7 @@ bei hohen Temperaturen, die groben Strukturen der Lösung entstehen.
 Bei niedriger Temperatur entstehen die Feinheiten. In der Publikation
 wird das als "'adaptives Divide-and-Conquer"' bezeichnet~\cite{kirkpatrick1983}. 
 \\\\
-Alle lokalen Suchverfahren für SALBP, basieren auf "'shifts and swaps"'.
+Alle lokalen Suchverfahren für SALBP basieren auf "'shifts and swaps"' \cite[Abschn.~5.3.1]{scholl2006}.
 Shift(j, $k_1$, $k_2$) beschreibt die Versetzung der Aufgabe j von Station $k_1$
 nach Station $k_2$ wobei $k_1 \neq k_2$ gilt. Swap($j_1$,$k_1$,$j_2$,$k_2$) 
 tauscht Aufgabe $j_1$
@@ -432,7 +432,8 @@ Tabelle \ref{tab:notation_nachbarschaft} verwendet.
   \end{tabular}
 \end{table}
 Ein Shift der Aufgabe $a_j$ auf die Station $k_2$ ist zulässig, wenn
-$LP_j \leq k_2 \leq ES_j$ gilt.
+$LP_j \leq k_2 \leq ES_j$ gilt \cite[Abschn.~5.3.1]{scholl2006}.
+[In dieser Arbeit wird nur der Shift verwendet (siehe Abschnitt~\ref{sec:impl_sa}).]
 % tikz bild
 \begin{figure}[htbp]
   \centering
@@ -501,8 +502,8 @@ gilt, untersucht diese Arbeit.]
 \label{sec:exact_methods}
 
 SALBP-F ist ein NP-vollständiges Zulässigkeitsproblem \cite[Abschn.~2]{scholl2006}. 
-Daraus folgt, dass Optimierungsverfahren die mehrere SALBP-F Instanzen 
-iterativ lösen, NP-hart sind. Wie bereits erwähnt, ist SALBP-2 ein solches
+Daraus folgt, dass [Optimierungsprobleme, die durch iteratives Lösen mehrerer
+SALBP-F-Instanzen gelöst werden können, NP-schwer sind] \cite[Abschn.~2]{scholl2006}. Wie bereits erwähnt, ist SALBP-2 ein solches
 Problem, das durch iteratives Lösen von SALBP-F mit verschiedenen c Werten
 im Intervall [LC, UC] gelöst werden kann \cite[Abschn.~4.2.1]{scholl2006}. Auf die genauen Details 
 Exakter Lösungsverfahren (Branch-and-Bound) werden nicht weiter eingegangen, 
