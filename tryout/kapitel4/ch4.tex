@@ -892,12 +892,6 @@ nennt die Eingabeparameter. Ein gestrichelter Pfeil ist die Rückgabe. Ein Pfeil
 selben Linie zurückführt, ist ein Schritt innerhalb der Komponente. Rechts stehen dieselben
 Aufrufe mit den Funktionsnamen aus dem Code. Eine Funktion, die eingerückt unter einer
 anderen steht, wird von dieser aufgerufen.]
-\\\\
-{[}Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
-Die Namen in Großbuchstaben sind die Funktionen aus dem Pseudocode. Ein Kasten ist eine
-Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
-Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
-die Temperatur, und die nächsten 100 Versuche beginnen.]
 \begin{figure}[htbp]
   \centering
 \begin{minipage}[c]{0.70\linewidth}\centering
@@ -992,6 +986,12 @@ die Temperatur, und die nächsten 100 Versuche beginnen.]
   (KI-generiert, \ki{K22})]}
   \label{fig:calls_overview}
 \end{figure}
+\FloatBarrier
+[Abbildung~\ref{fig:calls_solver} zeigt, was für eine Instanz in den drei Solvern passiert.
+Die Namen in Großbuchstaben sind die Funktionen aus dem Pseudocode. Ein Kasten ist eine
+Schleife: Die Schritte darin werden wiederholt. Oben links steht, wie lange.
+Im SA Solver werden so bei jeder Temperatur 100 Nachbarlösungen versucht. Danach sinkt
+die Temperatur, und die nächsten 100 Versuche beginnen.]
 \begin{figure}[htbp]
   \centering
 \resizebox{0.70\linewidth}{!}{%
