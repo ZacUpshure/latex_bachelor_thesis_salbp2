@@ -55,10 +55,10 @@ konzentriert \cite[Abschn.~4.2.2]{scholl2006}.
 
 \paragraph{Problemstellung.}
 Im Folgenden wird die Problemstellung von SALBP-2 beschrieben.
-Gegeben sind $n$ Arbeitsvorgänge $a_1,\dots,a_n$, und Arbeitsvorgang $a_j$ hat die
+Gegeben sind $n$ Aufgaben $a_1,\dots,a_n$, und Aufgabe $a_j$ hat die
 Bearbeitungszeit $t_j$. Außerdem sind Vorrangbeziehungen sowie eine feste Anzahl
 an Stationen $m$ gegeben. Gesucht 
-ist eine Zuordnung der Vorgänge zu den Stationen, die die 
+ist eine Zuordnung der Aufgaben zu den Stationen, die die 
 Vorrangbeziehungen einhält 
 und die Taktzeit minimiert \cite[Abschn.~2]{scholl2006}.
 Eine Vorrangbeziehung $(h, j)$ bedeutet, dass die Aufgabe $a_h$ abgeschlossen
@@ -172,7 +172,7 @@ die Symbole dieser Arbeit mit ihrer englischen und deutschen Bezeichnung zusamme
     $c$, $c^*$   & Cycle time, Optimal cycle time & Taktzeit, optimale Taktzeit  \\
     $LC$, $UC$   & Lower bound, Upper bound on $c$ & Untergrenze, Obergrenze für $c$  \\
     $E$   & Line efficiency & Bandwirkungsgrad  \\
-    $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit eines Vorgangs  \\
+    $t_j$   & Tasktime of task $j=1,\dots,n$ & Bearbeitungszeit einer Aufgabe  \\
     $t_{min}$, $t_{max}$, $\sum t$   & Minimal, maximal, total tasktime & Minimale, maximale, gesamte Bearbeitungszeit \\
     $p_j$   & Station requirement of task $j$; $p_j = \frac{t_j}{c}$ & Stationsanforderung für Aufgabe $j$  \\
     $P_j$, $P_j^*$ & Set of direct (all) predecessors of task $j$ & Menge der direkten (aller) Vorgänger von $j$ \\
@@ -322,7 +322,7 @@ $E_j$ die früheste Station, der die Aufgabe $a_j$ zugeordnet werden kann.
 
 Die Notation der Vorgänger und Nachfolger zeigt
 Tabelle~\ref{tab:vorgaenger-nachfolger}. Um es in einem direkten Beispiel zu verdeutlichen, wenn wir eine Linie 
-mit mehreren Vorgängen haben und wir betrachten Vorgänge $\dots, a_3, a_4, a_5, \dots$. 
+mit mehreren Aufgaben haben und wir betrachten Aufgaben $\dots, a_3, a_4, a_5, \dots$. 
 Dann ist  $a_4$ der direkte Vorgänger von $a_5$ und der direkte Nachfolger von $a_3$. 
 Zwischen $a_3$ und $a_5$ gibt es keinen direkten Pfeil aber $a_5$ ist trotzdem ein indirekter 
 Nachfolger von $a_3$ so wie $a_3$ ein indirekter Vorgänger von $a_5$ ist.  
@@ -339,7 +339,7 @@ Sondern der Nachbar eines Nachbarn. Die Menge der Nachbarn wird Nachbarschaft N(
 genannt. In SALBP-2 ist eine Lösung eine Zuordnung der Aufgaben auf die Stationen,
 mit dem Ziel eine möglichst kurze Taktzeit zu erhalten. Ein möglicher Zug ist z.B.
 eine Aufgabe auf eine andere Station zu verschieben (Shift), wenn dabei die Vorrangbeziehungen 
-eingehalten sind. Ein anderer Zug könnte zwei Vorgänge zwischen Stationen vertauschen (Swap). 
+eingehalten sind. Ein anderer Zug könnte zwei Aufgaben zwischen Stationen vertauschen (Swap). 
 
 $X_1$ ist ein Nachbar von $X_0$ und in der Folge $X_0 \to X_1 \to X_2$ wird die 
 Lösung nach jedem Zug schrittweise besser. Bei jedem Schritt prüft man die Nachbarn 
@@ -495,12 +495,12 @@ Vorrangbeziehungen.
 Um die Zuweisung von Aufgaben an Stationen abzubilden, werden Impulsvariablen 
 verwendet.
 \[
-  x_{jk} = \bigg\{_{0, sonst}^{1, \text{falls Vorgang j, Station k zugeordnet wird.}} 
+  x_{jk} = \bigg\{_{0, sonst}^{1, \text{falls Aufgabe j, Station k zugeordnet wird.}} 
 \]
 Für $j=1,\dots,n$ und $k=1,\dots,m$ sowie eine ganzzahlige Variable $c \geq 0$ 
 gilt:\\
 \textbf{Zielfunktion:} min c \\
-(1) Jeder Vorgang ist genau einer Station zugeordnet. \\ 
+(1) Jede Aufgabe ist genau einer Station zugeordnet. \\ 
 (2) Für jede Beziehung (h, j) gilt $\text{Station}_h$  $\leq$ $\text{Station}_j$. \\
 (3) $t(S_k) \leq  c$ für alle Stationen k. 
 \[
