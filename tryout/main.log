@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.10)  2 JAN 2027 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.10)  2 JAN 2027 14:40
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1237,306 +1237,29 @@ LaTeX Font Info:    Font shape `T1/fvm/b/n' will be
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 8.0pt on input line 166.
  [17] [18] [19] [20] [21]
-Underfull \hbox (badness 1859) in paragraph at lines 450--459
+Underfull \hbox (badness 1859) in paragraph at lines 451--460
 \T1/LinuxLibertineT-TLF/m/n/10.95 Aus ih-nen bil-det RPW_SOLVER an-schlie-ÿend die Prio-ri-täts-lis-te. Die Funk-ti-on PO-SI-TIO-
  []
 
 [22]
 LaTeX Font Info:    Font shape `T1/fvm/m/it' in size <9> not available
-(Font)              Font shape `T1/fvm/m/sl' tried instead on input line 516.
+(Font)              Font shape `T1/fvm/m/sl' tried instead on input line 517.
 LaTeX Font Info:    Font shape `T1/fvm/m/sl' will be
-(Font)              scaled to size 7.47002pt on input line 516.
+(Font)              scaled to size 7.47002pt on input line 517.
  [23] [24] [25]
-Underfull \hbox (badness 1038) in paragraph at lines 625--659
+Underfull \hbox (badness 1038) in paragraph at lines 626--660
 \T1/LinuxLibertineT-TLF/m/n/10.95 Ex-pe-ri-ment ver-wen-det sie als im Mit-tel schlech-te-re Ver-gleichs-ba-sis zur RPW-Startlösung.
  []
 
 
-Underfull \hbox (badness 1077) in paragraph at lines 625--659
+Underfull \hbox (badness 1077) in paragraph at lines 626--660
 \T1/LinuxLibertineT-TLF/m/n/10.95 mit den Auf-ga-ben und Vor-gän-gern auf. Die Funk-ti-on AS-SIGN_RANDOM_STATION wird
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 625--659
+Underfull \hbox (badness 10000) in paragraph at lines 626--660
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 625--659
-
- []
-
-
-Underfull \hbox (badness 1394) in paragraph at lines 625--659
-\T1/LinuxLibertineT-TLF/m/n/10.95 ASSIGN_RANDOM_STATION hat je-der Auf-ga-be schon ei-ne Sta-ti-on ge-ge-ben. Die bei-den
- []
-
-[26] [27] [28] [29]
-Underfull \hbox (badness 2635) in paragraph at lines 857--865
-[]\T1/LinuxLibertineT-TLF/m/n/10.95 LIST_TO_DICT bringt die Start-lö-sung in die Form, mit der SA ar-bei-tet. Die Funk-ti-on
- []
-
-[30] [31]
-Underfull \hbox (badness 10000) in paragraph at lines 1003--1033
-
- []
-
-
-Underfull \hbox (badness 1024) in paragraph at lines 1003--1033
-\T1/LinuxLibertineT-TLF/m/n/10.95 Ein Bei-spiel-lauf ist T, das in 225 Schrit-ten von 100 auf 0,001 fällt. Mul-ti-pli-ziert mit 100
- []
-
-[32]
-Underfull \hbox (badness 10000) in paragraph at lines 1038--1059
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1060--1072
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1060--1072
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1085--1106
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1085--1106
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1085--1106
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1085--1106
-
- []
-
-[33]
-Underfull \hbox (badness 10000) in paragraph at lines 1112--1118
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1124--1133
-
- []
-
-) (./kapitel5/ch5.tex [34]
-Kapitel 5.
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--25
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--25
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--25
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--25
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 28--97
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 28--97
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 28--97
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 28--97
-
- []
-
-[35
-
-] [36]
-Underfull \hbox (badness 10000) in paragraph at lines 100--161
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--161
-
- []
-
-[37]
-Underfull \hbox (badness 10000) in paragraph at lines 200--212
-
- []
-
-[38]
-<pictures/differenz_verteilung_de.pdf, id=1097, 407.46712pt x 283.50638pt>
-File: pictures/differenz_verteilung_de.pdf Graphic file (type pdf)
-<use pictures/differenz_verteilung_de.pdf>
-Package pdftex.def Info: pictures/differenz_verteilung_de.pdf  used on input line 249.
-(pdftex.def)             Requested size: 320.09349pt x 222.72603pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 255--274
-
- []
-
-[39 <./pictures/differenz_verteilung_de.pdf>]
-<pictures/mehrere_seeds_de.pdf, id=1170, 409.19336pt x 282.66191pt>
-File: pictures/mehrere_seeds_de.pdf Graphic file (type pdf)
-<use pictures/mehrere_seeds_de.pdf>
-Package pdftex.def Info: pictures/mehrere_seeds_de.pdf  used on input line 284.
-(pdftex.def)             Requested size: 362.77524pt x 250.59785pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 290--307
-
- []
-
-[40 <./pictures/mehrere_seeds_de.pdf>]
-<pictures/suchverlauf_de.pdf, id=1236, 420.11478pt x 252.91266pt>
-File: pictures/suchverlauf_de.pdf Graphic file (type pdf)
-<use pictures/suchverlauf_de.pdf>
-Package pdftex.def Info: pictures/suchverlauf_de.pdf  used on input line 335.
-(pdftex.def)             Requested size: 384.10959pt x 231.24686pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 310--340
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 310--340
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 341--351
-
- []
-
-[41 <./pictures/suchverlauf_de.pdf>]) (./kapitel6/ch6.tex
-Underfull \hbox (badness 10000) in paragraph at lines 354--1
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 354--1
-
- []
-
-[42]
-Kapitel 6.
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 2--48
-
- []
-
-[43
-
-]
-Underfull \hbox (badness 1616) in paragraph at lines 50--63
-\T1/LinuxLibertineT-TLF/m/n/10.95 lich kom-ple-xer als das Mo-dell. Theo-rie und Ex-pe-ri-ment ver-all-ge-mei-nern: Al-le Sta-tio-nen
- []
-
-
-Underfull \hbox (badness 1314) in paragraph at lines 50--63
-\T1/LinuxLibertineT-TLF/m/n/10.95 sind gleich aus-ge-stat-tet, und je-de Sta-ti-on kann je-de Auf-ga-be aus-füh-ren (Ab-schnitt []2.1.2[],
- []
-
-
-Underfull \hbox (badness 1838) in paragraph at lines 50--63
-\T1/LinuxLibertineT-TLF/m/n/10.95 [[], Ab-schn. 2]). Auf rea-len Li-ni-en, zum Bei-spiel in der End-mon-ta-
- []
-
-
-Underfull \hbox (badness 1881) in paragraph at lines 50--63
-\T1/LinuxLibertineT-TLF/m/n/10.95 ge von Au-tos, kön-nen da-ge-gen schwe-re Ma-schi-nen fest an ein-zel-nen Sta-tio-nen ste-hen.
- []
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 50--63
-\T1/LinuxLibertineT-TLF/m/n/10.95 Auf-ga-ben, die ei-ne sol-che Ma-schi-ne brau-chen, las-sen sich dann nicht be-lie-big ver-schie-
- []
-
-) (./anhang.tex [44]
-Anhang A.
-[45
-
-]) [46
-
-] [47] (./main.bbl
-Underfull \hbox (badness 10000) in paragraph at lines 18--20
-\T1/fvm/m/n/10.95 https://www.geeksforgeeks.org/dsa/implement-simulated-annealing-in-python/\T1/LinuxLibertineT-TLF/m/n/10.95 ,
- []
-
-[48
-
-
-]) [49] (./main.aux)
- ***********
-LaTeX2e <2025-11-01>
-L3 programming layer <2026-01-19>
- ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 034F5A1941012E942C5A64452D4DC6B4;6404.
- ) 
-Here is how much of TeX's memory you used:
- 34256 strings out of 467525
- 672907 string characters out of 5418982
- 1564518 words of memory out of 5000000
- 61980 multiletter control sequences out of 15000+600000
- 773838 words of font info for 142 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 88i,14n,98p,506b,1453s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/bera/fvmro8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on main.pdf (57 pages, 724833 bytes).
-PDF statistics:
- 1599 PDF objects out of 1728 (max. 8388607)
- 1334 compressed objects within 14 object streams
- 574 named destinations out of 1000 (max. 500000)
- 355 words of extra memory for PDF output out of 10000 (max. 10000000)
-
+Underfull \hbox (badness 10000) in paragraph a
