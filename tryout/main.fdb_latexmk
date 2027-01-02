@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1798894997.8491 "main.aux" "main.bbl" "main" 1798897085.21148 0
+["bibtex main"] 1798894997.8491 "main.aux" "main.bbl" "main" 1798897216.08328 0
   "./bhtThesis.bib" 1798894986.83873 6939 2f6a5fe3d96e8aa9598c3fd855fcf5b7 ""
   "./myapalike.bst" 1797615830.44969 22483 2a9bd82d51edb4db8c0d237128af6acd ""
-  "main.aux" 1798897084.40313 24154 62e2406fb36167db73b5cda9ffc6fcda "pdflatex"
+  "main.aux" 1798897215.21824 24154 62e2406fb36167db73b5cda9ffc6fcda "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798897080.55406 "/Users/aaronengelmann/Desktop/test_ansicht_korrektur/latex_bachelor_thesis_salbp2/tryout/main.tex" "main.pdf" "main" 1798897085.21174 0
+["pdflatex"] 1798897211.36368 "/Users/aaronengelmann/Desktop/test_ansicht_korrektur/latex_bachelor_thesis_salbp2/tryout/main.tex" "main.pdf" "main" 1798897216.08359 0
   "/Users/aaronengelmann/Desktop/test_ansicht_korrektur/latex_bachelor_thesis_salbp2/tryout/main.tex" 1798346276.06925 3547 c1ac3e1fa88134f6bb29dd8bf8f278fe ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
@@ -282,19 +282,19 @@
   "kapitel1/ch1.tex" 1798894986.83929 6243 d2dff88b87ec97dcfd8c92566276afe8 ""
   "kapitel2/ch2.tex" 1798894986.84016 31898 324d99d6ec9bdf0b590f1680d0d4f02d ""
   "kapitel3/ch3.tex" 1798894986.8411 9082 8ca8788d810849d3247fafb42f3cb918 ""
-  "kapitel4/ch4.tex" 1798897080.22343 58690 6ca569b8185059db335e7f9b2c809a93 ""
+  "kapitel4/ch4.tex" 1798897211.07115 58724 21119fd0abf1e95306e4cc7f0b8027bf ""
   "kapitel5/ch5.tex" 1798894986.8419 19118 c8ab3f70062f3138237f3cd847f63046 ""
   "kapitel6/ch6.tex" 1798894986.8424 3968 d6299744e6e1be33551ff64ea43fa01d ""
-  "main.aux" 1798897084.40313 24154 62e2406fb36167db73b5cda9ffc6fcda "pdflatex"
+  "main.aux" 1798897215.21824 24154 62e2406fb36167db73b5cda9ffc6fcda "pdflatex"
   "main.bbl" 1798894998.06475 4395 f3ed015a05a2fa51354be5a701644d5d "bibtex main"
-  "main.cb" 1798897080.96868 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.cb2" 1798897080.9632 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.lof" 1798897084.40878 1105 18f5e5dcc43665ec4b080bd6ee98e82d "pdflatex"
-  "main.lol" 1798897084.40891 3228 ead5dc14492cb698c301097426103417 "pdflatex"
-  "main.lot" 1798897084.40885 1808 7f0c0b76591a31d3f1c8a507af66066a "pdflatex"
-  "main.out" 1798897084.40779 6404 034f5a1941012e942c5a64452d4dc6b4 "pdflatex"
+  "main.cb" 1798897211.77045 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.cb2" 1798897211.76589 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.lof" 1798897215.22346 1105 18f5e5dcc43665ec4b080bd6ee98e82d "pdflatex"
+  "main.lol" 1798897215.22356 3228 ead5dc14492cb698c301097426103417 "pdflatex"
+  "main.lot" 1798897215.2235 1808 7f0c0b76591a31d3f1c8a507af66066a "pdflatex"
+  "main.out" 1798897215.22274 6404 034f5a1941012e942c5a64452d4dc6b4 "pdflatex"
   "main.tex" 1798346276.06925 3547 c1ac3e1fa88134f6bb29dd8bf8f278fe ""
-  "main.toc" 1798897084.4087 3332 01efc56fd14a140425971e9be79bc6ce "pdflatex"
+  "main.toc" 1798897215.2234 3332 01efc56fd14a140425971e9be79bc6ce "pdflatex"
   "personalMacros.tex" 1798009060.78361 5466 05580bf809600b28136d2b8915168ad3 ""
   "pictures/differenz_verteilung_de.pdf" 1798672953.18605 15926 671964fb215a1ee0059c073733bb2130 ""
   "pictures/mehrere_seeds_de.pdf" 1798672953.18655 18317 41f2f5b3700aa713fc9d656b6d6844df ""

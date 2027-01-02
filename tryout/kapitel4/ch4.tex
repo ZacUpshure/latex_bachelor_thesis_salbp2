@@ -380,7 +380,7 @@ experiment.toml auf.
     INPUT:  path to the folder with the instance files: folder.
     OUTPUT: list of instances
         instances ← []
-        FOR file IN folder
+        FOR filepath IN folder
             instance ← PARSE(filepath)
             append instance to instances
         RETURN instances
