@@ -308,8 +308,9 @@ ist. Die Startlösungen selbst sind viel schneller berechnet: RPW braucht im Mit
 etwa 10\,ms, die Zufallslösung etwa 1\,ms. RPW braucht länger, weil es einen Wert für
 $c$ nach dem anderen ausprobiert und dabei jedes Mal alle Aufgaben neu verteilt
 (Funktion SOLVE\_SALBP2, Listing~\ref{lst:solve_salbp2}). Die
-Zufallslösung verteilt die Aufgaben nur einmal. Die Zeiten wurden nachträglich
-gemessen und hängen vom Rechner ab.
+Zufallslösung verteilt die Aufgaben nur einmal. Die Zeiten wurden nachträglich auf einem
+anderen Rechner als dem in Tabelle~\ref{tab:exp_config} gemessen, mit vier parallelen Läufen.
+Sie hängen vom Rechner ab.
 \\\\
 Abbildung~\ref{fig:search_progress} zeigt, wie sich die Taktzeit während der
 Suche verändert, im Mittel über alle 525 Instanzen. Links ist die aktuelle
@@ -354,8 +355,8 @@ bei SALBP-2 keinen wesentlichen Einfluss auf das Ergebnis hat. Sie bezieht sich 
 Tabu-Suche und trifft hier auch auf SA zu.
 \\\\
 Auch die Ausreißer ändern daran nichts. Im ersten Lauf sind es nur 25 von 525
-Instanzen, also etwa 5\,\%. Dass es bei so vielen Instanzen nur so wenige
-Ausreißer gibt, spricht für ein klares Gesamtergebnis.
+Instanzen, also etwa 5\,\%. Selbst bei den stärksten Ausreißern beträgt
+der Unterschied weniger als 4\,\%.
 \\\\
 Einige Punkte konnten nicht untersucht werden. Neben RPW und Zufall wurden keine
 weiteren Startmethoden verglichen, und alle 525 Instanzen wurden nur mit zwei
