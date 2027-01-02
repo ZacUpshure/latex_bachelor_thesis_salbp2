@@ -54,7 +54,7 @@ OUTPUT: largest number within L
 Max ← L[0]
 FOR every x IN L
     IF x > Max
-    Max ← x
+        Max ← x
 RETURN Max
 \end{lstlisting}
 
@@ -341,15 +341,17 @@ das $\setminus n$, sodass nur der Inhalt der bereinigten Zeile übrig bleibt.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE (Python-Code siehe parser.py), label=lst:parse]
 
-FUNCTION PARSE(file)
+FUNCTION PARSE(filepath)
 INPUT:  path to the individual file: filepath.
 OUTPUT: instance
-    instance ← file name
-    open file as iterable foo
+    instance.name ← filepath name
+    open filepath as iterable foo
     section ← "<number of tasks>"
 
     FOR every line bar IN foo
         remove line break from bar
+        IF bar is empty
+            continue
         IF bar starts with "<"
             section ← bar
             continue
@@ -373,10 +375,10 @@ Der Pipeline-Controller ruft PARSE\_FOLDER mit dem Datenpfad aus
 experiment.toml auf.
 
 \begin{lstlisting}[language=Pseudocode, caption=Pseudocode PARSE\_FOLDER (Python-Code siehe parser.py), label=lst:parse_folder]
-    folder ← path of folder
-    instances: list of instances
-
-    FUNCTION PARSE_FOLDER(folder, instances)
+    FUNCTION PARSE_FOLDER(folder)
+    INPUT:  path to the folder with the instance files: folder.
+    OUTPUT: list of instances
+        instances ← []
         FOR file IN folder
             instance ← PARSE(filepath)
             append instance to instances

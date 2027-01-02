@@ -1,5 +1,48 @@
 \begin{thebibliography}{}
 
+\bibitem[Boysen et~al. 2007a]{boysen2007planning}
+Boysen, N., Fliedner, M., und Scholl, A., {Production Planning of Mixed-Model Assembly Lines: Overview and Extensions}.
+\newblock Jena Research Papers in Business and Economics 06/2007, Friedrich-Schiller-Universit{\"a}t Jena.
+\newblock \newline\texttt{https://core.ac.uk/download/224757753.pdf}, Zugriff: 02.01.2027.
+
+\bibitem[Boysen et~al. 2007b]{boysen2007sequencing}
+Boysen, N., Fliedner, M., und Scholl, A., {Sequencing Mixed-Model Assembly Lines: Survey, Classification and Model Critique}.
+\newblock Jena Research Papers in Business and Economics 02/2007, Friedrich-Schiller-Universit{\"a}t Jena.
+\newblock \newline\texttt{https://core.ac.uk/download/224757824.pdf}, Zugriff: 02.01.2027.
+
+\bibitem[Faccio et~al. 2016]{faccio2016}
+Faccio, M., Gamberi, M., und Bortolini, M., {Hierarchical approach for paced mixed-model assembly line balancing and sequencing with jolly operators}.
+\newblock {\em International Journal of Production Research}, 54(3):761--777.
+
+\bibitem[{GeeksforGeeks} 2025]{gfg_sa}
+{GeeksforGeeks}, {Implement Simulated Annealing in Python}.
+\newblock \newline\texttt{https://www.geeksforgeeks.org/dsa/implement-simulated-annealing-in-python/}, Zugriff: 02.01.2027.
+
+\bibitem[Glover 1986]{glover1986}
+Glover, F., {Future paths for integer programming and links to artificial intelligence}.
+\newblock {\em Computers \& Operations Research}, 13(5):533--549.
+
+\bibitem[Glover 1989]{glover1989}
+Glover, F., {Tabu Search -- Part I}.
+\newblock {\em ORSA Journal on Computing}, 1(3):190--206.
+
+\bibitem[Helgeson und Birnie 1961]{helgeson1961}
+Helgeson, W.~B. und Birnie, D.~P., {Assembly line balancing using the ranked positional weight technique}.
+\newblock {\em Journal of Industrial Engineering}, 12(6):394--398.
+
+\bibitem[Johnson 1973]{johnson1973}
+Johnson, D.~S., {\em {Near-optimal bin packing algorithms}}.
+\newblock Dissertationsschrift, Massachusetts Institute of Technology, Department of Mathematics.
+\newblock \newline\texttt{https://dspace.mit.edu/handle/1721.1/57819}, Zugriff: 31.12.2026.
+
+\bibitem[Johnson et~al. 1989]{johnson1989}
+Johnson, D.~S., Aragon, C.~R., McGeoch, L.~A., und Schevon, C., {Optimization by Simulated Annealing: An Experimental Evaluation; Part I, Graph Partitioning}.
+\newblock {\em Operations Research}, 37(6):865--892.
+
+\bibitem[Kirkpatrick et~al. 1983]{kirkpatrick1983}
+Kirkpatrick, S., Gelatt, C.~D., und Vecchi, M.~P., {Optimization by Simulated Annealing}.
+\newblock {\em Science}, 220(4598):671--680.
+
 \bibitem[McMullen und Frazier 1998]{mcmullen1998}
 McMullen, P.~R. und Frazier, G.~V., {Using simulated annealing to solve a multiobjective assembly line balancing problem with parallel workstations}.
 \newblock {\em International Journal of Production Research}, 36(10):2717--2741.
@@ -8,6 +51,15 @@ McMullen, P.~R. und Frazier, G.~V., {Using simulated annealing to solve a multio
 Otto, A., Otto, C., und Scholl, A., {Systematic data generation and test design for solution algorithms on the example of SALBPGen for assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 228(1):33--45.
 
+\bibitem[Preston-Werner et~al. 2021]{toml}
+Preston-Werner, T., Gedam, P., et~al., {TOML: Tom's Obvious, Minimal Language, Version 1.0.0}.
+\newblock \url{https://toml.io/en/v1.0.0}.
+
+\bibitem[Ritt und Costa 2018]{ritt2018}
+Ritt, M. und Costa, A.~M., {Improved integer programming models for simple assembly line balancing and related problems}.
+\newblock {\em International Transactions in Operational Research}, 25(4):1345--1359.
+\newblock Preprint: arXiv:1111.0934.
+
 \bibitem[Scholl und Becker 2006]{scholl2006}
 Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution procedures for simple assembly line balancing}.
 \newblock {\em European Journal of Operational Research}, 168(3):666--693.
@@ -15,5 +67,14 @@ Scholl, A. und Becker, C., {State-of-the-art exact and heuristic solution proced
 \bibitem[Suresh und Sahu 1994]{suresh1994}
 Suresh, G. und Sahu, S., {Stochastic assembly line balancing using simulated annealing}.
 \newblock {\em International Journal of Production Research}, 32(8):1801--1810.
+
+\bibitem[Vo{\ss} 2025]{voss2025}
+Vo{\ss}, S.-H., {Wichtige Regeln und Tipps zum Verfassen einer Abschlussarbeit}.
+\newblock Berliner Hochschule f{\"u}r Technik, Fachbereich VI.
+\newblock Stand: 10.10.2025.
+
+\bibitem[Wilcoxon 1945]{wilcoxon1945}
+Wilcoxon, F., {Individual comparisons by ranking methods}.
+\newblock {\em Biometrics Bulletin}, 1:80--83.
 
 \end{thebibliography}
